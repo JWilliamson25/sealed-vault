@@ -67,6 +67,8 @@ python scripts/card_facts.py show 284266
 node scripts/singles_calls.js 284266               # the app's call for one card, with reasons
 ```
 
+Theme deck and trainer kit reprints (TCGplayer's **Deck Exclusives**) get their own card type and distribution, are compared with their pack original instead of vintage holos, and skip setmates (that group mixes every product and era). Scrydex files them under the original set, so their PSA 10 prices aren't used until real sales are recorded (`psa10=LO-HI`); the same goes for any PSA 10 over 100× raw. The Scrydex import now only takes graded prices from the card's own printing.
+
 A card with under a year of price history and no researched two-year low shows **Check first** instead of Buy: that's exactly the case where a run-up giving some back looks like a discount. Once its facts are recorded the call updates on its own. "Ask Claude" on a card ends its answer with the facts to record. Long-run lows/highs count for a year, reprint and population for 120 days, sold prices for 45 days.
 
 ## Older price points from Scrydex (optional, one-time)

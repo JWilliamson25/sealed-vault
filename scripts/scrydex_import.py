@@ -34,6 +34,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import is_deck_group  # noqa: E402
 from common import (  # noqa: E402
     DATA, EPOCH, HISTORY_PATH, META_PATH, SINGLES_HISTORY_PATH, SINGLES_PATH, classify_sealed, compact_history,
     day_index, load_config, load_history, write_json,
@@ -564,10 +565,13 @@ def match_singles(cards: list[dict], scry: list[dict]):
         if why:
             skipped.append({"card": t["name"], "set": t.get("setName"), "number": t.get("number"), "why": why})
             continue
-        psa = [val for v, k, val in card_prices(c) if k == "psa10" and v == var] or \
-              [val for v, k, val in card_prices(c) if k == "psa10"]
-        psa9 = [val for v, k, val in card_prices(c) if k == "psa9" and v == var] or \
-               [val for v, k, val in card_prices(c) if k == "psa9"]
+        # Graded prices only from the same printing. Falling back to another variant gave deck-exclusive
+        # non-holos the PSA 10 price of the pack holo (Umbreon 64/116: $15,285 against a $31 raw card).
+        psa = [val for v, k, val in card_prices(c) if k == "psa10" and v == var]
+        psa9 = [val for v, k, val in card_prices(c) if k == "psa9" and v == var]
+        if is_deck_group(t.get("group") or t.get("setName")) and via == "number+name":
+            # Scrydex files deck reprints under the original set, where graded sales of both printings mix.
+            psa, psa9 = [], []
         matched.append({"id": t["id"], "card": t["name"], "scrydexId": c["id"], "scrydex": c.get("name"),
                         "psa9": sorted(psa9)[len(psa9) // 2] if psa9 else None,
                         "scrydexSet": (c.get("expansion") or {}).get("name"), "variant": var, "via": via,
@@ -592,7 +596,7 @@ def card_history(api: Api, cid: str, variant, start: date, end: date):
                 raw[d] = float(x["market"])
             elif (x.get("type") == "graded" and str(x.get("company", "")).upper() == "PSA"
                   and str(x.get("grade", "")).strip() in ("10", "10.0") and not plain_flags(x)):
-                if same or d not in psa:
+                if same:  # never another printing's slab (a deck non-holo isn't the pack holo)
                     psa[d] = float(x["market"])
     return raw, psa
 

@@ -46,12 +46,13 @@
     promo:     { label: "Promo",                        demand: 42 },
     base:      { label: "Regular rare",                 demand: 38 },
     classic:   { label: "Classic Collection reprint",   demand: 30 },
+    deck:      { label: "Theme deck / kit reprint",     demand: 35 },
     jp_promo:  { label: "Japanese promo",               demand: 72 },
   };
   // Lower-case names for use mid-sentence (keeps TG / GG / RC and V / VMAX capitalised).
   const NOUN = { sir: "special illustration rare", alt: "alternate art", ir: "illustration rare", gallery_v: "gallery V / VMAX / full art", vintage: "vintage holo",
     shiny: "shiny", rainbow: "rainbow rare", gallery: "gallery holo (TG / GG / RC)", secret: "secret rare", ultra: "ultra rare / full art", gold: "gold / hyper rare",
-    other: "special rare", promo: "promo", base: "regular rare", classic: "Classic Collection reprint", jp_promo: "Japanese promo" };
+    other: "special rare", promo: "promo", base: "regular rare", classic: "Classic Collection reprint", deck: "theme deck / kit reprint", jp_promo: "Japanese promo" };
   const PILLARS = {
     character: { label: "Character", w: 0.40, what: "top-6 Pokémon carry the most weight" },
     cardType:  { label: "Card type", w: 0.12, what: "Full Art / SIR hold value best" },
@@ -75,6 +76,7 @@
     prerelease:  { label: "prerelease / stamped promo", score: 55 },
     unknown:     { label: "distribution unknown", score: 50 },
     box_promo:   { label: "box or collection promo", score: 38 },
+    deck:        { label: "theme deck / trainer kit reprint of a pack card", score: 30 },
     mass_promo:  { label: "mass giveaway promo", score: 20 },
     reprint:     { label: "reprint", score: 15 },
   };
@@ -94,6 +96,7 @@
     if (/mcdonald|general mills|burger king|trick or trade|calendar|movie promo|jumbo|cereal|toys ?r ?us|kids ?wb|blockbuster|7-eleven/i.test(t)) return "mass_promo";
     if (/\b(winner|staff|championship|regionals?|nationals|worlds|world championship|top \d+|finalist|judge)\b/i.test(c.name) || /league & championship/i.test(t)) return "event_promo";
     if (/prerelease|stamped|stamp\b|prize pack/i.test(t)) return "prerelease";
+    if (c.tier === "deck") return "deck";
     if (c.tier === "promo" || /promo/i.test(c.group || c.setName || "")) return "box_promo";
     if (/miscellaneous/i.test(c.group || c.setName || "")) return "unknown";
     // (Japanese cards are handled above.)
@@ -108,7 +111,11 @@
     if (c.tier === "secret") return /\b(V|VMAX|VSTAR|GX|EX|ex)\b/.test(n);
     return false;
   }
-  const PROMO_GROUP_RE = /promo|miscellaneous|league|championship|prize pack|mcdonald|burger king|jumbo/i;
+  const PROMO_GROUP_RE = /promo|miscellaneous|league|championship|prize pack|mcdonald|burger king|jumbo|deck exclusive|theme deck|battle academy|trainer kit/i;
+  // TCGplayer's catch-all groups for theme-deck / kit reprints of pack cards (mirrors common.py DECK_GROUP_RE).
+  const DECK_GROUP_RE = /deck exclusive|theme deck|battle academy|trainer kit|league battle deck/i;
+  /** "064/116" and "64/116" are the same number. */
+  const numKey = (n) => String(n || "").toUpperCase().split("/").map((x) => x.replace(/^0+(?=\w)/, "")).join("/");
   const ERAS = { sv: "Scarlet & Violet / Mega era", swsh: "Sword & Shield era", smxy: "Sun & Moon / XY era", classic: "2003–2013", wotc: "WotC era", unknown: "era unknown" };
   const FACTS_FRESH = 120, FACTS_RANGE_OK = 365, SOLD_FRESH = 45;
   const SELL_FEE = 0.1325, SELL_FIXED = 1.5; // TCGplayer-style ~13% fees plus ~$1.50 per order
@@ -121,6 +128,7 @@
 
   /** Data synced before the gallery split still says "ir" for TG/GG/RC cards: sort them here too. */
   function refineTier(c, srarity) {
+    if (DECK_GROUP_RE.test(c.group || c.setName || "")) return "deck"; // data synced before the deck tier existed
     const num = String(c.number || "").toUpperCase();
     if (c.tier !== "ir" || !/^(TG|GG|RC)\d/.test(num)) return c.tier;
     const r = String(c.rarity || "").toLowerCase(), sr = String(srarity || "").toLowerCase(), n = c.name || "";
@@ -211,7 +219,13 @@
     const jpExcl = (c) => { const v = facts[c.id]?.jpExclusive ?? facts[String(c.id)]?.jpExclusive; return v === "yes" ? true : v === "no" ? false : c.artEn ? false : true; };
     hiddenJp.length = 0;
     for (const c of singles.cards) if (c.lang === "ja" && top6.has(String(c.pokemon).toLowerCase()) && !jpExcl(c)) hiddenJp.push(c);
-    const cards = singles.cards.filter((c) => top6.has(String(c.pokemon).toLowerCase()) && (c.lang !== "ja" || jpExcl(c))).map((c) => ({ ...c, tier: TIERS[refineTier(c, srar[c.id])] ? refineTier(c, srar[c.id]) : "other" }));
+    const cards = singles.cards.filter((c) => top6.has(String(c.pokemon).toLowerCase()) && (c.lang !== "ja" || jpExcl(c))).map((c) => {
+      const tier = TIERS[refineTier(c, srar[c.id])] ? refineTier(c, srar[c.id]) : "other";
+      return { ...c, tier, ...(tier === "deck" ? { era: "unknown" } : {}) }; // a deck group's date isn't the card's
+    });
+    // The pack original of a deck / kit reprint: same Pokémon and number in a regular set.
+    const byNum = {};
+    for (const c of cards) if (c.tier !== "deck" && !PROMO_GROUP_RE.test(c.group || c.setName || "")) (byNum[`${c.lang || "en"}|${c.pokemon}|${numKey(c.number)}`] ||= []).push(c);
     const model = fairModel(singles.peers, legacy);
     const psa = singles.psa10 || {}, psa9 = singles.psa9 || {};
     const b = settings.singles;
@@ -254,8 +268,13 @@
       const psaR = robustPsa(history.series["g:" + c.id], lastDay, psa[c.id]?.price);
       const psaF = F?.psa10Sold && ageDays(F.psa10Sold.date) <= 60 ? F.psa10Sold : null;
       const psaConflict = psaF && psaR.price && (psaR.price < psaF.low * 0.85 || psaR.price > psaF.high * 1.15);
-      const psaNow = psaF ? (psaF.median ?? (psaF.low + psaF.high) / 2) : psaR.price;
-      const psa9Now = F?.psa9Sold?.price ?? psa9[c.id]?.price ?? null;
+      // Scrydex files deck / kit reprints under the original set and can hand back the pack holo's slab
+      // price, and a PSA 10 over 100× raw is almost always another printing. Without researched PSA 10
+      // sales, such a price is shown but not used.
+      const psaSuspect = !psaF && psaR.price != null && (c.tier === "deck" || psaR.price / price >= 100);
+      const psaNow = psaF ? (psaF.median ?? (psaF.low + psaF.high) / 2) : psaSuspect ? null : psaR.price;
+      const psa9Now = F?.psa9Sold?.price ?? (psaSuspect ? null : psa9[c.id]?.price) ?? null;
+      const twin = c.tier === "deck" ? (byNum[`${c.lang || "en"}|${c.pokemon}|${numKey(c.number)}`] || []).sort((a, b2) => b2.price - a.price)[0] || null : null;
       const groupDate = PROMO_GROUP_RE.test(c.setName || c.group || "");
       const ageMonths = c.release && !groupDate ? (nowMs - Date.parse(c.release + "T00:00:00Z")) / DAY / 30.44 : null;
       const phase = ageMonths == null ? "unknown" : ageMonths < 2 ? "hype" : ageMonths < 12 ? "trough" : ageMonths < 24 ? "transition" : ageMonths < 48 ? "established" : "vintage";
@@ -264,7 +283,8 @@
       const ratio = fair ? fair.value / price : null; // >1 = cheaper than similar cards
       const peerOk = fair && fair.n >= 8;
       const mate = singles.setTiers?.[`${c.group || c.setName}|${c.tier}`] || null;
-      const mates = mate && mate.n >= 3 ? mate : null;
+      // Catch-all groups (Deck Exclusives, promos) mix every product and era, so setmates mean nothing there.
+      const mates = mate && mate.n >= 3 && !PROMO_GROUP_RE.test(c.group || c.setName || "") ? mate : null;
       const matePrem = mates ? price / mates.median : null;
 
       /* --- the long-run range: history plus researched lows/highs --- */
@@ -481,7 +501,7 @@
         else if (ratio >= 1.3) R.push(`About ${Math.round((1 - 1 / ratio) * 100)}% cheaper than ${fair.how} (${E.fmt$(fair.value)}).`);
         else if (ratio <= 0.75) R.push(`Already ${Math.round((1 / ratio - 1) * 100)}% above ${fair.how} (${E.fmt$(fair.value)}) — you're paying up for this one.`);
         else R.push(`In line with ${fair.how} (${E.fmt$(fair.value)}).`);
-      } else R.push(legacy && (c.tier === "gallery" || c.tier === "gallery_v") ? `No like-for-like comparison yet: ${tn} cards get their own peer group from the next daily sync.` : `Too few ${tn} cards from the ${ERAS[c.era]} to compare its price with.`);
+      } else R.push(legacy && (c.tier === "gallery" || c.tier === "gallery_v") ? `No like-for-like comparison yet: ${tn} cards get their own peer group from the next daily sync.` : `Too few ${tn} cards${c.era === "unknown" ? "" : ` from the ${ERAS[c.era]}`} to compare its price with.`);
       if (mates) {
         const others = mates.n - 1;
         if (matePrem >= 4) R.push(`Its setmates — the ${others} other ${tn} cards in ${c.group || c.setName} — sell for a median ${E.fmt$(mates.median)}. At ${matePrem.toFixed(0)}× that, this price is about ${c.pokemon}, not the card type: it rises and falls with ${c.pokemon}'s popularity.`);
@@ -489,7 +509,7 @@
         else R.push(`Priced close to its setmates (${E.fmt$(mates.median)} median, same card type in ${c.group || c.setName}) — the Pokémon isn't adding much premium.`);
       }
       R.push(`Framework: passes ${passes} of 5${fails.length ? `, fails ${fails.join(", ")}` : ""}${Object.values(steps).some((x) => x === null) ? `, can't tell yet on ${Object.entries(steps).filter(([, x]) => x === null).map(([k]) => STEPS[k]).join(", ")}` : ""}.`);
-      R.push(`${c.pokemon} ${isTop6 ? "is one of the top 6 characters — the single biggest factor in long-term value" : "isn't in the top 6 characters (Charizard, Pikachu, Gengar, Umbreon, Mew, Mewtwo), so it carries less long-term demand"}. ${tl}: ${fullArt ? "a Full Art / SIR-class card, the type that holds value." : c.tier === "vintage" ? "a vintage holo — not a full art, but an older market with its own demand." : "not a Full Art or SIR, so demand rides mostly on the Pokémon."}`);
+      R.push(`${c.pokemon} ${isTop6 ? "is one of the top 6 characters — the single biggest factor in long-term value" : "isn't in the top 6 characters (Charizard, Pikachu, Gengar, Umbreon, Mew, Mewtwo), so it carries less long-term demand"}. ${tl}: ${fullArt ? "a Full Art / SIR-class card, the type that holds value." : c.tier === "deck" ? "another printing of a pack card, made for a theme deck or kit — collectors pay most for the original pack version." : c.tier === "vintage" ? `a vintage ${/normal/i.test(c.sub || "") ? "non-holo rare" : "holo"} — not a full art, but an older market with its own demand.` : "not a Full Art or SIR, so demand rides mostly on the Pokémon."}`);
       if (ceiling) R.push(ceilingKnown ? `Ceiling ${E.fmt$(ceiling)} (${ceilingSrc === "history" ? "highest tracked price" : ceilingSrc}${ceilingDate ? `, ${ceilingDate}` : ""}): today's price is ${Math.round((price / ceiling) * 100)}% of it. The buy-under stays at least ${Math.round(fw.ceilingDiscount * 100)}% under the ceiling.` : `Highest price in its ${st.spanDays < 30 ? "few days" : `${Math.round(st.spanDays / 30.44)} months`} of history is ${E.fmt$(ceiling)}, but its real ceiling (all-time highest sale) isn't known yet.`);
       if (c.lang === "ja") R.push(`Japanese card: Japanese promos often hold value well because collectors around the world chase them, but TCGplayer only shows US sales — check Japanese prices (Snkrdunk, Yuyu-tei, Mercari) too, and expect fewer buyers when you sell in the US.${lowGap != null && lowGap <= 0.8 ? "" : ""}`);
       R.push(`Distribution: ${DIST[dist].label}${dist === "mass_promo" ? " — handed out in huge numbers, so supply rarely tightens" : dist === "box_promo" ? " — sold in collection boxes, tins or blisters, often reprinted in later products" : dist === "event_promo" ? " — limited to an event or its players, the scarcest way a card enters the market" : dist === "reprint" ? " — collectors pay for the original" : ""}${F?.dist && fFresh ? " (researched)" : ""}.`);
@@ -513,6 +533,9 @@
       if (monHot) R.push(`${c.pokemon} is in a hype cycle: its cards are up a median ${E.fmtPct(mi.d180)} in 6 months vs ${E.fmtPct(mkt.d180)} for the market. Hype pulls future gains forward and often fades — targets are 7% lower and nothing is a Strong buy.`);
       if (spot.length) R.push(`${c.pokemon} has new chase cards out (${spot.slice(0, 2).map((x) => `${x.name.replace(/\s+-\s+.*$/, "")} ${E.fmt$(x.price)}, ${isoMonth(x.release)}`).join("; ")}). New cards draw attention to the Pokémon now and compete for the same collectors' money later.`);
       if (F?.hype && fFresh) R.push(`Researched: ${F.hype}.`);
+      if (c.tier === "deck") R.push(twin
+        ? `The pack original (${twin.name}, ${twin.group || twin.setName}${twin.sub ? `, ${twin.sub}` : ""}) sells for ${E.fmt$(twin.price)}; this reprint is ${Math.round((price / twin.price) * 100)}% of that. ${price / twin.price >= 0.5 ? "That's a lot to pay for the lesser printing — the original is usually the better hold." : "A big discount to the original is normal for a deck reprint, not a bargain."}`
+        : "A theme deck / kit reprint of a card first pulled from packs. Its listed date is when TCGplayer opened the Deck Exclusives group, not when the card came out — compare it with the pack original, not with vintage holos.");
       if (lag != null && flags.includes("lagging_set")) R.push(`Lagging its set: ${E.fmtPct(st.ch90)} over 90 days vs ${E.fmtPct(setSealed90[c.setId])} for the set's sealed product.`);
       if (phase !== "unknown") R.push(`${E.PHASES[phase].label} (${Math.max(0, ageMonths).toFixed(0)} mo): ${phase === "hype" ? "new-set singles usually fall for months as more packs get opened." : phase === "trough" ? "still being printed — singles usually bottom in this window." : phase === "transition" ? "printing has likely ended; good cards tend to recover from here." : "an older card; moves are slower and driven by demand, not supply."}${printStatus ? ` Set print status: ${printStatus.replace(/_/g, " ")}${so.verified ? ` (checked ${so.verified})` : ""}.` : ""}`);
       if (reprint === "none") R.push("Researched: no reprint of this card or its art.");
@@ -521,6 +544,7 @@
       else if (c.tier === "classic") R.push("A Classic Collection reprint of an older card — collectors pay for the original, not the reprint.");
       if (c.tier === "promo") R.push(groupDate ? "Promo: many were mass-distributed (events, movie giveaways, box toppers, jumbo packs), so check how widely before treating it as scarce. Its listed date is the promo group's start, not this card's." : "Promo: many were mass-distributed, so check how widely before treating it as scarce.");
       // Grading
+      if (psaSuspect) R.push(`Scrydex shows a PSA 10 of ${E.fmt$(psaR.price)} (${Math.round(psaR.price / price)}× raw)${c.tier === "deck" ? ", but it files deck reprints under the original set, so that's likely the pack version's slab" : " — likely another printing's slab"}. Not used: record real PSA 10 sales (psa10=LO-HI) to count graded data.`);
       if (psaConflict) R.push(`PSA 10 sources disagree: Scrydex ${E.fmt$(psaR.price)} vs recent sales ${E.fmt$(psaF.low)}–${E.fmt$(psaF.high)}. Using the sales.`);
       else if (psaR.jump?.mixed && !psaF) R.push(`Scrydex mixes two PSA 10 prices for this card (about ${E.fmt$(psaR.jump.from)} and ${E.fmt$(psaR.jump.to)}). Using ${E.fmt$(psaR.price)}; check recent sold listings.`);
       else if (psaR.jump && !psaF) R.push(`Scrydex's PSA 10 price jumped from about ${E.fmt$(psaR.jump.from)} to ${E.fmt$(psaR.jump.to)} and froze there — likely one odd sale. Using ${E.fmt$(psaR.price)}.`);
@@ -555,10 +579,10 @@
         ...(c.lang === "ja" ? [{ k: "jpart", ok: F?.jpExclusive === "yes" || (c.artChecked && !c.artMaybe), label: F?.jpExclusive === "yes" ? "Japan-exclusive art (researched)" : c.artMaybe ? `Art may match an English card (${c.artMaybe.name}, ${c.artMaybe.group}) — check before buying` : c.artChecked ? "Japan-exclusive art: no English card with the same artwork (image check)" : "Artwork not yet checked against English cards (no image)" }] : []),
         { k: "language", ok: true, label: c.lang === "ja" ? "Language: Japanese — compared only with Japanese cards; prices are TCGplayer (US) sales, not Japan's market" : "Language: English" },
         { k: "peers", ok: !!fair, label: fair ? `Compared with ${fair.n} like-for-like cards${fair.kind === "borrowed" ? " (other Pokémon, scaled)" : ""}` : "No like-for-like cards to compare with" },
-        { k: "setmates", ok: !!mates, label: mates ? `Setmates: ${mates.n} ${tn} cards in ${c.group || c.setName}, median ${E.fmt$(mates.median)}` : "Setmate prices not synced yet" },
+        { k: "setmates", ok: !!mates, label: mates ? `Setmates: ${mates.n} ${tn} cards in ${c.group || c.setName}, median ${E.fmt$(mates.median)}` : PROMO_GROUP_RE.test(c.group || c.setName || "") ? `No setmates: ${c.group || c.setName} mixes every product and era` : "Setmate prices not synced yet" },
         { k: "range", ok: longKnown, label: longKnown ? `Long-run range ${E.fmt$(lo)}–${E.fmt$(hi)}${loSrc === "facts" || hiSrc === "facts" ? " (incl. researched prices)" : ""}` : `Only ${Math.round(st.spanDays / 30.44)} months of prices — 2-year low/high not researched` },
         { k: "sold", ok: soldFresh, label: soldFresh ? `Recent sold ${E.fmt$(F.sold.low)}–${E.fmt$(F.sold.high)} (${F.sold.date})` : F?.sold ? `Sold prices are ${soldAge} days old` : "Recent sold prices not checked (TCGplayer market can run high)" },
-        { k: "psa", ok: !!psaNow && !psaConflict && !(psaR.jump && !psaF), label: psaNow ? `PSA 10 ${E.fmt$(psaNow)}${psaF ? " (recent sales)" : " (Scrydex)"}${psaConflict ? " — sources disagree" : ""}` : "No PSA 10 price" },
+        { k: "psa", ok: !!psaNow && !psaConflict && !(psaR.jump && !psaF), label: psaNow ? `PSA 10 ${E.fmt$(psaNow)}${psaF ? " (recent sales)" : " (Scrydex)"}${psaConflict ? " — sources disagree" : ""}` : psaSuspect ? `PSA 10 unverified (Scrydex ${E.fmt$(psaR.price)} looks like another printing)` : "No PSA 10 price" },
         { k: "psa9", ok: !!psa9Now, label: psa9Now ? `PSA 9 ${E.fmt$(psa9Now)}` : "No PSA 9 price" },
         { k: "pop", ok: gem != null, label: gem != null ? `Gem rate ${Math.round(gem * 100)}%` : "PSA population not checked" },
         { k: "reprint", ok: !!reprint || c.tier === "classic", label: reprint ? `Reprint check: ${reprint.replace("_", " ")} (${F.verified})` : c.tier === "classic" ? "Is itself a reprint" : "Reprints of this art not checked" },
@@ -586,7 +610,7 @@
 
       out.push({
         ...c, kind: "single", checks, missing, short, peerCapped, groupDate, psaMult: m, histStart, runup, lowAll: lo, highAll: hi, loDay, hiDay, runAnchor,
-        psaJump: psaR.jump || null, psaConflict, psaScrydex: psaR.price, psa9: psa9Now, gem, facts: F, factsFresh: fFresh, soldFresh, longKnown,
+        psaJump: psaR.jump || null, psaConflict, psaSuspect, twin, psaScrydex: psaR.price, psa9: psa9Now, gem, facts: F, factsFresh: fFresh, soldFresh, longKnown,
         set: { id: c.setId, name: c.setName }, stats: st, psa: { price: psaNow, stats: g }, mates, matePrem, monIdx: mi, mktIdx: mkt, monHot, spotlight: spot,
         ageMonths, phase, printStatus, fair, ratio, target, targetWhy, gap: target != null ? (price / target - 1) * 100 : null, breakeven,
         pillars, demand, value, momentum, budgetFit, score, steps, passes, fails, dist, distLabel: DIST[dist].label, ceiling, ceilingKnown, isTop6, fullArt, psaTrend, confidence, signal, flags, reasons: R,
@@ -602,10 +626,11 @@
     return [
       `Act as a veteran Pokémon TCG singles investor. I buy raw (sometimes PSA 10) singles of popular Pokémon to hold 4+ years. My budget is ${E.fmt$(b.budgetMin)}–${E.fmt$(b.budgetMax)} per card, sweet spot up to ${E.fmt$(b.sweetSpotMax)}. Search the web for recent sales and news on this card, then give me a second opinion.`,
       "",
-      `Card: ${r.lang === "ja" ? "[JAPANESE] " : ""}${r.name} — ${r.group || r.setName}${r.number ? ` #${r.number}` : ""} (my tracker classes it as: ${r.tierLabel}${r.sub ? `, ${r.sub}` : ""}), ${r.groupDate ? `release unknown to my tracker (${r.release || "no date"} is the promo group's start date)` : `released ${r.release || "unknown"}`}`,
+      `Card: ${r.lang === "ja" ? "[JAPANESE] " : ""}${r.name} — ${r.group || r.setName}${r.number ? ` #${r.number}` : ""} (my tracker classes it as: ${r.tierLabel}${r.sub ? `, ${r.sub}` : ""}), ${r.groupDate ? `release unknown to my tracker${r.release ? ` (${r.release} is the group's start date)` : ""}` : `released ${r.release || "unknown"}`}`,
       `TCGplayer market (raw, ${priceDate}): ${E.fmt$(r.price)} (lowest listing ${E.fmt$(r.low)}); 30d ${E.fmtPct(r.stats.ch30)}, 90d ${E.fmtPct(r.stats.ch90)}, 1y high ${E.fmt$(r.stats.high365)}`,
       r.histStart != null ? `My daily price history starts ${E.dayToDate(r.histStart).toISOString().slice(0, 10)}.${r.lowAll != null ? ` Known range ${E.fmt$(r.lowAll)}–${E.fmt$(r.highAll)}${r.runup ? " (a run-up)" : ""}.` : ""}` : "",
-      r.psa.price ? `PSA 10: about ${E.fmt$(r.psa.price)}${r.psaConflict ? ` (Scrydex says ${E.fmt$(r.psaScrydex)} — sources disagree)` : ""}${r.psa9 ? `; PSA 9 about ${E.fmt$(r.psa9)}` : ""}` : "PSA 10: unknown",
+      r.twin ? `Pack original: ${r.twin.name} — ${r.twin.group || r.twin.setName}${r.twin.sub ? ` (${r.twin.sub})` : ""}, ${E.fmt$(r.twin.price)} raw; this card is ${Math.round((r.price / r.twin.price) * 100)}% of that` : r.tier === "deck" ? "This is a theme deck / kit reprint; my tracker doesn't track its pack original" : "",
+      !r.psa.price && r.psaSuspect ? `PSA 10: unverified — Scrydex says ${E.fmt$(r.psaScrydex)}, which looks like another printing's slab` : r.psa.price ? `PSA 10: about ${E.fmt$(r.psa.price)}${r.psaConflict ? ` (Scrydex says ${E.fmt$(r.psaScrydex)} — sources disagree)` : ""}${r.psa9 ? `; PSA 9 about ${E.fmt$(r.psa9)}` : ""}` : "PSA 10: unknown",
       r.fair ? `Like-for-like cards${r.fair.kind === "borrowed" ? " (borrowed estimate)" : ""}: ${r.fair.how}, median ${E.fmt$(r.fair.value)} (this card is ${r.ratio >= 1 ? Math.round((1 - 1 / r.ratio) * 100) + "% under" : Math.round((1 / r.ratio - 1) * 100) + "% over"} that)` : "Like-for-like cards: none to compare with yet",
       r.mates ? `Setmates (same card type in the same set, any Pokémon): median ${E.fmt$(r.mates.median)} across ${r.mates.n} cards; this card is ${r.matePrem.toFixed(1)}× that` : "",
       r.monIdx?.d180 != null ? `${r.pokemon}'s tracked cards: ${E.fmtPct(r.monIdx.d180)} over 6 months (median tracked card ${E.fmtPct(r.mktIdx.d180)})${r.monHot ? " — my tracker calls this a hype cycle" : ""}` : "",

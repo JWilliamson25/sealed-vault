@@ -14,6 +14,32 @@
    "note": "Radiant Collection holo (plain, not full art). NM raw ~$10-13 in 2024; ~$20.95 early 2026 (one tracker, approximate date); peaked ~$63 during the 30th-anniversary run-up. eBay solds ran $26-60 in July 2026, mostly $30s-low $40s. PSA 10 scarce (~5% gem rate).",
    "verified": "2026-11-13"
   },
+  "158738": {
+   "name": "Umbreon - 64/116 — Deck Exclusives 064/116",
+   "dist": "deck",
+   "longLow": {
+    "price": 6.49,
+    "date": "2025-08-25"
+   },
+   "longHigh": {
+    "price": 44.0,
+    "date": "2026-12-02"
+   },
+   "pop": {
+    "psa10": 12,
+    "date": "2026-12-08",
+    "total": 341
+   },
+   "reprint": "same_art",
+   "hype": "Umbreon's Japanese promos and Eevee Heroes cards kept climbing through mid-2026; Japan's 30th Celebration set added an Umbreon ex and an Espeon & Umbreon premium deck set",
+   "note": "Non-holo print of Plasma Freeze 64/116 from the Moltres Legendary Battle Deck (Oct 15 2016, 2 per deck). Scrydex PSA 10 ($15,285) is the holo's / mixed printings. Raw sold $6.49-15 Aug 2025, $44 NM Dec 2 2026. Graded deck-version sales thin: CGC 9 $63-70, PSA 7 $41-102.50, one PSA 8 $250 (Nov 2026).",
+   "sources": [
+    "https://bulbapedia.bulbagarden.net/wiki/Moltres_Legendary_Battle_Deck_(TCG)",
+    "https://www.pricecharting.com/game/pokemon-plasma-freeze/umbreon-64",
+    "https://www.pikawiz.com/cards/pop-report/plasmafreeze"
+   ],
+   "verified": "2026-12-08"
+  },
   "284266": {
    "name": "Gengar — SWSH11: Lost Origin Trainer Gallery TG06/TG30",
    "longLow": {

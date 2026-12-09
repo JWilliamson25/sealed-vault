@@ -26,7 +26,7 @@ from common import DATA, HISTORY_PATH  # noqa: E402
 import collection_sync  # noqa: E402
 from catalog import Catalog  # noqa: E402
 from common import (  # noqa: E402
-    SINGLE_EXCLUDE_RE, SINGLES_HISTORY_PATH, SINGLES_PATH, card_era, card_tier, chase_regexes, single_price,
+    SINGLE_EXCLUDE_RE, SINGLES_HISTORY_PATH, is_deck_group, SINGLES_PATH, card_era, card_tier, chase_regexes, single_price,
 )
 
 FIXTURE: Path | None = None
@@ -302,14 +302,17 @@ def sync_singles(cfg, groups, parent_of, singles, old_singles, price_date, today
             elif SINGLE_EXCLUDE_RE.search(c["name"]) or SINGLE_EXCLUDE_RE.search(c.get("group") or ""):
                 continue
             mon = next((nm for nm, _w, r in rx if r.search(c["name"])), None)
-            tier = card_tier(c["name"], c.get("rarity"), c.get("number"), release, srarity.get(str(c["id"])))
+            deck = is_deck_group(c.get("group") or parent.get("name"))
+            tier = card_tier(c["name"], c.get("rarity"), c.get("number"), release, srarity.get(str(c["id"])),
+                             c.get("group") or parent.get("name"))
             if ja and tier not in ("sir", "alt", "ir", "gold", "gallery_v"):
                 tier = "jp_promo"  # compared only with other Japanese promos
             if c.get("sprice") and c["sprice"] >= 0.25:
                 set_tiers_raw.setdefault(f"{c.get('group') or parent.get('name')}|{tier}", []).append(c["sprice"])
             if not mon:
                 continue
-            era = card_era(release)
+            # A deck-exclusive group's date is when TCGplayer opened the group, not the card's release.
+            era = "unknown" if deck else card_era(release)
             price = c["sprice"]
             if release and price and price >= 60 and (pd - datetime.fromisoformat(release).date()).days <= 300:
                 spotlight_raw.setdefault(mon, []).append({"name": c["name"], "set": parent.get("name", c.get("group")),
@@ -326,7 +329,7 @@ def sync_singles(cfg, groups, parent_of, singles, old_singles, price_date, today
                 "id": c["id"], "name": c["name"], "pokemon": mon, "tier": tier, "era": era,
                 "rarity": c.get("rarity"), "number": c.get("number"), "sub": c.get("sub"),
                 "setId": pgid, "setName": parent.get("name", c.get("group")), "group": c.get("group"),
-                "release": release, "price": price, "low": c.get("low"), "img": c.get("img"), "url": c.get("url"),
+                "release": None if deck else release, "price": price, "low": c.get("low"), "img": c.get("img"), "url": c.get("url"),
                 **({"lang": "ja"} if ja else {}),
             })
 

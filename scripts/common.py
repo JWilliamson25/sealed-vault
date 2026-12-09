@@ -234,11 +234,23 @@ TIER_LABEL = {
 }
 
 
+# Catch-all groups for cards first printed in a pack set and later reprinted in a theme deck, trainer kit
+# or other product (TCGplayer's "Deck Exclusives"). They're other printings of a pack card, usually
+# non-holo, and the group's date is when TCGplayer opened it, not when the card came out.
+DECK_GROUP_RE = re.compile(r"deck exclusive|theme deck|battle academy|trainer kit|league battle deck", re.I)
+
+
+def is_deck_group(group: str | None) -> bool:
+    return bool(DECK_GROUP_RE.search(group or ""))
+
+
 def card_tier(name: str, rarity: str | None, number: str | None, release: str | None,
-              srarity: str | None = None) -> str:
+              srarity: str | None = None, group: str | None = None) -> str:
     """Bucket a single into a rarity tier that long-term buyers treat alike."""
     n, r, num = name or "", (rarity or "").lower(), (number or "").upper()
     year = int(release[:4]) if release else None
+    if is_deck_group(group):
+        return "deck"
     if "special illustration" in r:
         return "sir"
     if re.search(r"alternate (full )?art", n, re.I):
