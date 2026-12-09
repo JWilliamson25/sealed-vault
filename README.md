@@ -71,6 +71,16 @@ Theme deck and trainer kit reprints (TCGplayer's **Deck Exclusives**) get their 
 
 A card with under a year of price history and no researched two-year low shows **Check first** instead of Buy: that's exactly the case where a run-up giving some back looks like a discount. Once its facts are recorded the call updates on its own. "Ask Claude" on a card ends its answer with the facts to record. Long-run lows/highs count for a year, reprint and population for 120 days, sold prices for 45 days.
 
+## Grading gaps
+
+The **Grading gaps** tab lists cards whose raw copies are cheap but whose PSA 9 and PSA 10 copies sell for many times more — cards worth buying raw and grading. It covers the Pokémon in `config.json` → `gradingGaps.pokemon` (popular ones, not just the top 6).
+
+- **Where the numbers come from:** Scrydex. Once a week (`scripts/grading_gaps.py`, workflow **Grading gaps**) it searches every English card of those Pokémon with today's prices and PSA population, and keeps printings where raw near-mint is under `rawMax` and a PSA 10 or PSA 9 is worth far more. Every evening it downloads each candidate's **actual eBay sales from the last 120 days** (raw, PSA 9, PSA 10, with sale dates and links).
+- **Freshness rules:** graded values are medians of real sales in the last 90 days, never a price guide. A grade only counts in the math if it sold within `freshDays` (45); a card is **Verified** only if its PSA 9 or PSA 10 sold at least twice in 90 days, recently, and the sales were downloaded in the last 3 days. Every number on the tab shows its date, and a banner appears if the daily download stops.
+- **Per attempt:** raw price + grading fee + shipping, against PSA's gem rate (scaled down by `oddsHaircut`, because people only submit their best copies) × the sold prices after selling fees, and the raw price back for anything graded 8 or lower.
+- **Cost:** needs the `SCRYDEX_API_KEY` and `SCRYDEX_TEAM_ID` secrets. About 60 credits a day plus ~200 for the weekly search, roughly 2,000–2,500 a month: a Scrydex Starter plan (5,000 credits) covers it. `maxCreditsPerRun` caps every run.
+- **First run:** Actions → **Grading gaps** → Run workflow with “Search for new candidates now” ticked.
+
 ## Older price points from Scrydex (optional, one-time)
 
 Scrydex's API doesn't offer price history for sealed products, but every sealed price it returns includes how much it changed over recent periods (7, 30, 90, 180 days…). `scripts/scrydex_import.py --trends` works back from today's price to rebuild one approximate past price per period, scaled to match TCGplayer, so trend-based calls work without waiting months. It never overwrites real TCGplayer days.

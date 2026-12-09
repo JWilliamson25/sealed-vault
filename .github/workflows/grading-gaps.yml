@@ -1,0 +1,50 @@
+name: Grading gaps
+
+# Cards with cheap raw copies and expensive PSA 9 / PSA 10 sales (the Grading gaps tab).
+# Every day: download each candidate's eBay sales from Scrydex (about 60 credits).
+# Every 7 days: search the Pokémon in config.json → gradingGaps.pokemon for new candidates (~150-250 credits).
+# Needs the SCRYDEX_API_KEY and SCRYDEX_TEAM_ID secrets.
+
+on:
+  schedule:
+    - cron: "41 23 * * *"   # 5:41 pm Central (CST), after the daily price sync
+  workflow_dispatch:
+    inputs:
+      discover:
+        description: "Search for new candidates now (otherwise weekly)"
+        type: boolean
+        default: false
+      max_credits:
+        description: "Stop before using more than this many Scrydex credits"
+        default: "450"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: price-data
+  cancel-in-progress: false
+
+jobs:
+  gaps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download candidates and eBay sales
+        env:
+          SCRYDEX_API_KEY: ${{ secrets.SCRYDEX_API_KEY }}
+          SCRYDEX_TEAM_ID: ${{ secrets.SCRYDEX_TEAM_ID }}
+        run: python scripts/grading_gaps.py --max-credits ${{ inputs.max_credits || '450' }} ${{ inputs.discover && '--discover' || '' }}
+      - name: Commit data
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add data/grading_gaps.json
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "Grading gaps $(date -u +%F)"
+          git pull --rebase --autostash
+          git push
