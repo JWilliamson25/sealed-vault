@@ -84,10 +84,11 @@ def parse_range(v: str) -> dict:
 
 
 def parse_at(v: str) -> dict:
-    m = re.fullmatch(r"\$?([\d.,]+)@(\d{4}-\d{2}-\d{2})", v.strip())
+    m = re.fullmatch(r"\$?([\d.,]+)@(\d{4}-\d{2})(-\d{2})?", v.strip())
     if not m:
-        sys.exit(f"Can't read '{v}'. Use PRICE@YYYY-MM-DD, e.g. 28.48@2025-12-26")
-    return {"price": money(m.group(1)), "date": m.group(2)}
+        sys.exit(f"Can't read '{v}'. Use PRICE@YYYY-MM-DD (or PRICE@YYYY-MM when only the month is known), e.g. 28.48@2025-12-26")
+    # A month without a day (a sale known only to the month) is stored as the 15th.
+    return {"price": money(m.group(1)), "date": m.group(2) + (m.group(3) or "-15")}
 
 
 def card_name(cid: str) -> str:
