@@ -195,10 +195,17 @@ def import_history(api: Api, sets: list[dict], hist: dict, today: date):
                 if px:
                     per_day.setdefault(d, []).append(float(px[0]["market"]))
         need = max(1, int(len(s["topIds"]) * 0.8))
-        for d, vals in per_day.items():
-            if len(vals) >= need:
-                # Scale up for the few cards missing that day so the series doesn't dip on gaps.
-                put(hist, s["id"], d, None, round(sum(vals) * len(s["topIds"]) / len(vals), 2), flag=2)
+        # Scale up for the few cards missing a day so the series doesn't dip on gaps.
+        sums = {d: sum(v) * len(s["topIds"]) / len(v) for d, v in per_day.items() if len(v) >= need}
+        if sums:
+            # Line the history up with today's top 10 (Scrydex's history and its current price can differ a little).
+            recent = [v for d, v in sums.items() if d >= max(sums) - 7]
+            scale = s["top10"] / (sum(recent) / len(recent))
+            if 0.67 <= scale <= 1.5:
+                for d, v in sums.items():
+                    put(hist, s["id"], d, None, round(v * scale, 2), flag=2)
+            else:
+                print(f"  {s['name']}: history skipped (its prices are {scale:.2f}x apart from today's)")
         done.add(s["id"])
         n += 1
         if n % 10 == 0:

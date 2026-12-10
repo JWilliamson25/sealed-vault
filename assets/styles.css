@@ -337,3 +337,25 @@ tbody tr:last-child td { border-bottom: 0; }
   .settable th:nth-child(6), .settable td:nth-child(6), .settable th:nth-child(7), .settable td:nth-child(7) { display: none; }
   .segwrap button { white-space: nowrap; }
 }
+
+/* set values: era and set tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.tile { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 14px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--slab); border-radius: var(--radius-slab); box-shadow: var(--shadow-slab); color: var(--ink); text-decoration: none; }
+.tile:hover { border-color: var(--ink-3); border-top-color: var(--slab); }
+.tile:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tile-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.tile-top:has(.tile-logo) { min-height: 56px; }
+.tile-logo { height: 52px; max-width: 72%; object-fit: contain; object-position: left center; }
+.tile-logo-text { display: flex; align-items: center; font-weight: 800; font-variation-settings: "wdth" 118; color: var(--ink-2); font-size: 1.05rem; line-height: 1.1; }
+.tile-name { font-weight: 700; font-size: 1.0625rem; margin-top: 6px; }
+.tile-sub { font-size: .8125rem; color: var(--ink-3); }
+.mini { width: 100%; height: 52px; margin: 8px 0 4px; display: block; }
+.mini-empty { display: grid; place-items: center; font-size: .75rem; color: var(--ink-3); background: var(--surface-2); border-radius: 6px; }
+.tile-stats { display: flex; gap: 18px; font-size: .75rem; color: var(--ink-3); }
+.tile-stats strong { display: block; font-size: .9375rem; color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { font-size: .75rem; color: var(--ink-3); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; background: var(--surface-2); }
+.chip b { color: var(--ink); font-weight: 700; }
+.era-head { display: flex; align-items: center; gap: 16px; margin: 4px 0 8px; }
+.era-head .tile-logo { height: 56px; max-width: 220px; }
+@media (max-width: 760px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .tile { padding: 10px; } .tile-logo { height: 38px; } .tile-top .sig { font-size: .6875rem; padding: 1px 6px; } .tile-stats { gap: 10px; } }

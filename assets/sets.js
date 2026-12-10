@@ -89,7 +89,7 @@
     });
   }
 
-  const F = { q: "", call: "", era: "", sort: "score", promos: false };
+  const F = { q: "", call: "", sort: "score" };
   let cache = null;
 
   async function load() {
@@ -112,6 +112,82 @@
     newest: { label: "Newest first", fn: (a, b) => (b.release || "").localeCompare(a.release || "") },
   };
 
+  /* ------------------------------------------------------------ mini graphs --- */
+  /** Area sparkline sized to its tile; green when the period is up, red when down. */
+  function mini(pts, label) {
+    if (!pts || pts.length < 2) return `<div class="mini mini-empty">Graph fills in as daily prices build</div>`;
+    const W = 240, H = 52;
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), lo = Math.min(...ys), hi = Math.max(...ys);
+    const X = (x) => 2 + ((x - x0) / (x1 - x0 || 1)) * (W - 4), Y = (y) => H - 4 - ((y - lo) / (hi - lo || 1)) * (H - 10);
+    const line = pts.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
+    const up = ys[ys.length - 1] >= ys[0];
+    const col = up ? "var(--good)" : "var(--bad)";
+    return `<svg class="mini" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${label}">
+      <path d="${line}L${X(x1).toFixed(1)},${H}L${X(x0).toFixed(1)},${H}Z" fill="${col}" opacity=".12"/>
+      <path d="${line}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+  }
+  const setPts = (r) => r.pts.filter((p) => p[2] != null).map((p) => [p[0], p[2]]);
+
+  /** Era index: each set's top 10 as a share of today's, averaged over the sets priced that day. */
+  function eraPts(sets) {
+    const by = new Map();
+    const real = sets.filter((r) => r.kind !== "promo" && r.top10);
+    for (const r of real) for (const [d, v] of setPts(r)) { const a = by.get(d) || []; a.push(v / r.top10); by.set(d, a); }
+    const need = Math.max(2, Math.ceil(real.length * 0.5));
+    return [...by.entries()].filter(([, a]) => a.length >= need || real.length < 2).sort((a, b) => a[0] - b[0]).map(([d, a]) => [d, (a.reduce((x, y) => x + y, 0) / a.length) * 100]);
+  }
+  const median = (a) => { const v = a.filter((x) => x != null).sort((x, y) => x - y); const n = v.length; return n ? (n % 2 ? v[n >> 1] : (v[n / 2 - 1] + v[n / 2]) / 2) : null; };
+
+  function eras(rows) {
+    const m = new Map();
+    for (const r of rows) { const k = r.series || "Other"; (m.get(k) || m.set(k, []).get(k)).push(r); }
+    const thisYear = new Date().getUTCFullYear();
+    return [...m.entries()].map(([name, list]) => {
+      const sets = list.filter((r) => r.kind !== "promo");
+      const years = list.map((r) => +(r.release || "").slice(0, 4)).filter(Boolean);
+      const lo = Math.min(...years), hi = Math.max(...years);
+      const first = sets.slice().sort((a, b) => (a.release || "").localeCompare(b.release || "")).find((r) => r.logo);
+      return {
+        name, list, sets, logo: first?.logo || null, latest: hi || 0,
+        years: !years.length ? "" : hi >= thisYear ? `${lo}+` : lo === hi ? `${lo}` : `${lo}–${hi}`,
+        cards: list.reduce((a, r) => a + (r.seen || r.n || 0), 0),
+        m90: median(sets.map((r) => r.c[90].top)), buys: sets.filter((r) => r.call === "buy" || r.call === "accumulate").length,
+        pts: eraPts(sets),
+      };
+    }).sort((a, b) => b.latest - a.latest || a.name.localeCompare(b.name));
+  }
+
+  // Set and series logos come from Scrydex; without one the tile just shows its name below.
+  const logoImg = (src, alt, esc) => (src ? `<img class="tile-logo" src="${esc(src)}" alt="${esc(alt)} logo" loading="lazy" onerror="this.remove()">` : "");
+
+  function setTile(r, esc) {
+    return `<a class="tile set-tile" href="#setvalues/set/${encodeURIComponent(r.id)}">
+      <div class="tile-top">${logoImg(r.logo, r.name, esc)}<span class="sig ${CALLS[r.call].cls}">${CALLS[r.call].label}</span></div>
+      <div class="tile-name">${esc(r.name)}</div>
+      <div class="tile-sub">${r.release ? fmtDate(r.release) : "release date unknown"}${r.kind === "promo" ? " · promo group" : ""}</div>
+      ${mini(setPts(r).map(([d, v]) => [d, v]), `Top 10 value of ${esc(r.name)} over time`)}
+      <div class="tile-stats">
+        <div>Top 10<strong>${money(r.top10)}</strong></div>
+        <div>90d<strong>${pctCell(r.c[90].top)}</strong></div>
+        <div>180d<strong>${pctCell(r.c[180].top)}</strong></div>
+      </div>
+      <div class="chips"><span class="chip"><b>${r.seen || r.n}</b> cards</span>${r.breadth90 != null ? `<span class="chip"><b>${Math.round(r.breadth90 * 100)}%</b> rising</span>` : ""}<span class="chip">score <b>${r.score}</b></span></div>
+    </a>`;
+  }
+
+  function eraTile(e, esc) {
+    return `<a class="tile era-tile" href="#setvalues/era/${encodeURIComponent(e.name)}">
+      <div class="tile-top">${logoImg(e.logo, e.name, esc)}</div>
+      <div class="tile-name">${esc(e.name)}</div>
+      <div class="tile-sub">${esc(e.years)}</div>
+      ${mini(e.pts, `${esc(e.name)} sets over time`)}
+      <div class="tile-stats"><div>Median set, 90d<strong>${pctCell(e.m90)}</strong></div>${e.buys ? `<div>Worth a look<strong>${e.buys} set${e.buys === 1 ? "" : "s"}</strong></div>` : ""}</div>
+      <div class="chips"><span class="chip"><b>${e.sets.length}</b> set${e.sets.length === 1 ? "" : "s"}</span><span class="chip"><b>${e.cards.toLocaleString()}</b> cards</span></div>
+    </a>`;
+  }
+
+  /* ----------------------------------------------------------------- views --- */
   async function render(main, ctx) {
     const { esc } = ctx;
     main.innerHTML = `<h1>Set values</h1><p class="lede">Loading…</p>`;
@@ -119,64 +195,77 @@
     if (main.dataset.view !== "setvalues") return;
     if (!data) {
       main.innerHTML = `<h1>Set values</h1><div class="empty" style="margin-top:16px;text-align:left">
-        <p><strong>No set data yet.</strong> Actions → <strong>Set values</strong> → Run workflow. Tick “Also import daily history” the first time for full charts (about 10,000 Scrydex credits, once). After that it runs every evening (about 250–300 credits a day).</p></div>`;
+        <p><strong>No set data yet.</strong> Actions → <strong>Set values</strong> → Run workflow. Tick “Also import daily history” the first time for full graphs (about 10,000 Scrydex credits, once). After that it runs every evening (about 250–300 credits a day).</p></div>`;
       return;
     }
     const rows = analyse(data.index, data.hist, ctx);
-    const arg = decodeURIComponent((location.hash.split("/")[1] || ""));
-    if (arg) return detail(main, ctx, rows.find((r) => r.id === arg), rows);
+    const parts = location.hash.slice(1).split("/").map(decodeURIComponent);
+    if (parts[1] === "set" || (parts[1] && parts[1] !== "era")) return detail(main, ctx, rows.find((r) => r.id === (parts[1] === "set" ? parts[2] : parts[1])), rows);
+    const eraList = eras(rows);
+    if (parts[1] === "era") return eraView(main, ctx, eraList.find((e) => e.name === parts[2]), rows, data);
+
     const age = Math.floor((Date.now() - Date.parse(data.index.checkedAt)) / DAY);
-    const eras = [...new Set(rows.map((r) => r.series).filter(Boolean))];
-    const shown = rows.filter((r) => F.promos || r.kind !== "promo");
-    const counts = Object.fromEntries(Object.keys(CALLS).map((k) => [k, shown.filter((r) => r.call === k).length]));
+    const real = rows.filter((r) => r.kind !== "promo");
+    const counts = Object.fromEntries(Object.keys(CALLS).map((k) => [k, real.filter((r) => r.call === k).length]));
     main.innerHTML = `
       <h1>Set values</h1>
-      <p class="lede">What every English set's cards are worth and how fast that's moving. <strong>Top 10</strong> is the set's ten most valuable cards today — the chase basket investors buy. Changes compare the same cards' prices then.</p>
+      <p class="lede">Every English set's cards, priced daily. Pick an era, then a set. Graphs show each set's <strong>top 10</strong> — its ten most valuable cards today, the chase basket investors buy.</p>
       ${age > 1 ? `<div class="banner" style="padding:0;margin:12px 0 0"><p><strong>Set prices are ${age} days old.</strong> The Set values workflow should run every evening — check the Actions tab.</p></div>` : ""}
-      <p class="small muted" style="margin:10px 0 0">Scrydex raw near-mint prices as of ${fmtDate(data.index.asOf)} · ${rows.length} sets · ${data.index.historySets ? `daily top-10 history imported for ${data.index.historySets} sets` : "changes before today are rebuilt from Scrydex's 7/30/90/180-day price trends (daily history builds from here)"}.</p>
+      <p class="small muted" style="margin:10px 0 0">Scrydex raw near-mint prices as of ${fmtDate(data.index.asOf)} · ${real.length} sets · ${data.index.historySets ? `daily history imported for ${data.index.historySets} sets` : "points before today rebuilt from Scrydex's 7/30/90/180-day price trends"}.</p>
       <div class="controls">
-        <div class="seg segwrap" role="group" aria-label="Call">
-          <button data-scall="" aria-pressed="${F.call === ""}">All</button>
+        <input type="search" id="setq" placeholder="Search any set" value="${esc(F.q)}" aria-label="Search sets">
+        <div class="seg segwrap" role="group" aria-label="Calls">
+          <button data-scall="" aria-pressed="${F.call === ""}">Eras</button>
           ${["buy", "accumulate", "overheated", "falling"].map((k) => `<button data-scall="${k}" aria-pressed="${F.call === k}">${CALLS[k].label} (${counts[k]})</button>`).join("")}
         </div>
-        <input type="search" id="setq" placeholder="Search set" value="${esc(F.q)}" aria-label="Search sets">
-        <select id="setera" aria-label="Series"><option value="">All series</option>${eras.map((e) => `<option ${F.era === e ? "selected" : ""}>${esc(e)}</option>`).join("")}</select>
-        <select id="setsort" aria-label="Sort">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${F.sort === k ? "selected" : ""}>${v.label}</option>`).join("")}</select>
-        <label class="small" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="setpromo" ${F.promos ? "checked" : ""}> Promo groups</label>
         <button class="btn" id="setask">Ask Claude for set picks</button>
       </div>
-      <div class="table-wrap"><table class="settable">
-        <thead><tr><th>Set</th><th class="num">Top 10</th><th class="num">30d</th><th class="num">90d</th><th class="num">180d</th><th class="num">1y</th><th class="num">Cards rising</th><th>Call</th></tr></thead>
-        <tbody id="setbody"></tbody></table></div>
-      <details class="small muted" style="margin-top:20px"><summary>How the calls work</summary>
-        <p>${Object.entries(CALLS).map(([, v]) => `<strong>${v.label}</strong>`).join(", ")}. Most cautious rule first: <strong>Falling</strong> — top 10 down 8%+ in 30 days and 15%+ in 90. <strong>Overheated</strong> — top 10 up ${(ctx.config.setValues?.buyMax90) ?? 60}%+ in 90 days or 25%+ in 30. <strong>Still printing</strong> — under a year old. <strong>Buy into</strong> — at least two years old, top 10 up 8% or more in 90 days without going parabolic, still rising this month, and at least 55% of its $1+ cards rising (a whole-set move, like Arceus). <strong>Accumulate</strong> — at least two years old, flat or down over six months, turning up this month, most cards rising. The score adds steady momentum, breadth, age, chase Pokémon in the top 10, and whether the set is more than one card. “Cards rising” is the share of cards worth $1+ that are up over 90 days. Changes before real daily history exists are rebuilt from Scrydex's per-card trends. Heuristics, not financial advice.</p></details>`;
+      <div id="setgrid"></div>
+      ${howCalls(ctx)}`;
     const draw = () => {
       const q = F.q.trim().toLowerCase();
-      const list = shown.filter((r) => (!F.call || r.call === F.call) && (!F.era || r.series === F.era) && (!q || r.name.toLowerCase().includes(q))).sort(SORTS[F.sort].fn);
-      main.querySelector("#setbody").innerHTML = list.map((r) => `<tr data-set="${esc(r.id)}" tabindex="0">
-        <td class="pname">${esc(r.name)}<div class="small muted">${esc(r.series || "")}${r.release ? ` · ${r.release.slice(0, 4)}` : ""}${r.chaseCards.length ? ` · ${esc([...new Set(r.chaseCards.map((x) => x.chase))].slice(0, 3).join(", "))}` : ""}</div></td>
-        <td class="num">${money(r.top10)}<div class="small muted">set ${money(r.value)}</div></td>
-        <td class="num">${pctCell(r.c[30].top)}</td><td class="num">${pctCell(r.c[90].top)}</td><td class="num">${pctCell(r.c[180].top)}</td><td class="num">${pctCell(r.c[365].top)}</td>
-        <td class="num">${r.breadth90 == null ? "—" : Math.round(r.breadth90 * 100) + "%"}</td>
-        <td><span class="sig ${CALLS[r.call].cls}">${CALLS[r.call].label}</span><div class="small muted">score ${r.score}</div></td></tr>`).join("") || `<tr><td colspan="8" class="muted">No sets match.</td></tr>`;
+      const grid = main.querySelector("#setgrid");
+      if (!q && !F.call) { grid.innerHTML = `<div class="tiles">${eraList.map((e) => eraTile(e, esc)).join("")}</div>`; return; }
+      const list = real.filter((r) => (!F.call || r.call === F.call) && (!q || r.name.toLowerCase().includes(q) || (r.series || "").toLowerCase().includes(q))).sort(SORTS.score.fn);
+      grid.innerHTML = list.length ? `<p class="small muted">${list.length} set${list.length === 1 ? "" : "s"}${F.call ? ` called ${CALLS[F.call].label}` : ""}${q ? ` matching “${esc(F.q)}”` : ""}</p><div class="tiles">${list.map((r) => setTile(r, esc)).join("")}</div>` : `<div class="empty">No sets match.</div>`;
     };
     main.querySelectorAll("[data-scall]").forEach((x) => (x.onclick = () => { F.call = x.dataset.scall; render(main, ctx); }));
-    const upd = () => { F.q = main.querySelector("#setq").value; F.era = main.querySelector("#setera").value; F.sort = main.querySelector("#setsort").value; draw(); };
-    ["#setq", "#setera", "#setsort"].forEach((x) => main.querySelector(x).addEventListener("input", upd));
-    main.querySelector("#setpromo").onchange = (e) => { F.promos = e.target.checked; render(main, ctx); };
-    main.querySelector("#setbody").addEventListener("click", (e) => { const tr = e.target.closest("tr[data-set]"); if (tr) location.hash = "#setvalues/" + encodeURIComponent(tr.dataset.set); });
-    main.querySelector("#setbody").addEventListener("keydown", (e) => { if (e.key === "Enter") { const tr = e.target.closest("tr[data-set]"); if (tr) tr.click(); } });
-    main.querySelector("#setask").onclick = () => ctx.askClaude(picksPrompt(shown, data.index, ctx));
+    main.querySelector("#setq").addEventListener("input", (e) => { F.q = e.target.value; draw(); });
+    main.querySelector("#setask").onclick = () => ctx.askClaude(picksPrompt(real, data.index, ctx));
     draw();
   }
+
+  function eraView(main, ctx, e, rows, data) {
+    const { esc } = ctx;
+    if (!e) { location.hash = "#setvalues"; return; }
+    main.innerHTML = `
+      <p><a href="#setvalues">← All eras</a></p>
+      <div class="era-head">${logoImg(e.logo, e.name, esc)}<div><h1 style="margin:0">${esc(e.name)}</h1><p class="lede" style="margin:2px 0 0">${esc(e.years)} · ${e.sets.length} sets · ${e.cards.toLocaleString()} cards · median set ${pctTxt(e.m90)} over 90 days</p></div></div>
+      <div class="controls">
+        <select id="setsort" aria-label="Sort">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${F.sort === k ? "selected" : ""}>${v.label}</option>`).join("")}</select>
+      </div>
+      <div id="eragrid"></div>
+      ${howCalls(ctx)}`;
+    const draw = () => {
+      const sets = e.sets.slice().sort(SORTS[F.sort].fn), promos = e.list.filter((r) => r.kind === "promo");
+      main.querySelector("#eragrid").innerHTML = `<div class="tiles">${sets.map((r) => setTile(r, esc)).join("")}</div>
+        ${promos.length ? `<h2 style="margin-top:24px">Promo groups</h2><p class="small muted">Cards released over several years, so their graph mixes many markets.</p><div class="tiles">${promos.map((r) => setTile(r, esc)).join("")}</div>` : ""}`;
+    };
+    main.querySelector("#setsort").addEventListener("input", (ev) => { F.sort = ev.target.value; draw(); });
+    draw();
+    window.scrollTo(0, 0);
+  }
+
+  const howCalls = (ctx) => `<details class="small muted" style="margin-top:20px"><summary>How the calls work</summary>
+        <p>Most cautious rule first: <strong>Falling</strong> — top 10 down 8%+ in 30 days and 15%+ in 90. <strong>Overheated</strong> — top 10 up ${(ctx.config.setValues?.buyMax90) ?? 60}%+ in 90 days or 25%+ in 30. <strong>Still printing</strong> — under a year old. <strong>Buy into</strong> — at least two years old, top 10 up 8% or more in 90 days without going parabolic, still rising this month, and at least 55% of its $1+ cards rising (a whole-set move, like Arceus). <strong>Accumulate</strong> — at least two years old, flat or down over six months, turning up this month, most cards rising. Otherwise <strong>Watch</strong>. The score adds steady momentum, breadth, age, chase Pokémon in the top 10, and whether the set is more than one card. “Rising” is the share of cards worth $1+ that are up over 90 days. Era graphs average each set's top 10 as a share of today's value. Points before real daily history are rebuilt from Scrydex's per-card trends. Heuristics, not financial advice.</p></details>`;
 
   function detail(main, ctx, r, rows) {
     const { esc } = ctx;
     if (!r) { location.hash = "#setvalues"; return; }
     const st = CALLS[r.call];
     main.innerHTML = `
-      <p><a href="#setvalues">← All sets</a></p>
-      <h1>${esc(r.name)}</h1>
+      <p><a href="#setvalues">All eras</a> / <a href="#setvalues/era/${encodeURIComponent(r.series || "Other")}">${esc(r.series || "Other")}</a></p>
+      <div class="era-head">${logoImg(r.logo, r.name, esc)}<h1 style="margin:0">${esc(r.name)}</h1></div>
       <p class="lede">${esc(r.series || "")}${r.release ? ` · released ${fmtDate(r.release)}` : ""} · ${r.n} cards priced · Scrydex raw near-mint, ${fmtDate(cache.index.asOf)}</p>
       <div class="controls"><span class="sig ${st.cls}">${st.label}</span><span class="small">score ${r.score}</span><button class="btn" id="set1ask">Ask Claude about this set</button></div>
       <p>${esc(r.why)}</p>
@@ -190,7 +279,7 @@
       <p class="small muted">${r.imported ? "Daily points from Scrydex's price history for today's top 10 cards." : ""} ${r.rebuilt ? "Some points are rebuilt from Scrydex's 7/30/90/180-day trends." : ""} A year of real history needs the daily run to keep going until ${fmtDate(new Date(Date.parse(cache.index.asOf) + 365 * DAY).toISOString())}${r.imported ? " (or less, counting the imported history)" : ""}.</p>
       <h2 style="margin-top:20px">Top 10 cards</h2>
       <div class="table-wrap"><table><thead><tr><th>Card</th><th class="num">Raw NM</th><th class="num">30d</th><th class="num">90d</th><th class="num">180d</th></tr></thead><tbody>
-        ${r.cards.map((x) => `<tr><td class="pname">${esc(x.name)} <span class="muted small">${esc(x.number || "")} · ${esc(variantName(x.variant))}</span>${x.chase ? ` <span class="tier-tag">· ${esc(x.chase)}</span>` : ""}</td><td class="num">${money(x.price)}</td><td class="num">${pctCell(x.ch30)}</td><td class="num">${pctCell(x.ch90)}</td><td class="num">${pctCell(x.ch180)}</td></tr>`).join("")}
+        ${r.cards.map((x) => `<tr><td class="pname">${esc(x.name)} <span class="muted small">${esc(x.number || "")} · ${esc(variantName(x.variant))}</span>${x.chase && !x.name.toLowerCase().startsWith(x.chase.toLowerCase()) ? ` <span class="tier-tag">· ${esc(x.chase)}</span>` : ""}</td><td class="num">${money(x.price)}</td><td class="num">${pctCell(x.ch30)}</td><td class="num">${pctCell(x.ch90)}</td><td class="num">${pctCell(x.ch180)}</td></tr>`).join("")}
       </tbody></table></div>
       <p class="small">${r.inBudget.length ? `In your budget (${money(ctx.budget.budgetMin)}–${money(ctx.budget.budgetMax)}): ${r.inBudget.map((x) => `${esc(x.name)} ${money(x.price)}`).join(" · ")}.` : `None of its top 10 cards are in your ${money(ctx.budget.budgetMin)}–${money(ctx.budget.budgetMax)} budget.`} The Singles tab scores individual cards of your top-6 Pokémon.</p>`;
     const pts = r.pts.filter((p) => p[2] != null).map((p) => [dayDate(p[0]).getTime(), p[2]]);
