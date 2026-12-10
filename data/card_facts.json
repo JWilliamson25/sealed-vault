@@ -14,6 +14,37 @@
    "note": "Radiant Collection holo (plain, not full art). NM raw ~$10-13 in 2024; ~$20.95 early 2026 (one tracker, approximate date); peaked ~$63 during the 30th-anniversary run-up. eBay solds ran $26-60 in July 2026, mostly $30s-low $40s. PSA 10 scarce (~5% gem rate).",
    "verified": "2026-11-13"
   },
+  "127193": {
+   "name": "Umbreon GX (Secret) — SM Base Set 154/149",
+   "sold": {
+    "low": 102.0,
+    "high": 130.0,
+    "median": 110.0,
+    "date": "2026-12-08"
+   },
+   "psa10Sold": {
+    "low": 1050.0,
+    "high": 1325.0,
+    "date": "2026-12-08"
+   },
+   "psa9Sold": {
+    "price": 118.0,
+    "date": "2026-12-08"
+   },
+   "pop": {
+    "psa10": 1103,
+    "date": "2026-12-10",
+    "total": 4467
+   },
+   "reprint": "none",
+   "hype": "Umbreon among the most collected Pokemon (Moonbreon, Prismatic Evolutions Umbreon ex); graded cooling",
+   "note": "NM TCGplayer solds 11-23..12-09: 130,109.99,110,105,121.89,102.46; eBay mixed-condition $44-130; ~$140 2026-08; PSA10 was $1,500-1,775 late Oct",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-sun-&-moon/umbreon-gx-154",
+    "https://www.pokeinvest.io/card/47788"
+   ],
+   "verified": "2026-12-08"
+  },
   "158738": {
    "name": "Umbreon - 64/116 — Deck Exclusives 064/116",
    "dist": "deck",
@@ -37,6 +68,134 @@
     "https://bulbapedia.bulbagarden.net/wiki/Moltres_Legendary_Battle_Deck_(TCG)",
     "https://www.pricecharting.com/game/pokemon-plasma-freeze/umbreon-64",
     "https://www.pikawiz.com/cards/pop-report/plasmafreeze"
+   ],
+   "verified": "2026-12-08"
+  },
+  "232496": {
+   "name": "Charizard VMAX — Shining Fates: Shiny Vault SV107/SV122",
+   "sold": {
+    "low": 80.0,
+    "high": 125.0,
+    "median": 103.0,
+    "date": "2026-12-08"
+   },
+   "psa10Sold": {
+    "low": 183.5,
+    "high": 325.0,
+    "date": "2026-12-08"
+   },
+   "psa9Sold": {
+    "price": 120.0,
+    "date": "2026-12-08"
+   },
+   "pop": {
+    "psa10": 37318,
+    "date": "2026-12-10",
+    "total": 50124
+   },
+   "reprint": "none",
+   "hype": "Steady Charizard demand only; no card-specific catalyst",
+   "note": "41 raw solds 2026-11-11..12-08 (eBay $80-115 weaker than TCGplayer $100-117); Oct TCGplayer $105-120; raw ~= PSA9 money; ~74% gem rate; peak likely 2021 (undated)",
+   "sources": [
+    "https://www.pricecharting.com/game/1341657",
+    "https://www.pokeinvest.io/card/shining-fates/charizard-vmax-sv107"
+   ],
+   "verified": "2026-12-08"
+  },
+  "253147": {
+   "name": "Mew V (Alternate Full Art) — SWSH08: Fusion Strike 251/264",
+   "longHigh": {
+    "price": 151.64,
+    "date": "2025-09-15"
+   },
+   "sold": {
+    "low": 67.0,
+    "high": 110.0,
+    "median": 93.0,
+    "date": "2026-12-08"
+   },
+   "psa10Sold": {
+    "low": 330.0,
+    "high": 519.0,
+    "date": "2026-12-08"
+   },
+   "psa9Sold": {
+    "price": 110.0,
+    "date": "2026-12-08"
+   },
+   "pop": {
+    "psa10": 6061,
+    "date": "2026-10",
+    "total": 13833
+   },
+   "reprint": "none",
+   "hype": "Mew is a headline 30th-anniversary Pokemon (30th Celebration Mew ex SIR, RGB Mews); Fusion Strike chase",
+   "note": "2-yr high is TCGplayer market high (evoterminal), Feb-2024 low $27.66 outside window; 41 raw solds 2026-11-10..12-09; flat last 30d after -11% 90d; CGC 594/1789 tens",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-fusion-strike/mew-v-251",
+    "https://evoterminal.com/card/253147"
+   ],
+   "verified": "2026-12-08"
+  },
+  "263872": {
+   "name": "Charizard V (Full Art) — SWSH09: Brilliant Stars 153/172",
+   "sold": {
+    "low": 20.5,
+    "high": 45.23,
+    "median": 30.76,
+    "date": "2026-12-08"
+   },
+   "psa10Sold": {
+    "low": 155.96,
+    "high": 250.0,
+    "date": "2026-12-08"
+   },
+   "psa9Sold": {
+    "price": 52.0,
+    "date": "2026-12-08"
+   },
+   "pop": {
+    "psa10": 4405,
+    "date": "2026-12-10",
+    "total": 8172
+   },
+   "reprint": "none",
+   "hype": "General Charizard / 30th-anniversary demand; nothing card-specific",
+   "note": "38 raw solds 2026-11-11..12-07; Oct TCGplayer $25-33 - flat ~$30 since Oct; PSA10 sliding (Oct $200-280 -> Dec $170-210); ~54% gem rate",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-brilliant-stars/charizard-v-153",
+    "https://www.pokeinvest.io/card/5970"
+   ],
+   "verified": "2026-12-08"
+  },
+  "263873": {
+   "name": "Charizard V (Alternate Full Art) — SWSH09: Brilliant Stars 154/172",
+   "sold": {
+    "low": 169.0,
+    "high": 288.0,
+    "median": 233.0,
+    "date": "2026-12-08"
+   },
+   "psa10Sold": {
+    "low": 650.0,
+    "high": 800.0,
+    "date": "2026-12-08"
+   },
+   "psa9Sold": {
+    "price": 245.0,
+    "date": "2026-12-08"
+   },
+   "pop": {
+    "psa10": 15569,
+    "date": "2026-10",
+    "total": 30701
+   },
+   "reprint": "none",
+   "hype": "Charizard / Mega Charizard and 30th anniversary; graded holding better than raw",
+   "note": "365d high $351 (app, month unknown); ~$222.50 monthly median ~2025-12 (pokevalues); TCGplayer Oct $240-298, Nov $220-258, Dec eBay $169-250; excluded Chinese 132/127 sales",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-brilliant-stars/charizard-v-154",
+    "https://cardladder.com/ladder/card/ETxoKsfShko6cdqSPCN7"
    ],
    "verified": "2026-12-08"
   },
@@ -74,6 +233,154 @@
     "https://thecardshopfinder.com/shop/pokemon/sealed/lost-origin/"
    ],
    "verified": "2026-11-13"
+  },
+  "478058": {
+   "name": "Pikachu — SWSH: Crown Zenith: Galarian Gallery GG30/GG70",
+   "sold": {
+    "low": 23.0,
+    "high": 48.0,
+    "median": 33.0,
+    "date": "2026-12-08"
+   },
+   "psa10Sold": {
+    "low": 390.0,
+    "high": 545.0,
+    "date": "2026-12-08"
+   },
+   "psa9Sold": {
+    "price": 50.0,
+    "date": "2026-12-08"
+   },
+   "pop": {
+    "psa10": 4209,
+    "date": "2026-12-08",
+    "total": 15396
+   },
+   "reprint": "none",
+   "hype": "30th-anniversary Pikachu demand drove ~5x rise late 2024 to mid-2026; unwinding since",
+   "note": "~39 raw solds 2026-11-11..12-09; TCGplayer 09-21..10-01 $35-55, Oct $35-43, Nov $31-37, Dec $25-48; PokePrices -12% 30d, -23% 90d, +454% 2y; highest recent raw sale $54.99 2026-10-01",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-crown-zenith/pikachu-gg30",
+    "https://www.pokeinvest.io/card/crown-zenith/pikachu-gg30"
+   ],
+   "verified": "2026-12-08"
+  },
+  "478103": {
+   "name": "Pikachu (Secret) — SWSH: Crown Zenith 160/159",
+   "sold": {
+    "low": 26.0,
+    "high": 65.0,
+    "median": 35.0,
+    "date": "2026-12-08"
+   },
+   "psa10Sold": {
+    "low": 170.0,
+    "high": 353.0,
+    "date": "2026-12-08"
+   },
+   "psa9Sold": {
+    "price": 42.0,
+    "date": "2026-12-08"
+   },
+   "pop": {
+    "psa10": 30600,
+    "date": "2026-10",
+    "total": 57218
+   },
+   "reprint": "none",
+   "hype": "General Pikachu/30th-anniversary demand, but 30th Celebration Pikachu ex SIRs pull buyers away",
+   "note": "90-day range $32.68-49.36 (glint, 2026-09-11..12-09), at window lows; Sep $45-50, Oct $33-46, Nov-Dec $26-40; ~53% gem rate",
+   "sources": [
+    "https://pricecharting.com/game/pokemon-crown-zenith/pikachu-160",
+    "https://glint.gg/cards/pokemon/swsh12pt5/pikachu-secret-160/"
+   ],
+   "verified": "2026-12-08"
+  },
+  "509980": {
+   "name": "Charizard ex - 223/197 — SV03: Obsidian Flames 223/197",
+   "longLow": {
+    "price": 60.0,
+    "date": "2025-04-15"
+   },
+   "sold": {
+    "low": 60.0,
+    "high": 95.0,
+    "median": 82.0,
+    "date": "2026-12-08"
+   },
+   "psa10Sold": {
+    "low": 520.0,
+    "high": 695.0,
+    "date": "2026-12-08"
+   },
+   "psa9Sold": {
+    "price": 121.0,
+    "date": "2026-12-08"
+   },
+   "pop": {
+    "psa10": 12647,
+    "date": "2026-10",
+    "total": 54455
+   },
+   "reprint": "none",
+   "hype": "Mega Charizard chase (Phantasmal Flames) and 30th-anniversary Charizard interest drove 2025-09 and mid-2026 spikes; fading",
+   "note": "365d high $139 (~2026-06, app/cardtrack); raw TCGplayer Sep $95-108, Oct $85-99, mid-Nov $79-92; PSA10 falling; huge pop",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-obsidian-flames/charizard-ex-223",
+    "https://www.wargamer.com/pokemon-trading-card-game/charizard-ex-223-phantasmal"
+   ],
+   "verified": "2026-12-08"
+  },
+  "517045": {
+   "name": "Charizard ex - 199/165 — SV: Scarlet & Violet 151 199/165",
+   "sold": {
+    "low": 215.0,
+    "high": 360.0,
+    "median": 280.0,
+    "date": "2026-12-08"
+   },
+   "psa10Sold": {
+    "low": 1000.0,
+    "high": 1250.0,
+    "date": "2026-12-08"
+   },
+   "psa9Sold": {
+    "price": 305.0,
+    "date": "2026-12-08"
+   },
+   "pop": {
+    "psa10": 29136,
+    "date": "2026-12-06",
+    "total": 108068
+   },
+   "reprint": "risk",
+   "hype": "Steady Charizard demand; flagship 151 chase cooling from Aug-Sep 2026 peak",
+   "note": "Raw ~$365 Aug-Sep 2026 (TCGplayer $379.98 on 2026-09-28), ~$300 Oct, ~$280 Nov-Dec; 151 set reprinted repeatedly; SVP 161 is different art; PSA10 only ~3.8x raw",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-scarlet-&-violet-151/charizard-ex-199",
+    "https://www.pokeinvest.io/card/45353"
+   ],
+   "verified": "2026-12-08"
+  },
+  "88088": {
+   "name": "Pikachu — Majestic Dawn 70/100",
+   "psa9Sold": {
+    "price": 1500.0,
+    "date": "2026-12-08"
+   },
+   "pop": {
+    "psa10": 4,
+    "date": "2026-10-30",
+    "total": 246
+   },
+   "reprint": "none",
+   "hype": "Value is in grading: tiny PSA 9/10 pop has spiked graded prices; raw demand thin and flat",
+   "note": "No dated NM raw solds in last 4 weeks; TCGplayer NM $68.99 2026-04-14, $65 2026-08-07; PSA10 only sale $700 2022-04; PSA9 $1,000-1,150 May 2026 vs $190.50 Dec 2024; same art exists as stamped Platinum/BK variant (separate card); app's Scrydex PSA10 $125 looks wrong for this printing",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-majestic-dawn/pikachu-reverse-holo-70",
+    "https://www.pokeinvest.io/card/37598"
+   ],
+   "verified": "2026-12-08"
   }
  }
 }
