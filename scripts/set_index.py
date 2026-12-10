@@ -38,6 +38,8 @@ OUT = DATA / "sets_index.json"
 HIST = DATA / "sets_history.json"
 PERIODS = (7, 30, 90, 180)
 TOP_N = 10
+TIME_LIMIT = 85 * 60  # seconds: stop and save well inside the workflow's 120-minute limit
+STARTED = __import__("time").monotonic()
 SECONDARY = re.compile(r"first ?edition|shadowless|1st", re.I)  # separate markets; the main printing is the unlimited one
 
 
@@ -179,6 +181,9 @@ def import_history(api: Api, sets: list[dict], hist: dict, today: date):
     for s in sorted(sets, key=lambda s: -s["top10"]):
         if s["id"] in done or s["kind"] == "promo":
             continue
+        if __import__("time").monotonic() - STARTED > TIME_LIMIT:
+            print(f"  Stopping at the time limit after {n} sets; re-run to continue (finished sets are skipped).")
+            break
         per_day: dict[int, list] = {}
         for sid, variant in s["topIds"]:
             params = {"start_date": start, "end_date": end, "page_size": 100, "condition": "NM"}
