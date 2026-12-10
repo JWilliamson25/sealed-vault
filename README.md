@@ -44,6 +44,8 @@ The **Collection** tab keeps what you own — cards and sealed, English and Japa
 - **Graded:** pick the grade; value uses the PSA 10 price when known, or a graded value you enter.
 - **Catalog:** the daily sync writes `data/catalog/en.json` (every English Pokémon product, rebuilt daily) and `data/catalog/ja.json` (Japanese, rebuilt weekly).
 - **Daily value history:** add the same token as the `COLLECTION_TOKEN` secret on this repo (and a `COLLECTION_REPO` variable if your private repo has another name). Each sync then appends your items' prices to `price_history.json` in the private repo. Action logs only print counts.
+- **Raw condition:** raw cards carry a condition (NM, LP, MP, HP, Damaged). TCGplayer's data is near-mint only, so lower conditions are valued at 85%, 70%, 50% and 30% of NM (`config.json` → `collection.conditionMultipliers`).
+- **Graded prices, automatically:** the **Collection graded prices** workflow runs daily (with `SCRYDEX_API_KEY`, `SCRYDEX_TEAM_ID` and `COLLECTION_TOKEN`). It finds each graded card in your collection (PSA, BGS, CGC or TAG, any grade) on Scrydex and saves the median of that grade's recent eBay sales (last 90 days, or the latest 3 in 200 days for rarely sold grades) to `graded_prices.json` in your private repo. About 1 Scrydex credit per graded card a day, plus a one-time search per new card. A graded value you type in still overrides it.
 
 ## Singles
 

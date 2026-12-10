@@ -1,0 +1,37 @@
+name: Collection graded prices
+
+# Graded cards in your private collection (PSA, BGS, CGC, TAG — any grade) are valued at the median of
+# their recent eBay sales for that grade. Daily, this finds each graded card's sales through Scrydex and
+# saves graded_prices.json to your PRIVATE collection repo; nothing is committed here, and the log only
+# shows counts. About 1 Scrydex credit per graded card per day (plus a one-time search per new card).
+# Needs SCRYDEX_API_KEY, SCRYDEX_TEAM_ID and COLLECTION_TOKEN.
+
+on:
+  schedule:
+    - cron: "13 0 * * *"    # 6:13 pm Central (CST), after the daily price sync
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Refresh every graded card now, even ones checked today"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  graded:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Graded sales for your collection
+        env:
+          SCRYDEX_API_KEY: ${{ secrets.SCRYDEX_API_KEY }}
+          SCRYDEX_TEAM_ID: ${{ secrets.SCRYDEX_TEAM_ID }}
+          COLLECTION_TOKEN: ${{ secrets.COLLECTION_TOKEN }}
+          COLLECTION_REPO: ${{ vars.COLLECTION_REPO }}
+        run: python scripts/collection_graded.py ${{ inputs.force && '--force' || '' }}

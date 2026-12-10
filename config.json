@@ -1,7 +1,11 @@
 {
   "collection": {
     "_comment": "Raw singles in your collection are valued at this share of TCGplayer's near-mint price by condition (the catalog only has NM prices).",
-    "conditionMultipliers": { "NM": 1, "LP": 0.85, "MP": 0.7, "HP": 0.5, "DMG": 0.3 }
+    "conditionMultipliers": { "NM": 1, "LP": 0.85, "MP": 0.7, "HP": 0.5, "DMG": 0.3 },
+    "graded": {
+      "_comment": "scripts/collection_graded.py: graded cards are valued at the median of their eBay sales for that grade in the last recentDays (needs minSales of them; otherwise the latest 3 in 200 days). 1 Scrydex credit per graded card per refresh.",
+      "refreshDays": 1, "maxCreditsPerRun": 150, "recentDays": 90, "minSales": 2
+    }
   },
   "_comment": "Edit this file to change what gets tracked. The web app's Settings tab can override chase list, retail prices and risk profile per-browser.",
   "categoryId": 3,

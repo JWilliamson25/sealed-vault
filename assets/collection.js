@@ -9,6 +9,9 @@
  * price_history.json in the private repo (the daily sync writes it) plus the public price history
  * for anything the tracker already follows.
  *
+ * Graded cards are valued at the median of their recent eBay sales for that grade (graded_prices.json in
+ * the private repo, written daily by scripts/collection_graded.py); a value you type in overrides it.
+ *
  * Raw singles carry a condition (NM, LP, MP, HP, DMG); anything below NM is valued at a share of the
  * NM price (collection.conditionMultipliers in config.json).
  *
@@ -75,6 +78,7 @@
       ls.set(LSK.cache, { col: S.col, sha: S.sha, at: Date.now() });
       S.status = "ok"; S.error = null;
       readFile("price_history.json").then(({ json: h }) => { S.history = h; global.dispatchEvent(new Event("collection:history")); }).catch(() => {});
+      readFile("graded_prices.json").then(({ json: g }) => { S.graded = g; global.dispatchEvent(new Event("collection:history")); }).catch(() => {});
     } catch (e) {
       S.status = "error";
       S.error = e.status === 401 ? "The token was refused — it may have expired. Paste a new one below."
@@ -182,11 +186,26 @@
     if (cond && cond !== "NM" && raw != null) { const m = condMult(it, ctx); unit = raw * m; how = `${cond} · ${Math.round(m * 100)}% of NM ${fmt$(raw)}`; }
     if (it.grade) {
       const psa = ctx.psa10?.[it.id]?.price;
+      const g = gradedSales(it);
       if (it.gradedValue != null) { unit = it.gradedValue; how = "your value"; }
+      else if (g) { unit = g.price; how = `${it.grade} · median of ${g.n} eBay sale${g.n === 1 ? "" : "s"}${g.window > 90 ? " (older)" : ""}, latest ${g.latest}`; }
       else if (/^PSA 10$/i.test(it.grade) && psa) { unit = psa; how = "PSA 10 price"; }
-      else how = "raw price (add a graded value)";
+      else how = gradedNote(it);
     }
     return { unit, total: unit != null ? unit * it.qty : null, raw, how, c };
+  }
+  // Recent eBay sales of a graded copy, from graded_prices.json (scripts/collection_graded.py, daily).
+  function gradedSales(it) {
+    const c = S.graded?.cards?.[`${it.id}|${it.sub || ""}`];
+    const g = c?.grades?.[String(it.grade || "").trim()];
+    return g && g.price ? g : null;
+  }
+  function gradedNote(it) {
+    const k = `${it.id}|${it.sub || ""}`;
+    if (/^other/i.test(it.grade || "")) return "raw price (add a graded value)";
+    if (S.graded?.cards?.[k]?.noSales?.includes(String(it.grade).trim())) return `raw price — no ${it.grade} sales in 200 days`;
+    if (S.graded?.unmatched?.[k]) return "raw price — couldn't find this card's sales";
+    return "raw price — graded sales update daily";
   }
   function costBasis(it) {
     if (it.cost != null) return { known: true, total: it.cost * it.qty };
@@ -277,5 +296,5 @@
   }
 
   global.Collection = { conf, setConf: (c) => ls.set(LSK.conf, c), clearConf: () => { localStorage.removeItem(LSK.conf); localStorage.removeItem(LSK.cache); S.col = null; S.sha = null; },
-    S, DEFAULT_REPO, IMG, CONDITIONS, condOf, condMult, loadCollection, mutate, loadCatalog, search, itemValue, costBasis, totals, valueSeries, scan, uid, today, numKey, catItem, readFile };
+    S, DEFAULT_REPO, IMG, CONDITIONS, gradedSales, condOf, condMult, loadCollection, mutate, loadCatalog, search, itemValue, costBasis, totals, valueSeries, scan, uid, today, numKey, catItem, readFile };
 })(window);
