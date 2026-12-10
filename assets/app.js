@@ -61,13 +61,15 @@
       ]);
       Object.assign(state, { config, meta, history });
       // Singles are optional: older syncs didn't write them.
-      const [singles, singlesHistory, cardFacts] = await Promise.all([
+      const [singles, singlesHistory, cardFacts, reviews] = await Promise.all([
         fetch("data/singles.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
         fetch("data/singles_history.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : { series: {} })).catch(() => ({ series: {} })),
         // Researched long-run prices, sold prices, population and reprint status (scripts/card_facts.py).
         fetch("data/card_facts.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : { cards: {} })).catch(() => ({ cards: {} })),
+        // Daily research checks of sealed buy candidates (scripts/reviews.py, written by the scheduled review).
+        fetch("data/reviews.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : { products: {} })).catch(() => ({ products: {} })),
       ]);
-      Object.assign(state, { singles, singlesHistory, cardFacts });
+      Object.assign(state, { singles, singlesHistory, cardFacts, reviews });
     } catch (e) {
       $("#main").innerHTML = `<div class="empty"><h2>No price data yet</h2><p>Run the “Daily price sync” workflow from your repository's Actions tab, then reload. If you opened index.html straight from disk, serve the folder instead (for example <code>python -m http.server</code>) — browsers block local data files.</p></div>`;
       $("#asof").textContent = "";
@@ -84,7 +86,7 @@
   }
 
   function recompute() {
-    state.rows = E.analyse({ meta: state.meta, history: state.history, settings: settings() });
+    state.rows = E.analyse({ meta: state.meta, history: state.history, settings: { ...settings(), reviews: state.reviews?.products || {} } });
     state.byId = new Map(state.rows.map((r) => [String(r.id), r]));
     if (state.singles && S) {
       state.sRows = S.analyse({ singles: state.singles, history: state.singlesHistory, meta: state.meta, sealedHistory: state.history, settings: settings(), facts: state.cardFacts });
@@ -139,18 +141,23 @@
     const buys = rows.filter((r) => ["strong_buy", "buy"].includes(r.signal)).sort((a, b) => E.SIGNALS[a.signal].rank - E.SIGNALS[b.signal].rank || b.score - a.score);
     const acc = rows.filter((r) => r.signal === "accumulate").sort((a, b) => b.score - a.score).slice(0, 6);
     const hot = rows.filter((r) => r.signal === "overheated" || r.signal === "falling").sort((a, b) => b.score - a.score);
+    const pending = rows.filter((r) => r.signal === "review").sort((a, b) => E.SIGNALS[a.ruleSignal].rank - E.SIGNALS[b.ruleSignal].rank || b.score - a.score);
+    const vetoed = rows.filter((r) => r.review?.fresh && ["strong_buy", "buy", "accumulate"].includes(r.ruleSignal) && !["strong_buy", "buy", "accumulate"].includes(r.signal));
+    const lastCheck = state.reviews?.ranAt ? new Date(state.reviews.ranAt) : null;
     const watched = rows.filter((r) => state.watch.has(String(r.id)));
     const noCall = rows.filter((r) => r.signal === "no_call").length;
     const near = watched.filter((r) => r.target != null && r.price <= r.target * 1.03);
     $("#main").innerHTML = `
       <h1>Today's desk</h1>
       <p class="lede">Sealed products from sets carried by ${esc(settings().chasePokemon.slice(0, 4).map((c) => c.name).join(", "))} and the rest of your chase list, scored for a 4+ year hold. “Buy under” is the price I'd be happy paying today.</p>
+      <p class="small muted">Nothing is listed as a buy until it passes three checks: today's prices (no more than 2 days old) with the buy-under capped near its 30-day low; a floor check (no new lows for two weeks); and a research check of recent sold prices and restock/reprint news, done daily by Claude and good for 7 days. ${lastCheck ? `Last research check: ${lastCheck.toLocaleDateString(undefined, { month: "short", day: "numeric" })} — ${Object.keys(state.reviews.products || {}).length} products reviewed${vetoed.length ? `, ${vetoed.length} turned down` : ""}.` : "No research checks have run yet."}</p>
       <div class="controls"><button class="btn" id="brief">Ask Claude about today's picks</button></div>
       ${near.length ? `<section class="section"><div class="section-head"><h2>Your watchlist hit its targets</h2></div><div class="slabs">${near.map(slab).join("")}</div></section>` : ""}
       <section class="section">
         <div class="section-head"><h2>Buy now</h2><span class="muted small">${buys.length} products at or under target</span></div>
-        ${buys.length ? `<div class="slabs">${buys.map(slab).join("")}</div>` : `<div class="empty">Nothing is a buy today${noCall ? ` — and ${noCall} products don't have enough data for a call yet` : ""}. That's normal — patience is most of this game.</div>`}
+        ${buys.length ? `<div class="slabs">${buys.map(slab).join("")}</div>` : `<div class="empty">${pending.length ? `Nothing has passed all three checks yet — ${pending.length} products pass the price rules and are waiting on the research check below.` : `Nothing is a buy today${noCall ? ` — and ${noCall} products don't have enough data for a call yet` : ""}. That's normal — patience is most of this game.`}</div>`}
       </section>
+      ${pending.length ? `<section class="section"><div class="section-head"><h2>Waiting on the research check</h2><span class="muted small">${pending.length} pass the price rules — not a buy until Claude checks recent sales and restock news (about 20 a day, best first)</span></div><div class="slabs">${pending.slice(0, 8).map(slab).join("")}</div>${pending.length > 8 ? `<p class="small muted">…and ${pending.length - 8} more in the queue. All sealed → filter “In review” to see them.</p>` : ""}</section>` : ""}
       ${acc.length ? `<section class="section"><div class="section-head"><h2>Worth accumulating slowly</h2><span class="muted small">Strong sets a little above target — buy a piece, not the position</span></div><div class="slabs">${acc.map(slab).join("")}</div></section>` : ""}
       ${singlesTeaser()}
       ${hot.length ? `<section class="section"><div class="section-head"><h2>Hold off</h2><span class="muted small">Spiking or still sliding — wait for these to settle</span></div><div class="slabs">${hot.map(slab).join("")}</div></section>` : ""}`;
@@ -239,7 +246,7 @@
         <select id="slang" aria-label="Language"><option value="">English & Japanese</option><option value="en" ${f.lang === "en" ? "selected" : ""}>English</option><option value="ja" ${f.lang === "ja" ? "selected" : ""}>Japanese promos</option></select>
         <select id="smon" aria-label="Pokémon"><option value="">Any Pokémon</option>${mons.map((m) => `<option ${f.pokemon === m ? "selected" : ""}>${esc(m)}</option>`).join("")}</select>
         <select id="stier" aria-label="Rarity"><option value="">Any rarity</option>${tiers.map(([k, v]) => `<option value="${k}" ${f.tier === k ? "selected" : ""}>${esc(v.label)}</option>`).join("")}</select>
-        <select id="ssig" aria-label="Signal"><option value="">All signals</option>${Object.entries(E.SIGNALS).map(([k, v]) => `<option value="${k}" ${f.signal === k ? "selected" : ""}>${v.label}</option>`).join("")}</select>
+        <select id="ssig" aria-label="Signal"><option value="">All signals</option>${Object.entries(E.SIGNALS).filter(([k]) => k !== "review").map(([k, v]) => `<option value="${k}" ${f.signal === k ? "selected" : ""}>${v.label}</option>`).join("")}</select>
         <select id="ssort" aria-label="Sort">${Object.entries(S_SORTS).map(([k, v]) => `<option value="${k}" ${f.sort === k ? "selected" : ""}>${v.label}</option>`).join("")}</select>
       </div>
       <div id="sgrid"></div>`;

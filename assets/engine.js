@@ -59,10 +59,12 @@
     unknown:     { label: "Release date unknown", lifecycle: 50, blurb: "This product's release date isn't known, so its life-cycle phase can't be judged." },
   };
 
+  const REVIEW_DAYS = 7; // a research check counts for a week, while the price stays within 7% of the reviewed one
   const SIGNALS = {
     strong_buy: { label: "Strong buy", rank: 0, icon: "▲▲" },
     buy:        { label: "Buy",        rank: 1, icon: "▲" },
     verify:     { label: "Check first", rank: 1.5, icon: "◇" }, // singles: looks like a buy, but its long-run price isn't known yet
+    review:     { label: "In review", rank: 1.6, icon: "◇" }, // sealed: passes the rules, waiting on the daily research check
     accumulate: { label: "Accumulate", rank: 2, icon: "◆" },
     wait:       { label: "Wait",       rank: 3, icon: "■" },
     overheated: { label: "Overheated", rank: 4, icon: "!" },
@@ -150,7 +152,11 @@
     return {
       n: pts.length, spanDays: end - pts[0][0], staleDays: end - pts[pts.length - 1][0], cur,
       recentN: pts.filter(([d]) => d > end - MIN_HIST_DAYS).length,
-      ch30: ch(30), ch90: ch(90), ch365: ch(365),
+      ch7: ch(7), ch14: ch(14), ch30: ch(30), ch90: ch(90), ch365: ch(365),
+      low14: win(14).length ? Math.min(...win(14)) : null,
+      // The low of the month before the last two weeks: a fresh low below it means no floor yet.
+      lowPrior: (() => { const a = pts.filter(([d]) => d > end - 45 && d <= end - 14).map(([, p]) => p); return a.length ? Math.min(...a) : null; })(),
+      ma30: mean(win(30)),
       low30: w90.length ? Math.min(...win(30)) : null,
       low90: w90.length ? Math.min(...w90) : null,
       low180: w180.length ? Math.min(...w180) : null,
@@ -291,6 +297,13 @@
           : `needs ${MIN_HIST_POINTS} daily prices in the last ${MIN_HIST_DAYS} days (has ${st.recentN})`;
       }
       if (target != null) target = Math.round(target * riskMult * 100) / 100;
+      // Second check: never pay more than 3% over where it actually traded this month. Long averages lag a
+      // falling price, so a target from them alone can sit above today's market on the way down.
+      let capped = false;
+      if (target != null && enoughHist && st.low30 != null && target > st.low30 * 1.03) {
+        target = Math.round(st.low30 * 1.03 * 100) / 100;
+        capped = true;
+      }
 
       /* --- component scores (0-100) ---------------------------------------- */
       let value = null;
@@ -366,6 +379,48 @@
         downgraded.push(`At ${mult.toFixed(1)}× retail with print status unverified — not a buy until it's confirmed out of print (add it under setOverrides in config.json).`);
       }
 
+      /* --- double and triple checks before anything is called a buy -------------- */
+      const BUYISH = ["strong_buy", "buy", "accumulate"];
+      // Floor: no buy while it's still making new lows or down 5%+ this month / 4%+ in two weeks.
+      const newLow = st.low14 != null && st.lowPrior != null && st.low14 < st.lowPrior * 0.98;
+      const sliding = (ch30 != null && ch30 <= -5) || (st.ch14 != null && st.ch14 <= -4) || newLow;
+      if (BUYISH.includes(signal) && sliding && enoughHist) {
+        signal = "falling";
+        if (st.low14 != null) target = Math.min(target, Math.round(st.low14 * 0.95 * 100) / 100);
+        downgraded.push(`Still finding a floor (${fmtPct(ch30)} in 30 days, ${fmtPct(st.ch14)} in 14${newLow ? ", with a new low in the last two weeks" : ""}). Buy-under lowered to ${fmt$(target)}, about 5% under its latest low. It becomes a buy once the price holds for two weeks without a new low.`);
+      }
+      // Freshness: today's prices, and this product priced in the last two days.
+      const priceAgeDays = Math.floor((Date.now() - nowMs) / DAY);
+      if (BUYISH.includes(signal) && (priceAgeDays > 2 || st.staleDays > 2)) {
+        signal = "wait";
+        downgraded.push(priceAgeDays > 2 ? `Prices are ${priceAgeDays} days old — no buy calls until the daily sync runs again.` : `This product hasn't had a price for ${st.staleDays} days — no buy call on a stale price.`);
+      }
+      // Listings: the cheapest copy listed well under "market" means the market figure may be running high.
+      const listedLow = p.low && p.low > 0 && p.low < price * 0.85 ? p.low : null;
+      // Third check: the daily research review (recent sold prices, restock and reprint news), data/reviews.json.
+      const rev = (settings.reviews || {})[String(p.id)];
+      const revAge = rev?.reviewedAt ? Math.floor((Date.now() - Date.parse(rev.reviewedAt)) / DAY) : null;
+      const revFresh = rev && revAge != null && revAge <= REVIEW_DAYS && (!rev.priceAtReview || Math.abs(price / rev.priceAtReview - 1) <= 0.07);
+      const review = rev ? { ...rev, ageDays: revAge, fresh: !!revFresh } : null;
+      const ruleSignal = signal, ruleTarget = target; // what the rules say before the research check
+      if (BUYISH.includes(signal)) {
+        if (!revFresh) {
+          downgraded.push(rev ? `The last research check (${rev.reviewedAt.slice(0, 10)}) is ${revAge > REVIEW_DAYS ? "too old" : "from a different price"} — waiting on a fresh one before calling it a buy.` : "Passes the rules; waiting on the daily research check (recent sold prices, restock and reprint news) before it's listed as a buy.");
+          signal = "review";
+        } else if (rev.verdict === "skip" || rev.verdict === "wait") {
+          signal = rev.verdict === "skip" ? "pass" : "wait";
+          if (rev.maxPrice) target = Math.min(target, rev.maxPrice);
+          downgraded.push(`Research check ${rev.reviewedAt.slice(0, 10)}: ${rev.verdict === "skip" ? "skip" : "wait"} — ${rev.summary}`);
+        } else {
+          if (rev.maxPrice && rev.maxPrice < target) target = rev.maxPrice;
+          if (price > target * (signal === "accumulate" ? 1.12 : 1.0)) { signal = "wait"; downgraded.push(`Research check ${rev.reviewedAt.slice(0, 10)} would pay at most ${fmt$(rev.maxPrice)} — wait for that price.`); }
+          else {
+            if (rev.verdict === "lower" && signal === "strong_buy") signal = "buy";
+            downgraded.push(`Research check ${rev.reviewedAt.slice(0, 10)}: ${rev.verdict === "lower" ? `buy, but only up to ${fmt$(rev.maxPrice)}` : "agrees"} — ${rev.summary}`);
+          }
+        }
+      }
+
       /* --- reasons, veteran voice -------------------------------------------- */
       const reasons = [];
       const topIconic = (chaseInfo.iconic || []).slice(0, 2).map((c) => `${c.name} (${fmt$(c.price)})`).join(" and ");
@@ -409,9 +464,12 @@
       if (p.presale) reasons.push("Still in presale — no real market yet.");
       reasons.push(...downgraded);
       if (confidence === "low" && target != null) reasons.push("Thin data so far — treat this call as provisional.");
+      if (capped) reasons.push(`Buy-under capped at ${fmt$(target)}: no more than 3% over its 30-day low (${fmt$(st.low30)}).`);
+      if (listedLow) reasons.push(`Listed from ${fmt$(listedLow)} on TCGplayer, well under the ${fmt$(price)} market price — check the condition and seller; the market figure may be running high.`);
 
       const pick = (re) => reasons.find((x) => re.test(x));
       const headline = (signal === "no_call" ? pick(/^No buy-under price/) : null) ||
+        pick(/^(Research check|Still finding a floor|Passes the rules|The last research check|Prices are|This product hasn't had a price)/) ||
         pick(/print status unverified — not a buy/) ||
         pick(/^(Up |Down |Fell |A [-+]|Chase singles|Steady climb|Drifting down)/) || pick(/retail —|release premium/) ||
         (chase < 30 && chaseSrc === "set" ? pick(/Chase score under/) : null) || reasons[1] || reasons[0];
@@ -419,7 +477,7 @@
       out.push({
         ...p, type, set, release, releaseSrc: ov.release ? "product" : release ? "set" : "none", printStatus, printNote, printChecked, printStale, printUnverified,
         ageMonths, chaseInfo, chaseSrc, headline, retail, retailSrc, mult, stats: st, phase, target, targetWhy,
-        value, lifecycle, format, momentum, chase, score, quality, signal, confidence, checks, flags, reasons,
+        value, lifecycle, format, momentum, chase, score, quality, signal, confidence, checks, flags, reasons, review, listedLow, ruleSignal, ruleTarget,
         gap: target != null ? (price / target - 1) * 100 : null,
       });
     }

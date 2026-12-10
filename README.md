@@ -71,6 +71,14 @@ Theme deck and trainer kit reprints (TCGplayer's **Deck Exclusives**) get their 
 
 A card with under a year of price history and no researched two-year low shows **Check first** instead of Buy: that's exactly the case where a run-up giving some back looks like a discount. Once its facts are recorded the call updates on its own. "Ask Claude" on a card ends its answer with the facts to record. Long-run lows/highs count for a year, reprint and population for 120 days, sold prices for 45 days.
 
+## Three checks before a sealed buy
+
+Today's desk lists a sealed product under **Buy now** only after three checks:
+
+1. **Fresh prices, realistic target** — prices no more than 2 days old, and the buy-under is capped at 3% over the product's 30-day low (long averages lag a falling price).
+2. **A floor** — no buy while it's down 5%+ in 30 days, 4%+ in 14 days, or made a new low in the last two weeks. Those show as **Still falling**, with the buy-under lowered to about 5% under the latest low.
+3. **A research check** — every morning a scheduled Claude task takes the top ~20 products the rules call a buy (`node scripts/sealed_calls.js --due`), looks up recent sold prices, listings and restock/reprint news, and records a verdict with `scripts/reviews.py` (buy / lower / wait / skip, a max price, a summary and sources) in `data/reviews.json`. A check counts for 7 days while the price stays within 7% of the price checked; the app's buy-under becomes the lower of its own and the check's max price. Products waiting for a check show as **In review**.
+
 ## Sets (card values and sealed)
 
 The **Sets** tab (eras → sets → set page, with each set's sealed products alongside) prices every English set every day (`scripts/set_index.py`, workflow **Set values**, Scrydex raw near-mint, about 250–300 credits a day):
