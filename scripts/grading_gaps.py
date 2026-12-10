@@ -163,18 +163,21 @@ def summarize_sales(rows: list) -> list:
 
 
 def scan_card(api: Api, c: dict) -> dict:
-    """PSA sales of one printing over SOLD_DAYS (1 credit)."""
-    params = {"days": SOLD_DAYS, "page_size": 100, "source": "ebay", "company": "PSA"}
+    """Raw and PSA sales of one printing over SOLD_DAYS (1 credit). Raw sales check Scrydex's raw price,
+    which is badly off for some cards (Legend Maker Mew ex at $1.40 against $4,800 PSA 9 sales)."""
+    params = {"days": SOLD_DAYS, "page_size": 100, "source": "ebay"}
     if c.get("variant"):
         params["variant"] = c["variant"]
     data = (api.get(f"/pokemon/v1/cards/{c['sid']}/listings", params) or {}).get("data") or []
-    out = {"psa10": [], "psa9": []}
+    out = {"psa10": [], "psa9": [], "raw": []}
     for x in data:
         if not listing_ok(x, c):
             continue
         g = str(x.get("grade") or "").strip()
         row = [sdate(x.get("sold_at")), round(float(x["price"]), 2), x.get("url") or "", (x.get("title") or "")[:120]]
-        if str(x.get("company") or "").upper() == "PSA" and g in ("10", "10.0"):
+        if not x.get("company") and not g:
+            out["raw"].append(row)
+        elif str(x.get("company") or "").upper() == "PSA" and g in ("10", "10.0"):
             out["psa10"].append(row)
         elif str(x.get("company") or "").upper() == "PSA" and g in ("9", "9.0"):
             out["psa9"].append(row)
@@ -183,12 +186,26 @@ def scan_card(api: Api, c: dict) -> dict:
     return out
 
 
+def raw_price(c: dict, summ: dict):
+    """What a raw copy really costs: the median raw eBay sale when there are 2+, else the price guide."""
+    guide = (c.get("guide") or {}).get("raw")
+    n, med = (summ.get("raw") or [0, None])[:2]
+    return med if n >= 2 and med else guide
+
+
 def qualifies(c: dict, summ: dict, cfg: dict) -> bool:
-    raw = (c.get("guide") or {}).get("raw")
-    m10, m9 = summ.get("psa10", [0, None])[1] or 0, summ.get("psa9", [0, None])[1] or 0
-    if not raw:
+    """Real gap: raw (checked against raw sales) under the cap, and a grade with 2+ sales worth far more."""
+    raw = raw_price(c, summ)
+    if not raw or raw > cfg["rawMax"]:
         return False
+    n10, m10 = (summ.get("psa10") or [0, None])[:2]
+    n9, m9 = (summ.get("psa9") or [0, None])[:2]
+    m10 = (m10 or 0) if n10 >= 2 else 0  # one sale isn't a price
+    m9 = (m9 or 0) if n9 >= 2 else 0
     big = m10 >= cfg["psa10Min"] or m9 >= cfg["psa9Min"]
+    # A gap of several hundred times raw with no raw sales to confirm the raw price is a data error, not a deal.
+    if (summ.get("raw") or [0])[0] < 2 and max(m10, m9) / raw > 300:
+        return False
     return big and max(m10, m9) / raw >= cfg["minMultiple"]
 
 
@@ -196,7 +213,8 @@ def scan_order(cat: dict, checked: dict, today: date, recheck_days: int):
     """Never-checked printings first (oldest sets first: likeliest low pops), then the stalest checks."""
     due = []
     for k, c in cat.items():
-        at = (checked.get(k) or {}).get("at")
+        e = checked.get(k) or {}
+        at = e.get("at") if "raw" in e else None  # checks from before raw sales were recorded are redone
         age = (today - date.fromisoformat(at)).days if at else 10 ** 6
         if age >= recheck_days:
             due.append((-age, c.get("release") or "9999", -((c.get("guide") or {}).get("raw") or 0), k))
@@ -250,9 +268,11 @@ def sold_for(api: Api, c: dict) -> dict:
 
 def rank_key(c: dict):
     """Which candidates get their full sales downloaded first: biggest graded-to-raw gap."""
-    raw = (c.get("guide") or {}).get("raw") or 1
     sc = c.get("scan") or {}
-    return -(max((sc.get("psa10") or [0, 0])[1] or 0, (sc.get("psa9") or [0, 0])[1] or 0) / raw)
+    raw = raw_price(c, sc) or 1
+    n10, m10 = (sc.get("psa10") or [0, 0])[:2]
+    n9, m9 = (sc.get("psa9") or [0, 0])[:2]
+    return -(max((m10 or 0) if n10 >= 2 else 0, (m9 or 0) if n9 >= 2 else 0) / raw)
 
 
 def main():
@@ -303,7 +323,8 @@ def main():
             res = scan_card(api, cat[k])
         except Budget:
             break
-        checked[k] = {"at": today.isoformat(), "psa10": summarize_sales(res["psa10"]), "psa9": summarize_sales(res["psa9"])}
+        checked[k] = {"at": today.isoformat(), "psa10": summarize_sales(res["psa10"]), "psa9": summarize_sales(res["psa9"]),
+                      "raw": summarize_sales(res["raw"])}
         fresh_sales[k] = res
         scanned += 1
     checked = {k: v for k, v in checked.items() if k in cat}  # drop printings no longer under the raw cap
