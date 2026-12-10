@@ -141,7 +141,7 @@ def summarize(exp: dict, cards: list[dict], chase: list[str]) -> dict | None:
         "id": exp["id"], "name": name, "series": exp.get("series"), "release": sdate(exp.get("release_date")),
         "total": exp.get("total"), "printed": exp.get("printed_total"), "logo": exp.get("logo"),
         "kind": "promo" if re.search(r"promo|black star|miscellaneous|trainer kit|mcdonald", name, re.I) else "set",
-        "n": len(rows), "value": round(value, 2), "top10": round(top10, 2),
+        "seen": len(cards), "n": len(rows), "value": round(value, 2), "top10": round(top10, 2),
         "topIds": [[r["c"]["id"], r["v"].get("name")] for r in top],
         "then": then, "breadth90": round(len(up) / len(worth), 3) if worth else None, "worthN": len(worth),
         "conc": round(rows[0]["price"] / value, 3) if value else None, "cards": tops,
@@ -239,6 +239,7 @@ def main():
             cards = list(pages(api, f"/pokemon/v1/expansions/{e['id']}/cards", {"include": "prices", "page_size": 100}))
             s = summarize(e, cards, chase)
             if not s:
+                print(f"  {e.get('name')}: {len(cards)} cards, none with a raw near-mint price")
                 continue
             sets.append(s)
             put(hist, s["id"], tday, s["value"], s["top10"])

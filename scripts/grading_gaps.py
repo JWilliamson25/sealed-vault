@@ -103,14 +103,23 @@ def is_candidate(px: dict, cfg: dict) -> bool:
     return big and gap
 
 
-def search(api: Api, mon: str, with_pop: bool):
-    params = {"q": f'name:"{mon}"', "include": "prices,pop_reports" if with_pop else "prices", "page_size": 100}
+def search(api: Api, mon: str):
+    # Prices only: asking for prices and pop_reports together came back without prices (Dec 2026 run).
+    params = {"q": f'name:"{mon}"', "include": "prices", "page_size": 100}
     return [c for c in pages(api, "/pokemon/v1/cards", params) if is_english(c)]
+
+
+def fetch_pop(api: Api, sid: str, variant: str | None):
+    """PSA population of one printing (1 credit)."""
+    r = api.get(f"/pokemon/v1/cards/{sid}", {"include": "pop_reports"}) or {}
+    card = r.get("data") or {}
+    vs = card.get("variants") or []
+    v = next((x for x in vs if x.get("name") == variant), None) or (vs[0] if len(vs) == 1 else None)
+    return variant_pop(v) if v else None
 
 
 def discover(api: Api, cfg: dict, old: dict) -> tuple[dict, list, int | None]:
     found: dict[str, dict] = {}
-    with_pop = True
     log = []
     searched = set()
     mons = cfg["pokemon"]
@@ -118,14 +127,7 @@ def discover(api: Api, cfg: dict, old: dict) -> tuple[dict, list, int | None]:
     resume = None
     for i, mon in enumerate(mons[start:]):  # a capped run resumes here next time; a full pass ends the cycle
         try:
-            try:
-                cards = search(api, mon, with_pop)
-            except RuntimeError as e:
-                if not with_pop:
-                    raise
-                print(f"  Search with population failed ({e}); continuing without it.")
-                with_pop = False
-                cards = search(api, mon, with_pop)
+            cards = search(api, mon)
         except Budget:
             log.append(f"Stopped at the credit cap before {mon}; the rest keep their earlier candidates and are searched next run.")
             print(f"  {log[-1]}")
@@ -133,6 +135,7 @@ def discover(api: Api, cfg: dict, old: dict) -> tuple[dict, list, int | None]:
             break
         searched.add(mon)
         n = 0
+        priced = sum(1 for c in cards if any(variant_prices(v).get("raw") for v in c.get("variants") or []))
         for c in cards:
             exp = c.get("expansion") or {}
             for v in c.get("variants") or []:
@@ -150,11 +153,20 @@ def discover(api: Api, cfg: dict, old: dict) -> tuple[dict, list, int | None]:
                     "rarity": c.get("rarity"), "set": exp.get("name"), "setId": exp.get("id"),
                     "release": sdate(exp.get("release_date")), "img": img,
                     "guide": {**px, "asOf": date.today().isoformat()},
-                    "pop": variant_pop(v),
+                    "pop": None,
                 }
                 n += 1
-        log.append(f"{mon}: {len(cards)} cards, {n} candidates")
+        log.append(f"{mon}: {len(cards)} cards, {priced} with a raw price, {n} candidates")
         print(f"  {log[-1]} ({api.used} credits)")
+    # PSA population for the new candidates (searching with pop_reports dropped the prices).
+    prev_pop = {c["key"]: c.get("pop") for c in old.get("cards", [])}
+    for k, c in found.items():
+        try:
+            c["pop"] = fetch_pop(api, c["sid"], c["variant"]) or prev_pop.get(k)
+        except Budget:
+            c["pop"] = prev_pop.get(k)
+            log.append("Credit cap reached while fetching PSA populations; the rest keep their last ones.")
+            break
     # Pokémon not reached this time keep their previous candidates.
     for c in old.get("cards", []):
         if c.get("pokemon") not in searched and c["key"] not in found:
