@@ -359,3 +359,17 @@ tbody tr:last-child td { border-bottom: 0; }
 .era-head { display: flex; align-items: center; gap: 16px; margin: 4px 0 8px; }
 .era-head .tile-logo { height: 56px; max-width: 220px; }
 @media (max-width: 760px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .tile { padding: 10px; } .tile-logo { height: 38px; } .tile-top .sig { font-size: .6875rem; padding: 1px 6px; } .tile-stats { gap: 10px; } }
+
+/* ---- keep everything inside the slab, whatever the card width ---- */
+.slab { min-width: 0; }
+.slab-label { grid-template-columns: minmax(0, 1fr) auto; }
+.slab-name, .slab-why, .card-set { overflow-wrap: anywhere; }
+.grade { min-width: 0; }
+.grade b { white-space: nowrap; }
+.slab-foot { min-width: 0; }
+.slab-foot > span:first-child { flex: 0 0 auto; white-space: nowrap; }
+.foot-trend { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+.foot-trend .spark { flex: 0 1 96px; min-width: 36px; width: auto; max-width: 96px; }
+@media (max-width: 1100px) and (min-width: 761px) {
+  .slab-label .grade b { font-size: 1.0625rem; }
+}
