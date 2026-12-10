@@ -604,7 +604,7 @@
     if (sheet.getAttribute("aria-hidden") !== "false") { sheet.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; }
     return panel;
   }
-  function hideSheet() { const sheet = $("#sheet"); sheet.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
+  function hideSheet() { stopLiveCam(); const sheet = $("#sheet"); sheet.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
 
   function resultList(list) {
     if (!list.length) return `<p class="muted small">No matches. Try fewer words, or the card number like <code>TG06</code> or <code>4/102</code>.</p>`;
@@ -645,22 +645,76 @@
       let tm; $("#ca-q").oninput = () => { clearTimeout(tm); tm = setTimeout(run, 200); };
       $("#ca-lang").onchange = run; $("#ca-kind").onchange = run;
       $("#ca-q").focus(); run();
+    } else if (C.liveScanSupported() && !st.noLive) {
+      liveScan(body, opts);
     } else {
-      body.innerHTML = `<p class="small" style="margin:0 0 10px">${opts.again ? "<strong>Next card.</strong> " : ""}Lay the card flat, fill most of the photo with it, and avoid glare (tilt sleeves and toploaders away from the light). The name at the top and the small number in the bottom corner are what's read — on your phone; the photo is never uploaded.</p>
-        <label class="btn primary">${opts.again ? "Scan next card" : "Take or choose a photo"}<input type="file" id="ca-photo" accept="image/*" capture="environment" hidden></label>
-        <div id="ca-scan" style="margin-top:12px"></div>`;
-      $("#ca-photo").onchange = async (e) => {
-        const f = e.target.files[0]; if (!f) return;
-        const out = $("#ca-scan"), url = URL.createObjectURL(f);
-        out.innerHTML = `<img src="${url}" alt="Your photo" class="scan-preview"><p class="small muted" id="ca-sstat">Loading…</p>`;
-        try {
-          await Promise.all([C.loadCatalog("en"), C.loadCatalog("ja")]);
-          const r = await C.scan(f, (m) => { const s = $("#ca-sstat"); if (s) s.textContent = m; });
-          r.photo = url;
-          if (r.best) itemForm(body, r.best, null, { scan: r }); // sure of it: straight to quantity and condition
-          else scanResults(body, r);
-        } catch (err) { out.innerHTML = `<p class="down">Scanning didn't work here (${esc(err.message)}). Use Search instead.</p>`; }
-      };
+      photoScan(body, opts);
+    }
+  }
+
+  /** Scan from a photo: the phone's camera app or a saved picture (the fallback when live camera isn't available). */
+  function photoScan(body, opts = {}, note = "") {
+    body.innerHTML = `${note}<p class="small" style="margin:0 0 10px">${opts.again ? "<strong>Next card.</strong> " : ""}Lay the card flat, fill most of the photo with it, and avoid glare (tilt sleeves and toploaders away from the light). The name at the top and the small number in the bottom corner are what's read — on your phone; the photo is never uploaded.</p>
+      <label class="btn primary">${opts.again ? "Scan next card" : "Take or choose a photo"}<input type="file" id="ca-photo" accept="image/*" capture="environment" hidden></label>
+      <div id="ca-scan" style="margin-top:12px"></div>`;
+    $("#ca-photo").onchange = async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const out = $("#ca-scan"), url = URL.createObjectURL(f);
+      out.innerHTML = `<img src="${url}" alt="Your photo" class="scan-preview"><p class="small muted" id="ca-sstat">Loading…</p>`;
+      try {
+        await Promise.all([C.loadCatalog("en"), C.loadCatalog("ja")]);
+        const r = await C.scan(f, (m) => { const s = $("#ca-sstat"); if (s) s.textContent = m; });
+        r.photo = url;
+        if (r.best) itemForm(body, r.best, null, { scan: r }); // sure of it: straight to quantity and condition
+        else scanResults(body, r);
+      } catch (err) { out.innerHTML = `<p class="down">Scanning didn't work here (${esc(err.message)}). Use Search instead.</p>`; }
+    };
+  }
+
+  /** Live scan: the camera runs in the sheet and reads a card on its own once it's held steady and sharp in the frame.
+   *  A sure match goes straight to quantity and condition; otherwise it keeps trying, with the closest matches one tap away. */
+  let liveCam = null;
+  function stopLiveCam() { if (liveCam) { liveCam.stop(); liveCam = null; } }
+  async function liveScan(body, opts = {}) {
+    const st = state.colAdd;
+    body.innerHTML = `<p class="small" style="margin:0 0 10px">${opts.again ? "<strong>Next card.</strong> " : ""}Hold a card inside the frame — it scans by itself once it's steady and sharp. Lay it flat and avoid glare. Read on your phone; nothing is uploaded.</p>
+      <div class="cam"><video id="ca-video" playsinline muted autoplay></video><div class="cam-guide" id="ca-guide"></div>
+        <div class="cam-status" id="ca-cstat" role="status" aria-live="polite">Starting the camera…</div>
+        <button class="btn cam-torch" id="ca-torch" hidden aria-pressed="false" aria-label="Flashlight">Light</button></div>
+      <div class="actions" style="margin-top:10px"><button class="btn" id="ca-snap">Scan now</button><button class="btn ghost" id="ca-photo-mode">Use a photo instead</button></div>
+      <div id="ca-scan" style="margin-top:10px"></div>`;
+    const status = (text, s) => { const el = $("#ca-cstat"), g = $("#ca-guide"); if (el) el.textContent = text; if (g && s) g.dataset.state = s; };
+    $("#ca-photo-mode").onclick = () => { stopLiveCam(); st.noLive = true; photoScan(body, opts); };
+    const catalogs = Promise.all([C.loadCatalog("en"), C.loadCatalog("ja")]);
+    let unsure = null;
+    const onFrame = async (blob, manual) => {
+      await catalogs;
+      const r = await C.scan(blob, (m) => status(m, "reading"));
+      r.photo = URL.createObjectURL(blob);
+      if (!body.isConnected || !$("#ca-video")) return "done"; // sheet closed while reading
+      if (r.best) { stopLiveCam(); itemForm(body, r.best, null, { scan: r }); return "done"; }
+      if (manual) { stopLiveCam(); scanResults(body, r); return "done"; }
+      unsure = r;
+      const out = $("#ca-scan");
+      if (out && r.results.length) {
+        out.innerHTML = `<p class="small" style="margin:0">Not sure yet${r.nameWords.length || r.nums.length ? ` (read: <strong>${esc([...r.nameWords, ...r.nums].join(" · "))}</strong>)` : ""}. Keep it steady, or <button class="btn ghost small" id="ca-unsure">pick from ${r.results.length} possible match${r.results.length === 1 ? "" : "es"}</button></p>`;
+        $("#ca-unsure").onclick = () => { stopLiveCam(); scanResults(body, unsure); };
+      }
+      return "unsure";
+    };
+    try {
+      stopLiveCam();
+      liveCam = await C.startLive($("#ca-video"), $("#ca-guide"), { onStatus: status, onFrame, requireMotion: !!opts.again });
+      if (!body.isConnected || !$("#ca-video")) { stopLiveCam(); return; }
+      $("#ca-snap").onclick = () => liveCam && liveCam.snap();
+      if (liveCam.torch) {
+        const t = $("#ca-torch"); t.hidden = false;
+        t.onclick = async () => { const on = await liveCam.torch(); t.setAttribute("aria-pressed", String(on)); };
+      }
+    } catch (err) {
+      stopLiveCam();
+      const why = err && err.name === "NotAllowedError" ? "Camera access was blocked — allow it in your browser's site settings to scan live." : "The live camera isn't available here.";
+      photoScan(body, opts, `<p class="small down" style="margin:0 0 8px">${esc(why)} You can still scan from a photo.</p>`);
     }
   }
   /** The scan's candidate list (when it wasn't sure, or "Not this card?"). Picking one opens the quick add. */

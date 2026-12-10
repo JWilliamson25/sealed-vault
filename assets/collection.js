@@ -472,6 +472,119 @@
     return { results, best, text: [nameText, numText, full.text].join("\n"), nums, nameWords, codes, query: [nameWords[0], codes[0], nums[0]].filter(Boolean).join(" ") };
   }
 
-  global.Collection = { conf, setConf: (c) => ls.set(LSK.conf, c), clearConf: () => { localStorage.removeItem(LSK.conf); localStorage.removeItem(LSK.cache); S.col = null; S.sha = null; },
+  /* ----------------------------------------------------------- live scan --- */
+  // Auto-detect (like DeckTradr): the camera runs live inside the sheet and a card-shaped frame is drawn over it.
+  // About 8 times a second the frame's area is shrunk to a small grayscale image and checked for:
+  //  - something there: enough contrast (a bare table or a blank wall has little);
+  //  - held still: the small image barely changes from the last one;
+  //  - in focus: edge strength (mean |Laplacian|) near the best seen while it's been still, so autofocus has settled.
+  // Still + sharp for STEADY_MS → the full-resolution frame (the card area plus a margin) is cut out and read
+  // with scan() above. While it's reading, checks pause. If the read isn't sure, it retries after a short wait;
+  // after a couple of tries it holds off until the view changes (a new card, a new angle) or LOCK_MS passes.
+  // "Changes" means movement, or a view that differs from a snapshot of the one last read — so a card swapped
+  // in while the previous one was being read still gets picked up. `requireMotion` (after "Add & scan next")
+  // starts held off against the card just added, so it isn't read again but the next card is, even if it's
+  // already in place when the camera comes back.
+  const LIVE = { tickMs: 120, smallW: 120, stillDiff: 6, moveDiff: 14, newView: 10, steadyMs: 550, minStd: 22, minEdge: 5, retryMs: 900, triesPerView: 2, lockMs: 8000 };
+  let lastSig = null; // snapshot of the last view read (kept across camera restarts)
+  const liveScanSupported = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && global.isSecureContext !== false);
+
+  /** Start the live scanner. handlers: onStatus(text, state), onFrame(blob, manual) → Promise<"done"|"unsure">.
+   *  state is one of "search" | "steady" | "reading". Returns { stop, snap, torch } once the camera is running. */
+  async function startLive(video, guide, { onStatus, onFrame, requireMotion = false }) {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: false,
+      video: { facingMode: { ideal: "environment" }, width: { ideal: 3840 }, height: { ideal: 2160 } } });
+    const track = stream.getVideoTracks()[0];
+    try { await track.applyConstraints({ advanced: [{ focusMode: "continuous" }] }); } catch { /* not supported: fine */ }
+    video.srcObject = stream; video.muted = true; video.setAttribute("playsinline", "");
+    await video.play().catch(() => {});
+    getWorker().catch(() => {}); // warm up the text reader while the card is being lined up
+
+    let stopped = false, busy = false, timer = null, prev = null, stillSince = 0, bestEdge = 0;
+    let lock = requireMotion && lastSig ? { sig: lastSig, until: 0 } : null, tries = 0, retryAt = 0, cur = null;
+    const small = document.createElement("canvas"), sg = small.getContext("2d", { willReadFrequently: true });
+    const stop = () => { stopped = true; clearTimeout(timer); stream.getTracks().forEach((t) => t.stop()); video.srcObject = null; };
+
+    /** The guide frame's area in video pixels (the video is shown with object-fit: cover). */
+    function guideRect(margin) {
+      const vw = video.videoWidth, vh = video.videoHeight; if (!vw || !vh) return null;
+      const vr = video.getBoundingClientRect(), gr = guide.getBoundingClientRect();
+      const sc = Math.max(vr.width / vw, vr.height / vh), ox = (vr.width - vw * sc) / 2, oy = (vr.height - vh * sc) / 2;
+      let x = (gr.left - vr.left - ox) / sc, y = (gr.top - vr.top - oy) / sc, w = gr.width / sc, h = gr.height / sc;
+      x -= w * margin; y -= h * margin; w *= 1 + 2 * margin; h *= 1 + 2 * margin;
+      const x0 = Math.max(0, x), y0 = Math.max(0, y), x1 = Math.min(vw, x + w), y1 = Math.min(vh, y + h);
+      return x1 - x0 < 16 || y1 - y0 < 16 ? null : { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+    }
+    function measure() {
+      const r = guideRect(0); if (!r) return null;
+      const w = LIVE.smallW, h = Math.round(w * r.h / r.w);
+      if (small.width !== w || small.height !== h) { small.width = w; small.height = h; prev = null; }
+      sg.drawImage(video, r.x, r.y, r.w, r.h, 0, 0, w, h);
+      const a = sg.getImageData(0, 0, w, h).data, n = w * h, lum = new Float32Array(n);
+      let sum = 0; for (let i = 0, j = 0; j < n; i += 4, j++) { lum[j] = 0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2]; sum += lum[j]; }
+      const mean = sum / n; let v = 0, diff = 0, edge = 0, ec = 0;
+      for (let j = 0; j < n; j++) { const d = lum[j] - mean; v += d * d; if (prev) diff += Math.abs(lum[j] - prev[j]); }
+      for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+        const j = y * w + x; edge += Math.abs(4 * lum[j] - lum[j - 1] - lum[j + 1] - lum[j - w] - lum[j + w]); ec++;
+      }
+      const out = { std: Math.sqrt(v / n), diff: prev ? diff / n : 99, edge: edge / Math.max(1, ec), lum, w, h };
+      prev = lum; return out;
+    }
+    async function capture(manual) {
+      const r = guideRect(0.1); if (!r) return;
+      busy = true; tries++;
+      const sig = cur ? { w: cur.w, h: cur.h, lum: cur.lum } : null; lastSig = sig;
+      try { navigator.vibrate?.(25); } catch { /* ignore */ }
+      onStatus("Reading the card…", "reading");
+      const cv = document.createElement("canvas"); cv.width = Math.round(r.w); cv.height = Math.round(r.h);
+      cv.getContext("2d").drawImage(video, r.x, r.y, r.w, r.h, 0, 0, cv.width, cv.height);
+      const blob = await new Promise((res) => cv.toBlob(res, "image/jpeg", 0.92));
+      let res = "unsure";
+      try { res = await onFrame(blob, manual); } catch { res = "unsure"; }
+      if (res === "done") { stop(); return; }
+      busy = false; retryAt = Date.now() + LIVE.retryMs; stillSince = 0; bestEdge = 0;
+      // Same view read twice without a sure match: hold off until it changes.
+      if (tries >= LIVE.triesPerView && sig) { lock = { sig, until: Date.now() + LIVE.lockMs }; tries = 0; }
+    }
+    const viewDiff = (m, sig) => {
+      if (!sig || sig.w !== m.w || sig.h !== m.h) return 99;
+      let d = 0; for (let j = 0; j < m.lum.length; j++) d += Math.abs(m.lum[j] - sig.lum[j]);
+      return d / m.lum.length;
+    };
+    function tick() {
+      if (stopped) return;
+      if (!video.isConnected) { stop(); return; } // the sheet moved on or closed
+      timer = setTimeout(tick, LIVE.tickMs);
+      if (busy || document.hidden || video.readyState < 2) return;
+      const m = measure(); if (!m) return;
+      cur = m; const now = Date.now();
+      if (m.diff > LIVE.moveDiff) tries = 0;
+      if (lock) {
+        const still = m.diff <= LIVE.stillDiff, changed = still && viewDiff(m, lock.sig) > LIVE.newView;
+        // After an unsure read: any movement, a new view or time unlocks. After adding a card: only taking it
+        // away (empty frame) or a different card held still — a bump of the card just added doesn't.
+        if (lock.until ? (m.diff > LIVE.moveDiff || changed || now > lock.until) : (m.std < LIVE.minStd || changed)) { lock = null; tries = 0; }
+      }
+      if (m.diff > LIVE.stillDiff || m.std < LIVE.minStd) { stillSince = 0; bestEdge = 0; }
+      else if (!stillSince) stillSince = now;
+      bestEdge = Math.max(bestEdge, m.edge);
+      if (m.std < LIVE.minStd) { onStatus("Hold a card inside the frame", "search"); return; }
+      if (lock) { onStatus(lock.until ? "Not sure of that one — move it a little, flatten it or tilt away from glare" : "Swap in the next card", "search"); return; }
+      if (!stillSince) { onStatus("Hold it still…", "search"); return; }
+      const sharp = m.edge >= LIVE.minEdge && m.edge >= bestEdge * 0.85;
+      if (now - stillSince < LIVE.steadyMs || !sharp || now < retryAt) { onStatus(sharp ? "Hold it still…" : "Focusing…", "steady"); return; }
+      capture(false);
+    }
+    tick();
+    const caps = track.getCapabilities ? track.getCapabilities() : {};
+    let torchOn = false;
+    return {
+      stop,
+      snap: () => { if (!busy && !stopped) capture(true); },
+      torch: caps.torch ? async () => { torchOn = !torchOn; try { await track.applyConstraints({ advanced: [{ torch: torchOn }] }); } catch { torchOn = false; } return torchOn; } : null,
+    };
+  }
+
+  global.Collection = { liveScanSupported, startLive, conf, setConf: (c) => ls.set(LSK.conf, c), clearConf: () => { localStorage.removeItem(LSK.conf); localStorage.removeItem(LSK.cache); S.col = null; S.sha = null; },
     S, DEFAULT_REPO, IMG, CONDITIONS, gradedSales, condOf, condMult, loadCollection, mutate, loadCatalog, search, itemValue, costBasis, totals, valueSeries, scan, uid, today, numKey, catItem, readFile };
 })(window);
