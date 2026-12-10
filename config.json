@@ -342,7 +342,7 @@
     }
   },
   "gradingGaps": {
-    "_comment": "Grading gaps tab: cards with cheap raw copies whose PSA 9 / PSA 10 copies sell for many times more. scripts/grading_gaps.py (workflow 'Grading gaps') searches these Pokémon weekly on Scrydex and downloads each candidate's eBay sales daily. rawMax: most a raw near-mint copy may cost. psa10Min / psa9Min: the graded price guide must reach one of these. minMultiple: PSA 10 (or 3x PSA 9) must be this many times raw. maxCandidates: cards whose sales are downloaded daily (1 credit each). maxCreditsPerRun caps a run. gradingFee / shipPerCard / oddsHaircut / freshDays are used by the tab: oddsHaircut scales PSA's gem rate down because graded copies were pre-picked; freshDays is how recent a PSA 9/10 sale must be for a card to count as verified.",
+    "_comment": "Grading gaps tab: cards with cheap raw copies whose PSA 9 / PSA 10 copies sell for many times more. scripts/grading_gaps.py (workflow 'Grading gaps') searches these Pokémon weekly on Scrydex and downloads each candidate's eBay sales daily. rawMax: most a raw near-mint copy may cost. psa10Min / psa9Min: the graded price guide must reach one of these. minMultiple: PSA 10 (or 3x PSA 9) must be this many times raw. maxCandidates: cards whose sales are downloaded daily (1 credit each). maxCreditsPerRun caps a run. gradingFee / shipPerCard / oddsHaircut / freshDays are used by the tab: oddsHaircut scales PSA's gem rate down because graded copies were pre-picked; salesWindowDays is how far back PSA 9/10 sales count (6 months: low-pop cards don't sell every month); freshDays is how recent the latest PSA 9/10 sale must be for a card to count as verified.",
     "rawMax": 40,
     "psa10Min": 150,
     "psa9Min": 60,
@@ -353,7 +353,7 @@
     "gradingFee": 25,
     "shipPerCard": 4,
     "oddsHaircut": 0.7,
-    "freshDays": 45,
+    "freshDays": 180,
     "pokemon": [
       "Charizard",
       "Pikachu",
@@ -427,7 +427,8 @@
       "Zapdos",
       "Moltres",
       "Articuno"
-    ]
+    ],
+    "salesWindowDays": 180
   },
   "setValues": {
     "_comment": "Set values tab (scripts/set_index.py, workflow 'Set values'). Every day it prices every card of every English set on Scrydex (about 1 credit per 100 cards, ~250-300 credits a day). minCards: skip expansions smaller than this (except promo sets). maxCreditsPerRun caps the daily run; the one-time history import has its own cap in the workflow. The tab's calls use buyMax90 (don't chase a set whose top 10 rose more than this % in 90 days) and the Singles budget to list cards you can buy.",

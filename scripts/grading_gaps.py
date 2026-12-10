@@ -7,7 +7,7 @@ Two steps, both through the Scrydex API (secrets SCRYDEX_API_KEY and SCRYDEX_TEA
             raw and graded prices and the PSA population. Keep the printings where a raw near-mint copy
             is cheap and a PSA 10 or PSA 9 is worth many times more. About 1 credit per 100 cards.
             Runs weekly (gradingGaps.discoverEveryDays), or with --discover.
-  refresh   For every candidate, download its actual eBay sales from the last 120 days (raw, PSA 9,
+  refresh   For every candidate, download its actual eBay sales from the last 200 days (raw, PSA 9,
             PSA 10, with sale dates and links). One credit per card, two when a card sells so often
             that its graded sales don't fit on the first page. Runs every day.
 
@@ -32,8 +32,8 @@ from common import DATA, load_config, write_json  # noqa: E402
 from scrydex_import import Api, Budget, pages, plain_flags  # noqa: E402
 
 OUT = DATA / "grading_gaps.json"
-SOLD_DAYS = 120          # sales window downloaded per card
-KEEP_SALES = 15          # most recent sales kept per grade
+SOLD_DAYS = 200          # sales window downloaded per card (the tab uses the last 6 months)
+KEEP_SALES = 30          # most recent sales kept per grade
 POP_HIST_KEEP = 40       # discovery snapshots of the PSA population kept per card
 
 DEFAULTS = {
