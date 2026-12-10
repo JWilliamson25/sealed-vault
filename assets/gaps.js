@@ -156,7 +156,7 @@
         </div>
         <input type="search" id="gq" placeholder="Search card or set" value="${esc(F.q)}" aria-label="Search">
         <select id="gmon" aria-label="Pokémon"><option value="">Any Pokémon</option>${mons.map((m) => `<option ${F.pokemon === m ? "selected" : ""}>${esc(m)}</option>`).join("")}</select>
-        <select id="graw" aria-label="Raw price">${["", 5, 10, 15, 25].map((v) => `<option value="${v}" ${String(F.rawMax) === String(v) ? "selected" : ""}>${v ? `Raw up to $${v}` : "Any raw price"}</option>`).join("")}</select>
+        <select id="graw" aria-label="Raw price">${["", 5, 10, 15, 25, 40].map((v) => `<option value="${v}" ${String(F.rawMax) === String(v) ? "selected" : ""}>${v ? `Raw up to $${v}` : "Any raw price"}</option>`).join("")}</select>
         <select id="gsort" aria-label="Sort">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${F.sort === k ? "selected" : ""}>${v.label}</option>`).join("")}</select>
         <label class="small" style="display:inline-flex;gap:6px;align-items:center">Grading fee $<input id="gfee" type="number" min="0" step="1" value="${o.gradingFee}" style="width:64px" aria-label="Grading fee per card"></label>
       </div>

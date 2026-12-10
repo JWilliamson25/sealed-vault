@@ -1,7 +1,7 @@
 name: Grading gaps
 
 # Cards with cheap raw copies and expensive PSA 9 / PSA 10 sales (the Grading gaps tab).
-# Every day: download each candidate's eBay sales from Scrydex (about 60 credits).
+# Every day: download each candidate's eBay sales from Scrydex (about 120 credits).
 # Every 7 days: search the Pokémon in config.json → gradingGaps.pokemon for new candidates (~150-250 credits).
 # Needs the SCRYDEX_API_KEY and SCRYDEX_TEAM_ID secrets.
 
@@ -16,7 +16,7 @@ on:
         default: false
       max_credits:
         description: "Stop before using more than this many Scrydex credits"
-        default: "450"
+        default: "700"
 
 permissions:
   contents: write
@@ -38,7 +38,7 @@ jobs:
         env:
           SCRYDEX_API_KEY: ${{ secrets.SCRYDEX_API_KEY }}
           SCRYDEX_TEAM_ID: ${{ secrets.SCRYDEX_TEAM_ID }}
-        run: python scripts/grading_gaps.py --max-credits ${{ inputs.max_credits || '450' }} ${{ inputs.discover && '--discover' || '' }}
+        run: python scripts/grading_gaps.py --max-credits ${{ inputs.max_credits || '700' }} ${{ inputs.discover && '--discover' || '' }}
       - name: Commit data
         run: |
           git config user.name "price-bot"
