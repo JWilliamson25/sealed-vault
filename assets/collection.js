@@ -360,6 +360,24 @@
     }
     return [...new Set(out)];
   }
+  /** Set codes printed on Scarlet & Violet-era and newer cards ("PAL EN", "MEW EN"), as known to the catalog. */
+  let codeCache = null;
+  function setCodesIn(text) {
+    if (!codeCache || codeCache.n !== S.catalog.en?.groups.size) {
+      const set = new Set();
+      for (const g of S.catalog.en?.groups.values() || []) {
+        const a = String(g.abbr || "").split(":")[0].toUpperCase();
+        if (/^[A-Z0-9]{3}$/.test(a) && (g.release || "") >= "2023-03-01" && /[A-Z]/.test(a)) set.add(a);
+      }
+      codeCache = { n: S.catalog.en?.groups.size, set };
+    }
+    const out = [];
+    for (const m of text.toUpperCase().matchAll(/\b([A-Z0-9]{3})\s*(?:EN|ENG)?\b/g)) {
+      const raw = m[1], fixed = raw.replace(/0(?=[A-Z])|(?<=[A-Z])0/g, "O"); // "M3W" stays out; "0BF" → "OBF"
+      for (const c of [raw, fixed]) if (codeCache.set.has(c) && !out.includes(c)) out.push(c);
+    }
+    return out;
+  }
   const numMatches = (n, k) => { const q = numKey(n); return !!(q && k && q.n === k.n && (q.pre === k.pre || !q.pre) && (!q.d || (q.d === k.d && (!q.dpre || q.dpre === k.dpre)))); };
 
   /** Read a card photo: name and collector number → ranked catalog candidates, and `best` when sure. */
@@ -422,23 +440,36 @@
     // The name comes from the card's top line; other words on the card (attack names, "Evolves from") only if that fails.
     const topWords = nameWordsFrom(nameText, starts, 3);
     const nameWords = (topWords.length ? topWords : nameWordsFrom(full.text || "", starts, 4)).slice(0, 3);
-    // Rank: name + full number is strongest; the name from the card's top line counts more than any word on it.
+    // Set code printed beside the number (Scarlet & Violet on: "MEW EN 199/165"); TCGplayer uses the same codes.
+    const codes = setCodesIn(numText); // the number line only: "MEW" is also a Pokémon's name
+    const codeOf = (it) => (S.catalog[it.lang]?.groups.get(it.gid)?.abbr || "").split(":")[0].toUpperCase();
+    // Rank: name + full number is strongest; the name from the card's top line counts more than any word on it;
+    // a matching set code adds a lot and settles cards that share a name and number.
     const seen = new Map();
     const add = (list, bonus) => list.forEach((it, i) => seen.set(it, (seen.get(it) || 0) + bonus - i * 0.5));
     for (const n of nums) {
-      add(search(n, { kind: "single", limit: 40 }), 40);
+      const byNum = search(n, { kind: "single", limit: 60 });
+      add(byNum, 40);
+      if (codes.length) add(byNum.filter((it) => codes.includes(codeOf(it))), 100);
       for (const w of nameWords) add(search(`${w} ${n}`, { kind: "single", limit: 15 }), topWords.includes(w) ? 90 : 60);
       const first = n.split("/")[0]; for (const w of nameWords) add(search(`${w} ${first}`, { kind: "single", limit: 15 }), 25);
     }
     for (const w of nameWords) add(search(w, { kind: "single", limit: 20 }), topWords.includes(w) ? 8 : 3);
+    // Number unreadable but the set code read: that Pokémon's cards from that set.
+    if (codes.length) for (const w of nameWords) add(search(w, { kind: "single", limit: 400 }).filter((it) => codes.includes(codeOf(it))), topWords.includes(w) ? 45 : 20);
+    if (codes.length) for (const it of seen.keys()) if (codes.includes(codeOf(it))) seen.set(it, seen.get(it) + 30);
     const ranked = [...seen.entries()].sort((a, b) => b[1] - a[1]);
     const results = ranked.slice(0, 24).map((x) => x[0]);
-    // Sure only if the top card matches a name word AND a full number (or promo code), and nothing else does.
-    const strong = (it) => nameWords.some((w) => it.name.toLowerCase().startsWith(w) || it.name.toLowerCase().includes(" " + w)) &&
-      nums.some((n) => (n.includes("/") || /^[A-Z]{2,4}\d/.test(n)) && numMatches(n, it.numKey));
-    const strongOnes = results.filter(strong);
-    const best = strongOnes.length === 1 && results[0] === strongOnes[0] ? strongOnes[0] : null;
-    return { results, best, text: [nameText, numText, full.text].join("\n"), nums, nameWords, query: [nameWords[0], nums[0]].filter(Boolean).join(" ") };
+    // Sure only when one card fits: name + full number (or promo code), narrowed by the set code when there is one;
+    // or set code + full number alone (unique within a set) when the name couldn't be read.
+    const fullNum = (it) => nums.some((n) => (n.includes("/") || /^[A-Z]{2,4}\d/.test(n)) && numMatches(n, it.numKey));
+    const named = (it) => nameWords.some((w) => it.name.toLowerCase().startsWith(w) || it.name.toLowerCase().includes(" " + w));
+    let sure = results.filter((it) => named(it) && fullNum(it));
+    if (sure.length > 1 && codes.length) sure = sure.filter((it) => codes.includes(codeOf(it)));
+    if (!sure.length && codes.length) sure = results.filter((it) => fullNum(it) && codes.includes(codeOf(it)));
+    const best = sure.length === 1 ? sure[0] : null;
+    if (best) results.splice(0, results.length, best, ...results.filter((x) => x !== best));
+    return { results, best, text: [nameText, numText, full.text].join("\n"), nums, nameWords, codes, query: [nameWords[0], codes[0], nums[0]].filter(Boolean).join(" ") };
   }
 
   global.Collection = { conf, setConf: (c) => ls.set(LSK.conf, c), clearConf: () => { localStorage.removeItem(LSK.conf); localStorage.removeItem(LSK.cache); S.col = null; S.sha = null; },
