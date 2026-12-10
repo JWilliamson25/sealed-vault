@@ -331,7 +331,7 @@
           <table class="peers"><tbody>${peers.map((x) => `<tr class="${x.id === r.id ? "me" : ""}" data-open-single="${x.id}"><td>${esc(x.name)} <span class="muted small">${esc(x.setName)}</span></td><td class="num">${fmt$(x.price)}</td><td>${sigPill(x.signal)}</td></tr>`).join("")}</tbody></table>
         </div>` : ""}
         <div class="card"><h3>Your collection</h3>
-          ${(() => { const own = (C.S.col?.items || []).filter((x) => String(x.id) === String(r.id)); return own.length ? `<p class="small" style="margin:0 0 8px">You have ${own.reduce((a, x) => a + x.qty, 0)} (${own.map((x) => `${x.qty}${x.grade ? " " + esc(x.grade) : ""}${x.cost != null ? " @ " + fmt$(x.cost) : ""}`).join(", ")}). Edit them on the <a href="#collection">Collection</a> tab.</p>` : ""; })()}
+          ${(() => { const own = (C.S.col?.items || []).filter((x) => String(x.id) === String(r.id)); return own.length ? `<p class="small" style="margin:0 0 8px">You have ${own.reduce((a, x) => a + x.qty, 0)} (${own.map((x) => `${x.qty}${x.grade ? " " + esc(x.grade) : C.condOf(x) ? " " + esc(C.condOf(x)) : ""}${x.cost != null ? " @ " + fmt$(x.cost) : ""}`).join(", ")}). Edit them on the <a href="#collection">Collection</a> tab.</p>` : ""; })()}
           <div class="actions"><button class="btn" id="addcol">Add to collection</button></div>
         </div>
         <div class="actions">
@@ -471,7 +471,7 @@
 
   /* -------------------------------------------------------- collection --- */
   const C = window.Collection;
-  const colCtx = () => ({ psa10: state.singles?.psa10 || {}, publicSeries: (id) => state.history?.series?.[String(id)] || state.singlesHistory?.series?.[String(id)] || null });
+  const colCtx = () => ({ psa10: state.singles?.psa10 || {}, conditionMultipliers: state.config?.collection?.conditionMultipliers || null, publicSeries: (id) => state.history?.series?.[String(id)] || state.singlesHistory?.series?.[String(id)] || null });
   const GRADES = ["", "PSA 10", "PSA 9", "PSA 8", "PSA 7", "BGS 10", "BGS 9.5", "BGS 9", "CGC 10", "CGC 9.5", "CGC 9", "TAG 10", "Other graded"];
   const langBadge = (l) => (l === "ja" ? '<span class="lang-ja">JP</span> ' : "");
   let colLoaded = false;
@@ -530,9 +530,9 @@
         return `<section class="col-set"><div class="section-head"><h2>${langBadge(s.lang)}${esc(s.name)} <span class="muted small">${esc((s.release || "").slice(0, 4))}</span></h2><span class="small">${s.items.reduce((a, i) => a + i.qty, 0)} · ${fmt$(sv)}</span></div>
           <div class="table-wrap"><table class="col-table"><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Paid each</th><th class="num">Market each</th><th class="num">Value</th><th class="num">Gain</th></tr></thead><tbody>
           ${s.items.map((it) => { const v = C.itemValue(it, ctx), cb = C.costBasis(it); const gain = v.total != null && cb.known ? v.total - cb.total : null;
-            return `<tr class="col-row" data-col-edit="${esc(it.uid)}" tabindex="0"><td><div class="col-item"><img src="${C.IMG(it.id)}" alt="" loading="lazy"><div><div class="pname">${esc(it.name)}</div><div class="pset">${it.number ? esc(it.number) + " · " : ""}${esc(it.kind === "sealed" ? "Sealed" : it.sub || "")}${it.grade ? ` · <strong>${esc(it.grade)}</strong>` : ""}</div></div></div></td>
+            return `<tr class="col-row" data-col-edit="${esc(it.uid)}" tabindex="0"><td><div class="col-item"><img src="${C.IMG(it.id)}" alt="" loading="lazy"><div><div class="pname">${esc(it.name)}</div><div class="pset">${it.number ? esc(it.number) + " · " : ""}${esc(it.kind === "sealed" ? "Sealed" : it.sub || "")}${it.grade ? ` · <strong>${esc(it.grade)}</strong>` : ""}${C.condOf(it) ? ` · <span class="cond cond-${esc(C.condOf(it))}">${esc(C.condOf(it))}</span>` : ""}</div></div></div></td>
               <td class="num">${it.qty}</td><td class="num">${it.cost != null ? fmt$(it.cost) : it.kind === "single" ? '<span class="muted">pulled</span>' : '<span class="down small">add price</span>'}</td>
-              <td class="num">${v.unit != null ? fmt$(v.unit) : "—"}${it.grade && v.how !== "market" ? `<div class="muted small">${esc(v.how)}</div>` : ""}</td><td class="num">${v.total != null ? fmt$(v.total) : "—"}</td>
+              <td class="num">${v.unit != null ? fmt$(v.unit) : "—"}${v.how !== "market" ? `<div class="muted small">${esc(v.how)}</div>` : ""}</td><td class="num">${v.total != null ? fmt$(v.total) : "—"}</td>
               <td class="num">${gain == null ? "—" : `<span class="${gain >= 0 ? "up" : "down"}">${gain >= 0 ? "+" : "−"}${fmt$(Math.abs(gain))}</span>`}</td></tr>`; }).join("")}
           </tbody></table></div></section>`; }).join("") : `<div class="empty">Nothing here yet. Use “Add cards or sealed” to search, or scan a card with your phone's camera.</div>`}
       <p class="small muted" style="margin-top:20px">Saved to <code>${esc(C.conf().repo)}</code> (private). <button class="btn ghost small" id="col-setup">Connection settings</button></p>`;
@@ -682,14 +682,15 @@
         ${subs.length > 1 ? `<label class="field">Printing<select id="cf-sub">${subs.map(([s, p]) => `<option value="${esc(s)}" ${s === defSub ? "selected" : ""}>${esc(s)} — ${fmt$(p)}</option>`).join("")}</select></label>` : `<input type="hidden" id="cf-sub" value="${esc(defSub)}">`}
         <label class="field">Quantity<input type="number" id="cf-qty" min="1" step="1" value="${e.qty || 1}"></label>
         <label class="field">Price paid each <span class="muted small">(optional)</span><input type="number" id="cf-cost" min="0" step="0.01" value="${e.cost ?? ""}" placeholder="${it.kind === "p" ? "What you paid" : "Blank = pulled it"}"></label>
-        ${it.kind === "s" ? `<label class="field">Condition<select id="cf-grade">${GRADES.map((g) => `<option value="${g}" ${g === (e.grade || "") ? "selected" : ""}>${g || "Raw"}</option>`).join("")}</select></label>
+        ${it.kind === "s" ? `<label class="field">Raw or graded<select id="cf-grade">${GRADES.map((g) => `<option value="${g}" ${g === (e.grade || "") ? "selected" : ""}>${g || "Raw"}</option>`).join("")}</select></label>
+        <label class="field" id="cf-cond-wrap" ${e.grade ? "hidden" : ""}>Condition<select id="cf-cond">${C.CONDITIONS.map(([k, l]) => `<option value="${k}" ${k === (e.condition || "NM") ? "selected" : ""}>${k} — ${l}${k === "NM" ? "" : ` (${Math.round(C.condMult({ kind: "single", condition: k }, colCtx()) * 100)}%)`}</option>`).join("")}</select></label>
         <label class="field" id="cf-gv-wrap" ${e.grade ? "" : "hidden"}>Graded value each <span class="muted small">(optional)</span><input type="number" id="cf-gv" min="0" step="0.01" value="${e.gradedValue ?? ""}" placeholder="Leave blank for PSA 10 price"></label>` : ""}
         <label class="field">Date you got it<input type="date" id="cf-date" value="${e.added || C.today()}"></label>
         <label class="field" style="grid-column:1/-1">Note <span class="muted small">(optional)</span><input id="cf-note" value="${esc(e.note || "")}" maxlength="200"></label>
       </div>
       <p class="small muted" style="margin:8px 0 0">${it.kind === "p" ? "What you paid is subtracted from your profit. Leave it blank and this item stays out of the profit total until you add it." : "Leave the price blank if you pulled it — it counts as $0 cost."}</p>
       <div class="actions" style="margin-top:12px"><button class="btn primary" id="cf-save">${existing ? "Save changes" : "Add to collection"}</button>${existing ? '<button class="btn" id="cf-del">Remove from collection</button>' : '<button class="btn ghost" id="cf-back">Back to results</button>'}</div>`;
-    const gsel = $("#cf-grade"); if (gsel) gsel.onchange = () => { $("#cf-gv-wrap").hidden = !gsel.value; };
+    const gsel = $("#cf-grade"); if (gsel) gsel.onchange = () => { $("#cf-gv-wrap").hidden = !gsel.value; $("#cf-cond-wrap").hidden = !!gsel.value; };
     if ($("#cf-back")) $("#cf-back").onclick = () => openCollectionAdd();
     $("#cf-save").onclick = async () => {
       const qty = parseInt($("#cf-qty").value, 10);
@@ -697,6 +698,7 @@
       const num = (id) => { const v = $(id)?.value; return v === "" || v == null ? null : Math.max(0, parseFloat(v)); };
       const rec = { uid: e.uid || C.uid(), id: it.id, lang: it.lang, kind: it.kind === "p" ? "sealed" : "single", groupId: it.gid, name: it.name, number: it.number || "", set: it.set,
         sub: $("#cf-sub")?.value || null, qty, cost: num("#cf-cost"), grade: $("#cf-grade")?.value || null, gradedValue: $("#cf-grade")?.value ? num("#cf-gv") : null,
+        condition: it.kind === "s" && !$("#cf-grade")?.value ? $("#cf-cond")?.value || "NM" : null,
         added: $("#cf-date").value || C.today(), note: $("#cf-note").value.trim() };
       $("#cf-save").disabled = true;
       const ok = await C.mutate((col) => { const i = col.items.findIndex((x) => x.uid === rec.uid); if (i >= 0) col.items[i] = rec; else col.items.push(rec); }, `${existing ? "Edit" : "Add"} ${rec.name}`);
@@ -818,7 +820,7 @@
       <p><strong>What it takes to be a buy.</strong> The buy-under price is the lowest of every anchor that applies: the card's own recent history, its pre-run-up level, like-for-like cards' median, and recent sold prices. It's never worked out from today's price. ${sigPill("verify")} means a card looks like a buy on its recent prices, but its price history is under a year and nobody has looked up where it traded before — exactly the case where a run-up giving some back looks like a discount. Once its ceiling or two-year low and high are recorded in <code>data/card_facts.json</code> (Ask Claude lists them; a weekly task can fill them in), the call updates on its own. <strong>Strong buy</strong> needs the long-run range, like-for-like peers, no hype cycle on the Pokémon, and agreeing PSA 10 prices.</p>
       <p>PSA 10 prices come from a one-time Scrydex import plus researched sales; when the two disagree, the sales win. Raw cards carry condition risk; buy clean near-mint copies with photos.</p>
       <h2>Collection</h2>
-      <p>The Collection tab keeps what you own, grouped by set and sorted oldest set first. It's saved in a private GitHub repo using a token stored only in your browser, so visitors to this site can't see it. Add items by searching (every word must match; numbers match the card number) or by scanning a card with your phone — the photo is read on your device, never uploaded, and you pick the right card from the matches. Price paid is optional: a card with none counts as pulled ($0 cost); sealed with none stays out of profit until you add it. Values use today's TCGplayer price for the exact printing you picked; graded cards use the PSA 10 price when known or a value you enter. With the <code>COLLECTION_TOKEN</code> secret set, the daily sync records your items' prices so the value chart builds over time; anything the tracker already follows has history from the start.</p>
+      <p>The Collection tab keeps what you own, grouped by set and sorted oldest set first. It's saved in a private GitHub repo using a token stored only in your browser, so visitors to this site can't see it. Add items by searching (every word must match; numbers match the card number) or by scanning a card with your phone — the photo is read on your device, never uploaded, and you pick the right card from the matches. Price paid is optional: a card with none counts as pulled ($0 cost); sealed with none stays out of profit until you add it. Values use today's TCGplayer price for the exact printing you picked; raw cards also carry a condition (NM, LP, MP, HP or Damaged), and anything below near mint is valued at a share of the NM price (85%, 70%, 50% and 30% by default — <code>config.json</code> → <code>collection.conditionMultipliers</code>); graded cards use the PSA 10 price when known or a value you enter. With the <code>COLLECTION_TOKEN</code> secret set, the daily sync records your items' prices so the value chart builds over time; anything the tracker already follows has history from the start.</p>
       <h2>What it can't see</h2>
       <p>Reprint announcements, Pokémon Center restocks, print-run sizes, sales volume, and — for singles — anything older than about six months unless it's been researched. Use “Ask Claude” on any product for a second opinion that checks current news. This isn't financial advice; prices can and do fall.</p>
       <p class="small muted">Data: TCGplayer prices via the free tcgcsv.com daily mirror. Not affiliated with TCGplayer, Nintendo, or The Pokémon Company.</p>
@@ -871,7 +873,7 @@
           <table><tbody>${r.set.topSingles.slice(0, 8).map((c) => `<tr><td>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)} <span class="muted small">${esc(c.number || "")}</span></td><td class="num">${fmt$(c.price)}</td></tr>`).join("")}</tbody></table>
         </div>` : ""}
         <div class="card"><h3>Your collection</h3>
-          ${(() => { const own = (C.S.col?.items || []).filter((x) => String(x.id) === String(r.id)); return own.length ? `<p class="small" style="margin:0 0 8px">You have ${own.reduce((a, x) => a + x.qty, 0)} (${own.map((x) => `${x.qty}${x.grade ? " " + esc(x.grade) : ""}${x.cost != null ? " @ " + fmt$(x.cost) : ""}`).join(", ")}). Edit them on the <a href="#collection">Collection</a> tab.</p>` : ""; })()}
+          ${(() => { const own = (C.S.col?.items || []).filter((x) => String(x.id) === String(r.id)); return own.length ? `<p class="small" style="margin:0 0 8px">You have ${own.reduce((a, x) => a + x.qty, 0)} (${own.map((x) => `${x.qty}${x.grade ? " " + esc(x.grade) : C.condOf(x) ? " " + esc(C.condOf(x)) : ""}${x.cost != null ? " @ " + fmt$(x.cost) : ""}`).join(", ")}). Edit them on the <a href="#collection">Collection</a> tab.</p>` : ""; })()}
           <div class="actions"><button class="btn" id="addcol">Add to collection</button></div>
         </div>
         <div class="actions">

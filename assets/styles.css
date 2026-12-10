@@ -600,3 +600,13 @@ tbody tr:hover { background: color-mix(in srgb, var(--slab) 6%, var(--surface));
   .card-slab .grade b::before { width: 10px; height: 10px; }
   .slab:has(.g-strong_buy)::before, .slab:has(.g-buy)::before { right: 10px; font-size: .625rem; }
 }
+
+/* raw condition badge in the collection */
+.cond { display: inline-block; font-size: .6875rem; font-weight: 800; padding: 0 6px; border-radius: 999px; line-height: 1.5; vertical-align: 1px;
+  background: color-mix(in srgb, var(--t-grass) 18%, var(--surface)); color: var(--good); }
+.cond-LP { background: color-mix(in srgb, var(--t-water) 18%, var(--surface)); color: color-mix(in srgb, var(--t-water) 70%, var(--ink)); }
+.cond-MP { background: color-mix(in srgb, var(--t-electric) 26%, var(--surface)); color: var(--ink); }
+.cond-HP { background: color-mix(in srgb, var(--t-fire) 18%, var(--surface)); color: var(--warn); }
+.cond-DMG { background: color-mix(in srgb, var(--t-psychic) 16%, var(--surface)); color: var(--bad); }
+[hidden] { display: none !important; }
+.field input, .field select, .field textarea { min-width: 0; width: 100%; }

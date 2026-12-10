@@ -9,6 +9,9 @@
  * price_history.json in the private repo (the daily sync writes it) plus the public price history
  * for anything the tracker already follows.
  *
+ * Raw singles carry a condition (NM, LP, MP, HP, DMG); anything below NM is valued at a share of the
+ * NM price (collection.conditionMultipliers in config.json).
+ *
  * Profit: a card with no price entered counts as pulled ($0 cost). Sealed product with no price
  * entered is left out of profit until you add what you paid.
  */
@@ -161,10 +164,22 @@
   }
 
   /* -------------------------------------------------------------- values --- */
+  // Raw condition of a single. Catalog prices are near mint, so other conditions are valued at a share
+  // of the NM price (config.json → collection.conditionMultipliers overrides these defaults).
+  const CONDITIONS = [["NM", "Near Mint"], ["LP", "Lightly Played"], ["MP", "Moderately Played"], ["HP", "Heavily Played"], ["DMG", "Damaged"]];
+  const COND_MULT = { NM: 1, LP: 0.85, MP: 0.7, HP: 0.5, DMG: 0.3 };
+  const condOf = (it) => (it.kind === "single" && !it.grade ? it.condition || "NM" : null);
+  function condMult(it, ctx) {
+    const k = condOf(it); if (!k) return 1;
+    const m = { ...COND_MULT, ...(ctx?.conditionMultipliers || {}) }[k];
+    return typeof m === "number" && m >= 0 ? m : 1;
+  }
   function itemValue(it, ctx) {
     const c = catItem(it);
     const raw = c ? (it.sub && c.prices[it.sub] != null ? c.prices[it.sub] : c.best) : null;
     let unit = raw, how = "market";
+    const cond = condOf(it);
+    if (cond && cond !== "NM" && raw != null) { const m = condMult(it, ctx); unit = raw * m; how = `${cond} · ${Math.round(m * 100)}% of NM ${fmt$(raw)}`; }
     if (it.grade) {
       const psa = ctx.psa10?.[it.id]?.price;
       if (it.gradedValue != null) { unit = it.gradedValue; how = "your value"; }
@@ -211,7 +226,7 @@
       perItem.forEach((x, i) => {
         if (d < x.from) return;
         while (idx[i] + 1 < x.pts.length && x.pts[idx[i] + 1][0] <= d) idx[i]++;
-        sum += x.pts[idx[i]][1] * x.it.qty; // before its first price, its first known price
+        sum += x.pts[idx[i]][1] * x.it.qty * condMult(x.it, ctx); // before its first price, its first known price
       });
       out.push([E.dayToDate(d).getTime(), Math.round(sum * 100) / 100]);
     }
@@ -262,5 +277,5 @@
   }
 
   global.Collection = { conf, setConf: (c) => ls.set(LSK.conf, c), clearConf: () => { localStorage.removeItem(LSK.conf); localStorage.removeItem(LSK.cache); S.col = null; S.sha = null; },
-    S, DEFAULT_REPO, IMG, loadCollection, mutate, loadCatalog, search, itemValue, costBasis, totals, valueSeries, scan, uid, today, numKey, catItem, readFile };
+    S, DEFAULT_REPO, IMG, CONDITIONS, condOf, condMult, loadCollection, mutate, loadCatalog, search, itemValue, costBasis, totals, valueSeries, scan, uid, today, numKey, catItem, readFile };
 })(window);

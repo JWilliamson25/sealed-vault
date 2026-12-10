@@ -1,4 +1,8 @@
 {
+  "collection": {
+    "_comment": "Raw singles in your collection are valued at this share of TCGplayer's near-mint price by condition (the catalog only has NM prices).",
+    "conditionMultipliers": { "NM": 1, "LP": 0.85, "MP": 0.7, "HP": 0.5, "DMG": 0.3 }
+  },
   "_comment": "Edit this file to change what gets tracked. The web app's Settings tab can override chase list, retail prices and risk profile per-browser.",
   "categoryId": 3,
   "chasePokemon": [
