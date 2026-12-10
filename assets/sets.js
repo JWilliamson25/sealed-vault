@@ -51,7 +51,12 @@
       const t = (d) => s.then?.[`d${d}`] || {};
       const pts = hist.series?.[s.id] || [];
       const c = {};
-      for (const d of [7, 30, 90, 180]) c[d] = { top: ch(s.top10, t(d).top10), val: ch(s.value, t(d).value) };
+      // Changes from Scrydex's per-card trends when it sends them, otherwise from the set's daily history.
+      for (const d of [7, 30, 90, 180]) {
+        const hp = t(d).top10 == null || t(d).value == null ? pointBack(pts, d, 2) : null;
+        const hv = t(d).value == null ? pointBack(pts, d, 1) : null;
+        c[d] = { top: ch(s.top10, t(d).top10 ?? hp?.[2]), val: ch(s.value, t(d).value ?? hv?.[1]) };
+      }
       const y = pointBack(pts, 365, 2);
       c[365] = { top: y ? ch(s.top10, y[2]) : null, val: y && y[1] ? ch(s.value, y[1]) : null };
       const ageY = s.release ? (now - Date.parse(s.release + "T00:00:00Z")) / DAY / 365.25 : null;
@@ -59,7 +64,9 @@
       const chaseTop6 = chaseCards.filter((x) => top6.has(x.chase.toLowerCase()));
       const chaseW = Math.min(1, chaseCards.reduce((a, x) => a + (weights[x.chase.toLowerCase()] ?? 0.6), 0) / 2);
       const inBudget = s.cards.filter((x) => x.price >= b.budgetMin && x.price <= b.budgetMax);
-      const m30 = c[30].top, m90 = c[90].top, m180 = c[180].top, br = s.breadth90;
+      const noTrends = [7, 30, 90, 180].every((d) => t(d).top10 == null && t(d).value == null);
+      const br = noTrends ? null : s.breadth90; // without trends there's no way to tell how many cards rose
+      const m30 = c[30].top, m90 = c[90].top, m180 = c[180].top;
 
       // The call, most cautious rule first.
       let call, why;
@@ -67,8 +74,8 @@
       else if (m30 != null && m90 != null && m30 <= -8 && m90 <= -15) { call = "falling"; why = `Top 10 down ${pctTxt(m30)} in 30 days and ${pctTxt(m90)} in 90 — let it find a floor.`; }
       else if ((m90 != null && m90 >= sv.buyMax90) || (m30 != null && m30 >= 25)) { call = "overheated"; why = `Top 10 up ${pctTxt(m90)} in 90 days${m30 != null ? ` (${pctTxt(m30)} in 30)` : ""}. Runs this steep usually give some back — wait for a pullback before buying in.`; }
       else if (ageY != null && ageY < 1) { call = "printing"; why = "Under a year old and likely still being printed — singles usually keep sliding until printing stops."; }
-      else if (m90 != null && m90 >= 8 && (m30 ?? 0) >= 0 && br != null && br >= 0.55 && ageY >= 2) { call = "buy"; why = `Steady, broad climb: top 10 ${pctTxt(m90)} in 90 days with ${Math.round(br * 100)}% of its cards rising — demand for the whole set, not one card — and not parabolic.`; }
-      else if (ageY >= 2 && m180 != null && m180 <= 10 && m30 != null && m30 >= 3 && (br ?? 0) >= 0.5) { call = "accumulate"; why = `Flat for six months (${pctTxt(m180)}) and turning up (${pctTxt(m30)} in 30 days) with most cards rising — the early part of a move like Arceus had.`; }
+      else if (m90 != null && m90 >= 8 && (m30 ?? 0) >= 0 && (br == null || br >= 0.55) && ageY >= 2) { call = "buy"; why = br != null ? `Steady, broad climb: top 10 ${pctTxt(m90)} in 90 days with ${Math.round(br * 100)}% of its cards rising — demand for the whole set, not one card — and not parabolic.` : `Steady climb: top 10 ${pctTxt(m90)} in 90 days and still rising this month, without going parabolic. (How many of its other cards are rising isn't known yet.)`; }
+      else if (ageY >= 2 && m180 != null && m180 <= 10 && m30 != null && m30 >= 3 && (br ?? 0.5) >= 0.5) { call = "accumulate"; why = `Flat for six months (${pctTxt(m180)}) and turning up (${pctTxt(m30)} in 30 days) with most cards rising — the early part of a move like Arceus had.`; }
       else { call = "watch"; why = m90 != null ? `Top 10 ${pctTxt(m90)} in 90 days${br != null ? `, ${Math.round(br * 100)}% of cards rising` : ""} — no clear setup yet.` : "Not enough price history yet."; }
 
       // Score: steady momentum, breadth, age, chase Pokémon, a real set rather than one card.
@@ -85,7 +92,7 @@
       if (c[90].val != null && c[90].top != null && c[90].top - c[90].val >= 20) flags.push(`The top 10 is up far more than the rest of the set (${pctTxt(c[90].top)} vs ${pctTxt(c[90].val)}) — the move is in the chase cards only.`);
       if (c[90].val != null && c[90].top != null && c[90].val - c[90].top >= 15) flags.push(`The rest of the set is rising faster than its chase cards (${pctTxt(c[90].val)} vs ${pctTxt(c[90].top)}) — broad collector demand, often the start of a re-rating.`);
       const rebuilt = pts.some((p) => p[3] === 1), imported = pts.some((p) => p[3] === 2);
-      return { ...s, c, ageY, chaseCards, chaseTop6, inBudget, call, why, score, flags, pts, rebuilt, imported };
+      return { ...s, breadth90: br, c, ageY, chaseCards, chaseTop6, inBudget, call, why, score, flags, pts, rebuilt, imported };
     });
   }
 

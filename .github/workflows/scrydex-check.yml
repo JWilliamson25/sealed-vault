@@ -1,0 +1,38 @@
+name: Scrydex check
+
+# Saves exactly what Scrydex returns for a few known cards (about 6 credits) to data/scrydex_probe.json,
+# so missing prices can be diagnosed. Run it by hand when asked.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: price-data
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ask Scrydex for a few known cards
+        env:
+          SCRYDEX_API_KEY: ${{ secrets.SCRYDEX_API_KEY }}
+          SCRYDEX_TEAM_ID: ${{ secrets.SCRYDEX_TEAM_ID }}
+        run: python scripts/scrydex_probe.py
+      - name: Commit data
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add data/scrydex_probe.json
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "Scrydex check $(date -u +%F)"
+          git pull --rebase --autostash
+          git push

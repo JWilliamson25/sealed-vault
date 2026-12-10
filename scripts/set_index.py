@@ -123,8 +123,9 @@ def summarize(exp: dict, cards: list[dict], chase: list[str]) -> dict | None:
         then[f"d{d}"] = {"value": round(tv, 2) if miss_v / value <= 0.3 else None,
                          "top10": round(tt, 2) if top10 and miss_t / top10 <= 0.3 else None}
 
-    worth = [r for r in rows if r["price"] >= 1]
-    up = [r for r in worth if (((r["p"].get("trends") or {}).get("days_90") or {}).get("percent_change") or 0) > 0]
+    # Breadth only from cards Scrydex sent a 90-day trend for (bulk results sometimes come without trends).
+    worth = [r for r in rows if r["price"] >= 1 and ((r["p"].get("trends") or {}).get("days_90") or {}).get("percent_change") is not None]
+    up = [r for r in worth if r["p"]["trends"]["days_90"]["percent_change"] > 0]
     chase_re = [(m, re.compile(rf"\b{re.escape(m)}\b", re.I)) for m in chase]
 
     def pct(p, d):
@@ -145,7 +146,7 @@ def summarize(exp: dict, cards: list[dict], chase: list[str]) -> dict | None:
         "kind": "promo" if re.search(r"promo|black star|miscellaneous|trainer kit|mcdonald", name, re.I) else "set",
         "seen": len(cards), "n": len(rows), "value": round(value, 2), "top10": round(top10, 2),
         "topIds": [[r["c"]["id"], r["v"].get("name")] for r in top],
-        "then": then, "breadth90": round(len(up) / len(worth), 3) if worth else None, "worthN": len(worth),
+        "then": then, "breadth90": round(len(up) / len(worth), 3) if worth else None, "worthN": len([r for r in rows if r["price"] >= 1]),
         "conc": round(rows[0]["price"] / value, 3) if value else None, "cards": tops,
     }
 
