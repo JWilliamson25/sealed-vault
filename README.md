@@ -71,6 +71,15 @@ Theme deck and trainer kit reprints (TCGplayer's **Deck Exclusives**) get their 
 
 A card with under a year of price history and no researched two-year low shows **Check first** instead of Buy: that's exactly the case where a run-up giving some back looks like a discount. Once its facts are recorded the call updates on its own. "Ask Claude" on a card ends its answer with the facts to record. Long-run lows/highs count for a year, reprint and population for 120 days, sold prices for 45 days.
 
+## Set values
+
+The **Set values** tab prices every English set every day (`scripts/set_index.py`, workflow **Set values**, Scrydex raw near-mint, about 250–300 credits a day):
+
+- **Top 10** — the set's ten most valuable cards today (the chase basket investors buy and sealed prices follow) — and **whole set**, every card at its main printing (1st Edition and Shadowless are left out as separate markets).
+- **Changes over 7, 30, 90 and 180 days** compare the same cards' prices then. Until real daily history covers a period, those points are rebuilt from Scrydex's per-card price trends; a 1-year column fills in once the daily run has a year of history. Tick **“Also import daily history”** once when running the workflow to download each set's top-10 daily prices for as far back as Scrydex keeps (about six months, ~10,000 credits once).
+- **Cards rising** — the share of the set's $1+ cards up over 90 days. A broad climb (most cards rising) is a whole-set re-rating like Platinum Arceus; a narrow one is a few chase cards spiking.
+- **Calls** — Buy into (steady, broad climb in a set 2+ years old, not parabolic), Accumulate (flat base turning up), Overheated (`setValues.buyMax90`% in 90 days or 25% in 30), Falling, Still printing (under a year old), Watch. Each set has an **Ask Claude** button for a second opinion with fresh news, and the tab has **Ask Claude for set picks**.
+
 ## Grading gaps
 
 The **Grading gaps** tab lists cards whose raw copies are cheap but whose PSA 9 and PSA 10 copies sell for many times more — cards worth buying raw and grading. It covers the Pokémon in `config.json` → `gradingGaps.pokemon` (popular ones, not just the top 6).

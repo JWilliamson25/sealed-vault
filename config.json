@@ -428,5 +428,11 @@
       "Moltres",
       "Articuno"
     ]
+  },
+  "setValues": {
+    "_comment": "Set values tab (scripts/set_index.py, workflow 'Set values'). Every day it prices every card of every English set on Scrydex (about 1 credit per 100 cards, ~250-300 credits a day). minCards: skip expansions smaller than this (except promo sets). maxCreditsPerRun caps the daily run; the one-time history import has its own cap in the workflow. The tab's calls use buyMax90 (don't chase a set whose top 10 rose more than this % in 90 days) and the Singles budget to list cards you can buy.",
+    "maxCreditsPerRun": 600,
+    "minCards": 20,
+    "buyMax90": 60
   }
 }

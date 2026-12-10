@@ -326,3 +326,14 @@ tbody tr:last-child td { border-bottom: 0; }
 .gsales td { padding: 3px 4px; border-top: 1px solid var(--line); }
 .gsales td:last-child { text-align: right; }
 @media (max-width: 760px) { .slabs.cards.gaps-grid { grid-template-columns: 1fr; } .gaps-grid .gap-slab .gprices { grid-template-columns: repeat(3, minmax(0, 1fr)); font-size: .8125rem; } .gaps-grid .gap-slab .gprices > div:nth-child(3) { display: block; } .gaps-grid .gap-slab .slab-set { display: block; } .gap-slab .card-art img { max-height: 180px; } }
+
+/* ---- set values ---- */
+.settable tbody tr { cursor: pointer; }
+.settable tbody tr:hover td { background: var(--surface-2); }
+.settable td { vertical-align: top; }
+.segwrap { flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .settable th:nth-child(3), .settable td:nth-child(3), .settable th:nth-child(5), .settable td:nth-child(5),
+  .settable th:nth-child(6), .settable td:nth-child(6), .settable th:nth-child(7), .settable td:nth-child(7) { display: none; }
+  .segwrap button { white-space: nowrap; }
+}

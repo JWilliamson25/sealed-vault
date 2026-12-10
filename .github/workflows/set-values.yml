@@ -1,0 +1,50 @@
+name: Set values
+
+# What every English set's cards are worth, every day (the Set values tab).
+# Daily: about 250-300 Scrydex credits. Optional one-time history import of each set's top 10 cards
+# (tick "history"): roughly 50-60 credits per set, ~10,000 in all; it resumes if it hits the cap.
+# Needs the SCRYDEX_API_KEY and SCRYDEX_TEAM_ID secrets.
+
+on:
+  schedule:
+    - cron: "13 1 * * *"   # 7:13 pm Central (CST)
+  workflow_dispatch:
+    inputs:
+      history:
+        description: "Also import daily history for each set's top 10 cards (one-time, ~10,000 credits)"
+        type: boolean
+        default: false
+      max_credits:
+        description: "Stop before using more than this many Scrydex credits"
+        default: "600"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: price-data
+  cancel-in-progress: false
+
+jobs:
+  sets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Price every set
+        env:
+          SCRYDEX_API_KEY: ${{ secrets.SCRYDEX_API_KEY }}
+          SCRYDEX_TEAM_ID: ${{ secrets.SCRYDEX_TEAM_ID }}
+        run: python scripts/set_index.py --max-credits ${{ inputs.history && (inputs.max_credits == '600' && '12000' || inputs.max_credits) || inputs.max_credits || '600' }} ${{ inputs.history && '--history' || '' }}
+      - name: Commit data
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add data/sets_index.json data/sets_history.json
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "Set values $(date -u +%F)"
+          git pull --rebase --autostash
+          git push
