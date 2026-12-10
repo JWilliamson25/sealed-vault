@@ -89,7 +89,7 @@
     state.rows = E.analyse({ meta: state.meta, history: state.history, settings: { ...settings(), reviews: state.reviews?.products || {} } });
     state.byId = new Map(state.rows.map((r) => [String(r.id), r]));
     if (state.singles && S) {
-      state.sRows = S.analyse({ singles: state.singles, history: state.singlesHistory, meta: state.meta, sealedHistory: state.history, settings: settings(), facts: state.cardFacts });
+      state.sRows = S.analyse({ singles: state.singles, history: state.singlesHistory, meta: state.meta, sealedHistory: state.history, settings: { ...settings(), reviews: { singles: state.reviews?.singles || {} } }, facts: state.cardFacts });
       state.sById = new Map(state.sRows.map((r) => [String(r.id), r]));
     }
   }
@@ -213,10 +213,13 @@
   function singlesTeaser() {
     if (!state.sRows.length) return "";
     const b = settings().singles;
-    const top = state.sRows.filter((r) => ["strong_buy", "buy", "verify"].includes(r.signal) && r.price >= b.budgetMin && r.price <= b.budgetMax)
-      .sort((a, z) => E.SIGNALS[a.signal].rank - E.SIGNALS[z.signal].rank || z.score - a.score).slice(0, 4);
-    if (!top.length) return "";
-    return `<section class="section"><div class="section-head"><h2>Singles worth a look</h2><a class="small" href="#singles">All singles</a></div><div class="slabs cards">${top.map(cardSlab).join("")}</div></section>`;
+    const inBudget = (r) => r.price >= b.budgetMin && r.price <= b.budgetMax;
+    const rank = (a, z) => E.SIGNALS[a.signal].rank - E.SIGNALS[z.signal].rank || z.score - a.score;
+    const buys = state.sRows.filter((r) => ["strong_buy", "buy"].includes(r.signal) && inBudget(r)).sort(rank);
+    const queue = state.sRows.filter((r) => r.signal === "review" && inBudget(r)).sort((a, z) => E.SIGNALS[a.ruleSignal].rank - E.SIGNALS[z.ruleSignal].rank || z.score - a.score);
+    if (buys.length) return `<section class="section"><div class="section-head"><h2>Singles that passed every check</h2><a class="small" href="#singles">All singles</a></div><div class="slabs cards">${buys.slice(0, 4).map(cardSlab).join("")}</div></section>`;
+    if (!queue.length) return "";
+    return `<section class="section"><div class="section-head"><h2>Singles waiting on the research check</h2><span class="muted small">${queue.length} in your budget pass the price rules — about 10 are checked a day</span></div><div class="slabs cards">${queue.slice(0, 4).map(cardSlab).join("")}</div></section>`;
   }
 
   const S_SORTS = {
@@ -246,7 +249,7 @@
         <select id="slang" aria-label="Language"><option value="">English & Japanese</option><option value="en" ${f.lang === "en" ? "selected" : ""}>English</option><option value="ja" ${f.lang === "ja" ? "selected" : ""}>Japanese promos</option></select>
         <select id="smon" aria-label="Pokémon"><option value="">Any Pokémon</option>${mons.map((m) => `<option ${f.pokemon === m ? "selected" : ""}>${esc(m)}</option>`).join("")}</select>
         <select id="stier" aria-label="Rarity"><option value="">Any rarity</option>${tiers.map(([k, v]) => `<option value="${k}" ${f.tier === k ? "selected" : ""}>${esc(v.label)}</option>`).join("")}</select>
-        <select id="ssig" aria-label="Signal"><option value="">All signals</option>${Object.entries(E.SIGNALS).filter(([k]) => k !== "review").map(([k, v]) => `<option value="${k}" ${f.signal === k ? "selected" : ""}>${v.label}</option>`).join("")}</select>
+        <select id="ssig" aria-label="Signal"><option value="">All signals</option>${Object.entries(E.SIGNALS).map(([k, v]) => `<option value="${k}" ${f.signal === k ? "selected" : ""}>${v.label}</option>`).join("")}</select>
         <select id="ssort" aria-label="Sort">${Object.entries(S_SORTS).map(([k, v]) => `<option value="${k}" ${f.sort === k ? "selected" : ""}>${v.label}</option>`).join("")}</select>
       </div>
       <div id="sgrid"></div>`;

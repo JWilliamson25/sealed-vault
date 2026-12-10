@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Record the daily research check of sealed buy candidates (data/reviews.json).
+"""Record the daily research check of buy candidates, sealed and singles (data/reviews.json).
 
 The app lists a sealed product as a buy only when the price rules say buy AND a research check from the
 last 7 days agrees (and the price is still within 7% of the price checked). A check looks at recent sold
@@ -12,6 +12,8 @@ prices (last 2-4 weeks), restocks, reprints and other news, and records a verdic
 
   python scripts/reviews.py set 12345 verdict=lower max=210 price=235.40 \\
       summary="Sold $205-220 last 2 weeks on eBay; Target restock Dec 12." source=https://... source=https://...
+  python scripts/reviews.py set --single 284266 verdict=buy max=48 price=50.10 summary="..." source=https://...
+      (singles: also record the long-run facts with scripts/card_facts.py set — the check needs both)
   python scripts/reviews.py done            # stamp the run time once all checks are written
   python scripts/reviews.py show [ID]
 """
@@ -38,8 +40,10 @@ def main(argv: list[str]):
         sys.exit(__doc__)
     d = load()
     if argv[0] == "show":
-        items = d["products"] if len(argv) < 2 else {argv[1]: d["products"].get(argv[1])}
-        print(json.dumps({"ranAt": d.get("ranAt"), "products": items}, indent=1))
+        if len(argv) < 2:
+            print(json.dumps(d, indent=1))
+        else:
+            print(json.dumps({argv[1]: d["products"].get(argv[1]) or d.get("singles", {}).get(argv[1])}, indent=1))
         return
     if argv[0] == "done":
         d["ranAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -48,6 +52,9 @@ def main(argv: list[str]):
         return
     if len(argv) < 3:
         sys.exit("usage: reviews.py set ID verdict=… max=… price=… summary=\"…\" source=URL …")
+    single = argv[1] == "--single"
+    if single:
+        argv = argv[:1] + argv[2:]
     pid, fields, sources = argv[1], {}, []
     for a in argv[2:]:
         k, _, v = a.partition("=")
@@ -70,12 +77,13 @@ def main(argv: list[str]):
         sys.exit("summary=… must say what the check found (sold prices with dates, restock/reprint news)")
     if not sources:
         sys.exit("at least one source=URL is required")
-    d["products"][str(pid)] = {
+    d.setdefault("singles", {})
+    (d["singles"] if single else d["products"])[str(pid)] = {
         "verdict": verdict, "maxPrice": mx, "priceAtReview": price, "summary": summary[:600], "sources": sources[:6],
         "reviewedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     write_json(PATH, d)
-    print(f"{pid}: {verdict}{f' up to ${mx:,.2f}' if mx else ''}")
+    print(f"{'single ' if single else ''}{pid}: {verdict}{f' up to ${mx:,.2f}' if mx else ''}")
 
 
 if __name__ == "__main__":

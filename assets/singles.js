@@ -334,6 +334,13 @@
       if (target != null && phase === "hype") { target *= 0.85; targetWhy += ", minus 15% because new-set singles usually keep falling"; }
       if (target != null && monHot) { target *= 0.93; targetWhy += `, minus 7% while ${c.pokemon} is in a hype cycle`; }
       if (target != null) target = Math.round(Math.min(target, b.budgetMax) * { conservative: 0.95, balanced: 1, aggressive: 1.05 }[settings.risk || "balanced"] * 100) / 100;
+      // Check 1, as for sealed: never more than 3% over where it actually traded this month.
+      let lowCapped = false;
+      if (target != null && st.low30 != null && st.n >= 6 && target > st.low30 * 1.03) {
+        target = Math.round(st.low30 * 1.03 * 100) / 100;
+        targetWhy += `, capped at 3% over its 30-day low (${E.fmt$(st.low30)})`;
+        lowCapped = true;
+      }
 
       /* --- character (40%) and card type (12%) --- */
       const monW = weights[c.pokemon.toLowerCase()] ?? 0.7;
@@ -493,6 +500,47 @@
         guard.push("Far under a borrowed comparison — that usually means the comparison group is off. Confirm with recent sold listings.");
       }
 
+      /* --- the same three checks sealed products get ---------------------------- */
+      const BUY = ["strong_buy", "buy", "accumulate", "verify"];
+      // Check 2, a floor: not down 5%+ in 30 days or 4%+ in 14, and no new low in the last two weeks.
+      const newLow = st.low14 != null && st.lowPrior != null && st.low14 < st.lowPrior * 0.98;
+      if (BUY.includes(signal) && ((st.ch30 != null && st.ch30 <= -5) || (st.ch14 != null && st.ch14 <= -4) || newLow)) {
+        signal = "falling"; flags.push("no_floor");
+        if (st.low14 != null) target = Math.min(target, Math.round(st.low14 * 0.95 * 100) / 100);
+        guard.push(`Still finding a floor (${E.fmtPct(st.ch30)} in 30 days, ${E.fmtPct(st.ch14)} in 14${newLow ? ", with a new low in the last two weeks" : ""}). Buy-under lowered to ${E.fmt$(target)}, about 5% under its latest low; it becomes a buy once the price holds for two weeks.`);
+      }
+      // Fresh prices only.
+      const priceAge = Math.floor((Date.now() - nowMs) / 86400000);
+      if (BUY.includes(signal) && (priceAge > 2 || st.staleDays > 2)) {
+        signal = "wait";
+        guard.push(priceAge > 2 ? `Prices are ${priceAge} days old — no buy calls until the daily sync runs again.` : `No price for this card in ${st.staleDays} days — no buy call on a stale price.`);
+      }
+      // Check 3, the daily research check (data/reviews.json → singles): long-run prices, recent solds, PSA
+      // data and reprint news, recorded with a verdict and a max price. Good for 7 days within 7% of the price.
+      const ruleSignal = signal, ruleTarget = target;
+      const rv = (settings.reviews?.singles || {})[String(c.id)];
+      const rvAge = rv?.reviewedAt ? Math.floor((Date.now() - Date.parse(rv.reviewedAt)) / 86400000) : null;
+      const rvFresh = !!rv && rvAge != null && rvAge <= 7 && (!rv.priceAtReview || Math.abs(price / rv.priceAtReview - 1) <= 0.07);
+      const review = rv ? { ...rv, ageDays: rvAge, fresh: rvFresh } : null;
+      if (BUY.includes(signal)) {
+        if (!rvFresh) {
+          guard.push(rv ? `The last research check (${rv.reviewedAt.slice(0, 10)}) is ${rvAge > 7 ? "too old" : "from a different price"} — waiting on a fresh one.` : "Passes the price rules; waiting on the daily research check (its long-run price range, recent sold prices, PSA data and reprint news) before it's called a buy.");
+          signal = "review";
+        } else if (rv.verdict === "skip" || rv.verdict === "wait") {
+          signal = rv.verdict === "skip" ? "pass" : "wait";
+          if (rv.maxPrice) target = Math.min(target, rv.maxPrice);
+          guard.push(`Research check ${rv.reviewedAt.slice(0, 10)}: ${rv.verdict} — ${rv.summary}`);
+        } else {
+          if (rv.maxPrice && rv.maxPrice < target) target = rv.maxPrice;
+          if (price > target * (signal === "accumulate" ? 1.08 : 1)) { signal = "wait"; guard.push(`Research check ${rv.reviewedAt.slice(0, 10)} would pay at most ${E.fmt$(rv.maxPrice)} — wait for that price.`); }
+          else {
+            if (signal === "verify") signal = "buy"; // the check looked up what "Check first" asked for
+            if (rv.verdict === "lower" && signal === "strong_buy") signal = "buy";
+            guard.push(`Research check ${rv.reviewedAt.slice(0, 10)}: ${rv.verdict === "lower" ? `buy, but only up to ${E.fmt$(rv.maxPrice)}` : "agrees"} — ${rv.summary}`);
+          }
+        }
+      }
+
       /* --- reasons, most important first --- */
       const R = [];
       const tl = TIERS[c.tier].label, tn = NOUN[c.tier];
@@ -593,7 +641,10 @@
       ];
       const missing = checks.filter((x) => !x.ok).map((x) => x.label);
 
-      const short = signal === "verify" ? (runup && price > runAnchor ? `Still ${pctOf(price, lo)}% over its pre-run-up ${E.fmt$(lo)} — check first` : `Looks cheap on ${Math.round(st.spanDays / 30.44)} months of data — check its long-run price first`)
+      const short = signal === "review" ? `Passes the price rules — waiting on the daily research check`
+        : review?.fresh && BUY.includes(ruleSignal) ? `Research check ${review.reviewedAt.slice(5, 10)}: ${{ buy: "agrees", lower: `buy only up to ${E.fmt$(review.maxPrice)}`, wait: "wait", skip: "skip" }[review.verdict]}`
+        : flags.includes("no_floor") ? `Still finding a floor — buy under ${E.fmt$(target)} once it holds`
+        : signal === "verify" ? (runup && price > runAnchor ? `Still ${pctOf(price, lo)}% over its pre-run-up ${E.fmt$(lo)} — check first` : `Looks cheap on ${Math.round(st.spanDays / 30.44)} months of data — check its long-run price first`)
         : flags.includes("spike") ? `Up ${E.fmtPct(st.ch30)} in 30 days — wait for it to cool`
         : flags.includes("still_dropping") ? `At target but down ${Math.abs(Math.round(st.ch30))}% this month — let it flatten`
         : runup && price > runAnchor ? `Still ${pctOf(price, lo)}% above its pre-run-up price (${E.fmt$(lo)})`
@@ -612,7 +663,7 @@
         ...c, kind: "single", checks, missing, short, peerCapped, groupDate, psaMult: m, histStart, runup, lowAll: lo, highAll: hi, loDay, hiDay, runAnchor,
         psaJump: psaR.jump || null, psaConflict, psaSuspect, twin, psaScrydex: psaR.price, psa9: psa9Now, gem, facts: F, factsFresh: fFresh, soldFresh, longKnown,
         set: { id: c.setId, name: c.setName }, stats: st, psa: { price: psaNow, stats: g }, mates, matePrem, monIdx: mi, mktIdx: mkt, monHot, spotlight: spot,
-        ageMonths, phase, printStatus, fair, ratio, target, targetWhy, gap: target != null ? (price / target - 1) * 100 : null, breakeven,
+        ageMonths, phase, printStatus, fair, ratio, target, targetWhy, ruleSignal, ruleTarget, review, lowCapped, gap: target != null ? (price / target - 1) * 100 : null, breakeven,
         pillars, demand, value, momentum, budgetFit, score, steps, passes, fails, dist, distLabel: DIST[dist].label, ceiling, ceilingKnown, isTop6, fullArt, psaTrend, confidence, signal, flags, reasons: R,
         headline: R[0], tierLabel: tl, eraLabel: ERAS[c.era], lang: c.lang || "en",
       });

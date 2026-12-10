@@ -79,6 +79,8 @@ Today's desk lists a sealed product under **Buy now** only after three checks:
 2. **A floor** — no buy while it's down 5%+ in 30 days, 4%+ in 14 days, or made a new low in the last two weeks. Those show as **Still falling**, with the buy-under lowered to about 5% under the latest low.
 3. **A research check** — every morning a scheduled Claude task takes the top ~20 products the rules call a buy (`node scripts/sealed_calls.js --due`), looks up recent sold prices, listings and restock/reprint news, and records a verdict with `scripts/reviews.py` (buy / lower / wait / skip, a max price, a summary and sources) in `data/reviews.json`. A check counts for 7 days while the price stays within 7% of the price checked; the app's buy-under becomes the lower of its own and the check's max price. Products waiting for a check show as **In review**.
 
+**Singles get the same three checks**: the buy-under is capped at 3% over the card's 30-day low; no buy while it's down 5%+ in 30 days, 4%+ in 14 or making new lows (shown as **Still falling**); and no buy until a research check from the last 7 days agrees. The same morning task checks about 10 in-budget cards a day (`node scripts/singles_calls.js --due`): it records the card's long-run facts with `scripts/card_facts.py` (ceiling, 2-year low/high, recent solds, PSA 9/10 sales, population, reprints — what "Check first" asks for) and a verdict with `scripts/reviews.py set --single`.
+
 ## Sets (card values and sealed)
 
 The **Sets** tab (eras → sets → set page, with each set's sealed products alongside) prices every English set every day (`scripts/set_index.py`, workflow **Set values**, Scrydex raw near-mint, about 250–300 credits a day):
