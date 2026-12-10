@@ -610,3 +610,21 @@ tbody tr:hover { background: color-mix(in srgb, var(--slab) 6%, var(--surface));
 .cond-DMG { background: color-mix(in srgb, var(--t-psychic) 16%, var(--surface)); color: var(--bad); }
 [hidden] { display: none !important; }
 .field input, .field select, .field textarea { min-width: 0; width: 100%; }
+
+/* scan → quick add */
+.scan-match { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 12px; margin-bottom: 12px; border-radius: 14px;
+  background: color-mix(in srgb, var(--t-grass) 14%, var(--surface)); border: 1.5px solid color-mix(in srgb, var(--t-grass) 50%, var(--surface)); font-size: .9375rem; }
+.scan-head { display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: start; }
+.scan-thumb { width: 72px; height: 96px; object-fit: cover; border-radius: 8px; }
+.stepper { display: grid; grid-template-columns: 44px 1fr 44px; gap: 6px; }
+.stepper .btn { justify-content: center; padding: 0; font-size: 1.25rem; min-height: 44px; }
+.stepper input { text-align: center; font-weight: 800; min-height: 44px; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); }
+.cond-pick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.cond-pick button { all: unset; cursor: pointer; display: grid; gap: 1px; text-align: center; padding: 8px 4px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface); }
+.cond-pick button b { font: 700 1.05rem/1.1 var(--font-display); color: var(--ink); }
+.cond-pick button span { font-size: .6875rem; color: var(--ink-3); line-height: 1.2; }
+.cond-pick button[aria-checked="true"] { border-color: var(--slab); background: color-mix(in srgb, var(--slab) 12%, var(--surface)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--slab) 18%, transparent); }
+.cond-pick button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 760px) { .cond-pick button span { font-size: .625rem; } }
+.pick { border-radius: 16px; border-width: 1.5px; }
+.scan-match .btn { padding: 4px 10px; box-shadow: none; }

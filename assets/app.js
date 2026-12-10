@@ -646,53 +646,81 @@
       $("#ca-lang").onchange = run; $("#ca-kind").onchange = run;
       $("#ca-q").focus(); run();
     } else {
-      body.innerHTML = `<p class="small" style="margin:0 0 10px">Take a photo of the card straight on, in good light, with the name and the number in the bottom corner readable. You'll get a list of possible matches to pick from.</p>
-        <label class="btn primary">Take or choose a photo<input type="file" id="ca-photo" accept="image/*" capture="environment" hidden></label>
+      body.innerHTML = `<p class="small" style="margin:0 0 10px">${opts.again ? "<strong>Next card.</strong> " : ""}Lay the card flat, fill most of the photo with it, and avoid glare (tilt sleeves and toploaders away from the light). The name at the top and the small number in the bottom corner are what's read — on your phone; the photo is never uploaded.</p>
+        <label class="btn primary">${opts.again ? "Scan next card" : "Take or choose a photo"}<input type="file" id="ca-photo" accept="image/*" capture="environment" hidden></label>
         <div id="ca-scan" style="margin-top:12px"></div>`;
       $("#ca-photo").onchange = async (e) => {
         const f = e.target.files[0]; if (!f) return;
-        const out = $("#ca-scan");
-        out.innerHTML = `<img src="${URL.createObjectURL(f)}" alt="Your photo" class="scan-preview"><p class="small muted" id="ca-sstat">Loading…</p>`;
+        const out = $("#ca-scan"), url = URL.createObjectURL(f);
+        out.innerHTML = `<img src="${url}" alt="Your photo" class="scan-preview"><p class="small muted" id="ca-sstat">Loading…</p>`;
         try {
           await Promise.all([C.loadCatalog("en"), C.loadCatalog("ja")]);
           const r = await C.scan(f, (m) => { const s = $("#ca-sstat"); if (s) s.textContent = m; });
-          out.innerHTML = `<img src="${URL.createObjectURL(f)}" alt="Your photo" class="scan-preview">
-            <p class="small" style="margin:8px 0">${r.nums.length || r.nameWords.length ? `Read: <strong>${esc([...r.nameWords, ...r.nums].join(", "))}</strong>.` : "Couldn't read the name or number — try another photo, or search below."} Not right? Edit the search:</p>
-            <div class="controls" style="margin:0"><input type="search" id="ca-sq" value="${esc(r.query)}" aria-label="Search" style="flex:1"><button class="btn" id="ca-sgo">Search</button></div>
-            <div id="ca-sres" style="margin-top:10px">${resultList(r.results)}</div>`;
-          bindPicks(body);
-          $("#ca-sgo").onclick = () => { $("#ca-sres").innerHTML = resultList(C.search($("#ca-sq").value, { lang: "both" })); bindPicks(body); };
+          r.photo = url;
+          if (r.best) itemForm(body, r.best, null, { scan: r }); // sure of it: straight to quantity and condition
+          else scanResults(body, r);
         } catch (err) { out.innerHTML = `<p class="down">Scanning didn't work here (${esc(err.message)}). Use Search instead.</p>`; }
       };
     }
+  }
+  /** The scan's candidate list (when it wasn't sure, or "Not this card?"). Picking one opens the quick add. */
+  function scanResults(body, r) {
+    const ambiguous = !r.best && r.results.length > 1 && r.nums.length && r.nameWords.length;
+    body.innerHTML = `<div class="scan-head"><img src="${r.photo}" alt="Your photo" class="scan-thumb"><div>
+        <p class="small" style="margin:0 0 6px">${r.nums.length || r.nameWords.length ? `Read: <strong>${esc([...r.nameWords, ...r.nums.filter((n) => n.includes("/") || /^[A-Z]{2,4}\d/.test(n))].join(" · "))}</strong>` : "Couldn't read the name or number."}
+        ${ambiguous ? " — more than one card fits; pick yours (check the set symbol)." : r.nums.length ? "" : " — couldn't read the number; type it to narrow the list (e.g. 4/102)."}</p>
+        <div class="controls" style="margin:0"><input type="search" id="ca-sq" value="${esc(r.query)}" aria-label="Search" style="flex:1"><button class="btn" id="ca-sgo">Search</button></div></div></div>
+      <div id="ca-sres" style="margin-top:10px">${resultList(r.results)}</div>
+      <div class="actions" style="margin-top:12px"><button class="btn ghost" id="ca-retake">Take another photo</button></div>`;
+    const pick = () => body.querySelectorAll("[data-pick]").forEach((b) => b.onclick = () => { const [l, id] = b.dataset.pick.split(":"); itemForm(body, C.S.catalog[l].byId.get(Number(id)), null, { scan: r }); });
+    pick();
+    $("#ca-sgo").onclick = () => { $("#ca-sres").innerHTML = resultList(C.search($("#ca-sq").value, { lang: "both" })); pick(); };
+    $("#ca-sq").onkeydown = (ev) => { if (ev.key === "Enter") $("#ca-sgo").click(); };
+    $("#ca-retake").onclick = () => { state.colAdd.mode = "scan"; openCollectionAdd({ again: true }); };
   }
   function bindPicks(body) {
     body.querySelectorAll("[data-pick]").forEach((b) => b.onclick = () => { const [l, id] = b.dataset.pick.split(":"); itemForm(body, C.S.catalog[l].byId.get(Number(id)), null); });
   }
 
-  function itemForm(body, it, existing) {
+  /** Add / edit form. `opts.scan` (a scan result) adds a "Not this card?" way back to the scan's other matches,
+   *  and after adding goes straight back to the camera for the next card. */
+  function itemForm(body, it, existing, opts = {}) {
+    const st = state.colAdd ||= { mode: "search", q: "", lang: "en", kind: "all" };
     const subs = Object.entries(it.prices);
     const e = existing || {};
-    const defSub = e.sub || (subs.length ? subs.sort((a, b) => b[1] - a[1])[0][0] : "");
+    // A scanned card is usually the regular print: prefer a non-reverse, non-1st-edition printing over the priciest.
+    const regular = subs.filter(([s]) => !/reverse|1st edition/i.test(s));
+    const defSub = e.sub || (opts.scan && regular.length ? regular.sort((x, y) => y[1] - x[1])[0][0] : subs.length ? [...subs].sort((x, y) => y[1] - x[1])[0][0] : "");
     const owned = (C.S.col?.items || []).filter((x) => x.id === it.id && x.uid !== e.uid).reduce((a, x) => a + x.qty, 0);
+    const grade = existing ? e.grade || "" : opts.scan ? st.lastGrade || "" : "";
+    const cond = existing ? e.condition || "NM" : st.lastCond || "NM";
+    const pct = (k) => Math.round(C.condMult({ kind: "single", condition: k }, colCtx()) * 100);
     body.innerHTML = `
+      ${opts.scan ? `<div class="scan-match"><span><strong>✓ Matched from your photo.</strong> Check the set and number.</span><button class="btn ghost small" id="cf-other">Not this card?</button></div>` : ""}
       <div class="col-form-head"><img src="${C.IMG(it.id)}" alt=""><div><div class="pname">${langBadge(it.lang)}${esc(it.name)}</div><div class="pset">${esc(it.set)}${it.number ? ` · ${esc(it.number)}` : ""}</div>
         <div class="small muted">${it.kind === "p" ? "Sealed product" : "Card"}${owned ? ` · you already have ${owned}` : ""}</div></div></div>
       <div class="form-grid" style="margin-top:12px">
         ${subs.length > 1 ? `<label class="field">Printing<select id="cf-sub">${subs.map(([s, p]) => `<option value="${esc(s)}" ${s === defSub ? "selected" : ""}>${esc(s)} — ${fmt$(p)}</option>`).join("")}</select></label>` : `<input type="hidden" id="cf-sub" value="${esc(defSub)}">`}
-        <label class="field">Quantity<input type="number" id="cf-qty" min="1" step="1" value="${e.qty || 1}"></label>
-        <label class="field">Price paid each <span class="muted small">(optional)</span><input type="number" id="cf-cost" min="0" step="0.01" value="${e.cost ?? ""}" placeholder="${it.kind === "p" ? "What you paid" : "Blank = pulled it"}"></label>
-        ${it.kind === "s" ? `<label class="field">Raw or graded<select id="cf-grade">${GRADES.map((g) => `<option value="${g}" ${g === (e.grade || "") ? "selected" : ""}>${g || "Raw"}</option>`).join("")}</select></label>
-        <label class="field" id="cf-cond-wrap" ${e.grade ? "hidden" : ""}>Condition<select id="cf-cond">${C.CONDITIONS.map(([k, l]) => `<option value="${k}" ${k === (e.condition || "NM") ? "selected" : ""}>${k} — ${l}${k === "NM" ? "" : ` (${Math.round(C.condMult({ kind: "single", condition: k }, colCtx()) * 100)}%)`}</option>`).join("")}</select></label>
-        <label class="field" id="cf-gv-wrap" ${e.grade ? "" : "hidden"}>Your own graded value <span class="muted small">(optional — overrides sales)</span><input type="number" id="cf-gv" min="0" step="0.01" value="${e.gradedValue ?? ""}" placeholder="Blank = recent eBay sales"></label>` : ""}
+        <div class="field">Quantity<div class="stepper"><button type="button" class="btn" data-step="-1" aria-label="One fewer">−</button><input type="number" id="cf-qty" min="1" step="1" inputmode="numeric" value="${e.qty || 1}" aria-label="Quantity"><button type="button" class="btn" data-step="1" aria-label="One more">+</button></div></div>
+        ${it.kind === "s" ? `<label class="field">Raw or graded<select id="cf-grade">${GRADES.map((g) => `<option value="${g}" ${g === grade ? "selected" : ""}>${g || "Raw"}</option>`).join("")}</select></label>
+        <div class="field" id="cf-cond-wrap" style="grid-column:1/-1" ${grade ? "hidden" : ""}>Condition
+          <div class="cond-pick" role="radiogroup" aria-label="Condition">${C.CONDITIONS.map(([k, l]) => `<button type="button" role="radio" aria-checked="${k === cond}" data-cond="${k}" title="${esc(l)}"><b>${k}</b><span>${esc(l)}${k === "NM" ? "" : ` · ${pct(k)}%`}</span></button>`).join("")}</div>
+          <input type="hidden" id="cf-cond" value="${cond}"></div>
+        <label class="field" id="cf-gv-wrap" ${grade ? "" : "hidden"}>Your own graded value <span class="muted small">(optional — overrides sales)</span><input type="number" id="cf-gv" min="0" step="0.01" value="${e.gradedValue ?? ""}" placeholder="Blank = recent eBay sales"></label>` : ""}
+        <label class="field">Price paid each <span class="muted small">(optional)</span><input type="number" id="cf-cost" min="0" step="0.01" inputmode="decimal" value="${e.cost ?? ""}" placeholder="${it.kind === "p" ? "What you paid" : "Blank = pulled it"}"></label>
         <label class="field">Date you got it<input type="date" id="cf-date" value="${e.added || C.today()}"></label>
         <label class="field" style="grid-column:1/-1">Note <span class="muted small">(optional)</span><input id="cf-note" value="${esc(e.note || "")}" maxlength="200"></label>
       </div>
       <p class="small muted" style="margin:8px 0 0">${it.kind === "p" ? "What you paid is subtracted from your profit. Leave it blank and this item stays out of the profit total until you add it." : "Leave the price blank if you pulled it — it counts as $0 cost."}</p>
-      <div class="actions" style="margin-top:12px"><button class="btn primary" id="cf-save">${existing ? "Save changes" : "Add to collection"}</button>${existing ? '<button class="btn" id="cf-del">Remove from collection</button>' : '<button class="btn ghost" id="cf-back">Back to results</button>'}</div>`;
+      <div class="actions" style="margin-top:12px"><button class="btn primary" id="cf-save">${existing ? "Save changes" : opts.scan ? "Add & scan next" : "Add to collection"}</button>${existing ? '<button class="btn" id="cf-del">Remove from collection</button>' : opts.scan ? '<button class="btn" id="cf-save-done">Add & finish</button>' : '<button class="btn ghost" id="cf-back">Back to results</button>'}</div>`;
     const gsel = $("#cf-grade"); if (gsel) gsel.onchange = () => { $("#cf-gv-wrap").hidden = !gsel.value; $("#cf-cond-wrap").hidden = !!gsel.value; };
+    body.querySelectorAll("[data-step]").forEach((b) => b.onclick = () => { const q = $("#cf-qty"); q.value = Math.max(1, (parseInt(q.value, 10) || 1) + Number(b.dataset.step)); });
+    body.querySelectorAll("[data-cond]").forEach((b) => b.onclick = () => {
+      body.querySelectorAll("[data-cond]").forEach((x) => x.setAttribute("aria-checked", String(x === b))); $("#cf-cond").value = b.dataset.cond;
+    });
     if ($("#cf-back")) $("#cf-back").onclick = () => openCollectionAdd();
-    $("#cf-save").onclick = async () => {
+    if ($("#cf-other")) $("#cf-other").onclick = () => scanResults(body, opts.scan);
+    const save = async (next) => {
       const qty = parseInt($("#cf-qty").value, 10);
       if (!(qty > 0)) { toast("Enter how many you have."); return; }
       const num = (id) => { const v = $(id)?.value; return v === "" || v == null ? null : Math.max(0, parseFloat(v)); };
@@ -700,11 +728,16 @@
         sub: $("#cf-sub")?.value || null, qty, cost: num("#cf-cost"), grade: $("#cf-grade")?.value || null, gradedValue: $("#cf-grade")?.value ? num("#cf-gv") : null,
         condition: it.kind === "s" && !$("#cf-grade")?.value ? $("#cf-cond")?.value || "NM" : null,
         added: $("#cf-date").value || C.today(), note: $("#cf-note").value.trim() };
-      $("#cf-save").disabled = true;
+      if (it.kind === "s" && !existing) { st.lastGrade = rec.grade || ""; if (rec.condition) st.lastCond = rec.condition; }
+      body.querySelectorAll("#cf-save, #cf-save-done").forEach((x) => (x.disabled = true));
       const ok = await C.mutate((col) => { const i = col.items.findIndex((x) => x.uid === rec.uid); if (i >= 0) col.items[i] = rec; else col.items.push(rec); }, `${existing ? "Edit" : "Add"} ${rec.name}`);
-      toast(ok ? (existing ? "Saved." : `Added ${rec.name}.`) : "Saved on this device; GitHub save failed — it'll retry.");
-      if (existing) { hideSheet(); renderCollection(); } else { state.colAdd.q = ""; openCollectionAdd(); }
+      toast(ok ? (existing ? "Saved." : `Added ${rec.qty > 1 ? rec.qty + " × " : ""}${rec.name}${rec.condition && rec.condition !== "NM" ? ` (${rec.condition})` : rec.grade ? ` (${rec.grade})` : ""}.`) : "Saved on this device; GitHub save failed — it'll retry.");
+      if (existing || next === "done") { hideSheet(); renderCollection(); }
+      else if (opts.scan) { st.mode = "scan"; openCollectionAdd({ again: true }); }
+      else { st.q = ""; openCollectionAdd(); }
     };
+    $("#cf-save").onclick = () => save();
+    if ($("#cf-save-done")) $("#cf-save-done").onclick = () => save("done");
     if ($("#cf-del")) $("#cf-del").onclick = async () => {
       await C.mutate((col) => { col.items = col.items.filter((x) => x.uid !== e.uid); }, `Remove ${e.name}`);
       toast("Removed."); hideSheet(); renderCollection();
@@ -820,7 +853,7 @@
       <p><strong>What it takes to be a buy.</strong> The buy-under price is the lowest of every anchor that applies: the card's own recent history, its pre-run-up level, like-for-like cards' median, and recent sold prices. It's never worked out from today's price. ${sigPill("verify")} means a card looks like a buy on its recent prices, but its price history is under a year and nobody has looked up where it traded before — exactly the case where a run-up giving some back looks like a discount. Once its ceiling or two-year low and high are recorded in <code>data/card_facts.json</code> (Ask Claude lists them; a weekly task can fill them in), the call updates on its own. <strong>Strong buy</strong> needs the long-run range, like-for-like peers, no hype cycle on the Pokémon, and agreeing PSA 10 prices.</p>
       <p>PSA 10 prices come from a one-time Scrydex import plus researched sales; when the two disagree, the sales win. Raw cards carry condition risk; buy clean near-mint copies with photos.</p>
       <h2>Collection</h2>
-      <p>The Collection tab keeps what you own, grouped by set and sorted oldest set first. It's saved in a private GitHub repo using a token stored only in your browser, so visitors to this site can't see it. Add items by searching (every word must match; numbers match the card number) or by scanning a card with your phone — the photo is read on your device, never uploaded, and you pick the right card from the matches. Price paid is optional: a card with none counts as pulled ($0 cost); sealed with none stays out of profit until you add it. Values use today's TCGplayer price for the exact printing you picked; raw cards also carry a condition (NM, LP, MP, HP or Damaged), and anything below near mint is valued at a share of the NM price (85%, 70%, 50% and 30% by default — <code>config.json</code> → <code>collection.conditionMultipliers</code>); graded cards (PSA, BGS, CGC and TAG, any grade) use the median of that grade's recent eBay sales, refreshed daily into your private repo by the <strong>Collection graded prices</strong> workflow — a value you type in overrides it. With the <code>COLLECTION_TOKEN</code> secret set, the daily sync records your items' prices so the value chart builds over time; anything the tracker already follows has history from the start.</p>
+      <p>The Collection tab keeps what you own, grouped by set and sorted oldest set first. It's saved in a private GitHub repo using a token stored only in your browser, so visitors to this site can't see it. Add items by searching (every word must match; numbers match the card number) or by scanning a card with your phone — the photo is read on your device, never uploaded. The scan reads the card's name and the small collector number (straightening a tilted photo and re-reading those two spots at full resolution); when exactly one card matches both, it goes straight to quantity, condition and printing, otherwise you pick from the matches. After adding, it's ready for the next card. Price paid is optional: a card with none counts as pulled ($0 cost); sealed with none stays out of profit until you add it. Values use today's TCGplayer price for the exact printing you picked; raw cards also carry a condition (NM, LP, MP, HP or Damaged), and anything below near mint is valued at a share of the NM price (85%, 70%, 50% and 30% by default — <code>config.json</code> → <code>collection.conditionMultipliers</code>); graded cards (PSA, BGS, CGC and TAG, any grade) use the median of that grade's recent eBay sales, refreshed daily into your private repo by the <strong>Collection graded prices</strong> workflow — a value you type in overrides it. With the <code>COLLECTION_TOKEN</code> secret set, the daily sync records your items' prices so the value chart builds over time; anything the tracker already follows has history from the start.</p>
       <h2>What it can't see</h2>
       <p>Reprint announcements, Pokémon Center restocks, print-run sizes, sales volume, and — for singles — anything older than about six months unless it's been researched. Use “Ask Claude” on any product for a second opinion that checks current news. This isn't financial advice; prices can and do fall.</p>
       <p class="small muted">Data: TCGplayer prices via the free tcgcsv.com daily mirror. Not affiliated with TCGplayer, Nintendo, or The Pokémon Company.</p>

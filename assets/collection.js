@@ -253,46 +253,192 @@
   }
 
   /* ---------------------------------------------------------------- scan --- */
+  // Reads a card photo on the device (Tesseract OCR; the photo is never uploaded) in passes:
+  //  1. the whole photo, to find where the card's text is;
+  //  2. the name strip (top of the card) and 3. the collector-number strip (bottom), each cropped from the
+  //     full-resolution photo and enlarged, because the number is tiny and shrinking the photo blurs it away.
+  // Then OCR slips are corrected (O→0 and I/l→1 inside numbers, a missing slash), the name is matched to
+  // catalog names with a typo allowance, and candidates are ranked. `best` is set only when one card
+  // clearly matches both the name and the full number (or a promo code), so the app can go straight to adding it.
+  let workerP = null;
   function loadTesseract() {
     if (global.Tesseract) return Promise.resolve(global.Tesseract);
     return new Promise((res, rej) => { const s = document.createElement("script"); s.src = TESSERACT; s.onload = () => res(global.Tesseract); s.onerror = () => rej(new Error("Couldn't load the text reader")); document.head.appendChild(s); });
   }
-  async function prepImage(file) {
-    const img = await createImageBitmap(file);
-    const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
-    const cv = document.createElement("canvas"); cv.width = Math.round(img.width * scale); cv.height = Math.round(img.height * scale);
-    const g = cv.getContext("2d"); g.drawImage(img, 0, 0, cv.width, cv.height);
+  function getWorker() {
+    if (!workerP) workerP = loadTesseract().then((T) => T.createWorker("eng")).catch((e) => { workerP = null; throw e; });
+    return workerP;
+  }
+  async function loadBitmap(file) {
+    try { return await createImageBitmap(file, { imageOrientation: "from-image" }); } catch { return createImageBitmap(file); }
+  }
+  /** Crop (x, y, w, h of the source) into a grayscale, contrast-stretched canvas `outW` wide; dark strips are inverted. */
+  function prep(src, x, y, w, h, outW, invertDark) {
+    const sc = outW / w;
+    const cv = document.createElement("canvas"); cv.width = Math.max(1, Math.round(w * sc)); cv.height = Math.max(1, Math.round(h * sc));
+    const g = cv.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "high";
+    g.drawImage(src, x, y, w, h, 0, 0, cv.width, cv.height);
     const d = g.getImageData(0, 0, cv.width, cv.height), a = d.data;
-    for (let i = 0; i < a.length; i += 4) { const y = 0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2]; const v = Math.max(0, Math.min(255, (y - 128) * 1.6 + 128)); a[i] = a[i + 1] = a[i + 2] = v; }
+    let lo = 255, hi = 0, sum = 0; const lum = new Uint8ClampedArray(a.length / 4);
+    for (let i = 0, j = 0; i < a.length; i += 4, j++) { const v = 0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2]; lum[j] = v; sum += v; }
+    const hist = new Uint32Array(256); for (const v of lum) hist[v]++;
+    let acc = 0; const n = lum.length; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc > n * 0.02) { lo = v; break; } }
+    acc = 0; for (let v = 255; v >= 0; v--) { acc += hist[v]; if (acc > n * 0.02) { hi = v; break; } }
+    const inv = invertDark && sum / n < 110, span = Math.max(20, hi - lo);
+    for (let i = 0, j = 0; i < a.length; i += 4, j++) { let v = ((lum[j] - lo) / span) * 255; if (inv) v = 255 - v; a[i] = a[i + 1] = a[i + 2] = v; }
     g.putImageData(d, 0, 0);
     return cv;
   }
-  /** Read a card photo: collector number(s) and name words → catalog candidates. */
+  const OUT = { text: true, blocks: true, hocr: false, tsv: false };
+  function wordsOf(data) {
+    const out = [];
+    for (const b of data.blocks || []) for (const p of b.paragraphs || []) for (const l of p.lines || []) for (const w of l.words || []) out.push(w);
+    return out;
+  }
+  async function ocr(worker, cv, psm) {
+    await worker.setParameters({ tessedit_pageseg_mode: String(psm) });
+    const { data } = await worker.recognize(cv, {}, OUT);
+    return data;
+  }
+  /** Where the card is. Card text spans about 85% of a card's width and the name line sits about 4.5% from
+   *  the top; cards are 63 x 88 mm. So the confident words give the card's outline even when the tiny
+   *  number line at the bottom wasn't readable in the first pass. Null if too little was read. */
+  function cardBox(words, W, H) {
+    const ok = words.filter((w) => w.confidence >= 55 && /[a-z0-9]{2}/i.test(w.text || "")).map((w) => w.bbox);
+    if (ok.length < 4) return null;
+    const q = (arr, f) => { const s = [...arr].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.max(0, Math.floor(f * s.length)))]; };
+    const x0 = q(ok.map((b) => b.x0), 0.03), x1 = q(ok.map((b) => b.x1), 0.97), y0 = q(ok.map((b) => b.y0), 0.02), y1 = q(ok.map((b) => b.y1), 0.98);
+    if (x1 - x0 < W * 0.15) return null;
+    const cw = (x1 - x0) / 0.85, ch = cw * 88 / 63;
+    const cx = x0 - 0.075 * cw, cy = Math.min(y0 - 0.045 * ch, y1 - 0.8 * ch);
+    return { x: Math.max(0, cx), y: cy, w: Math.min(W, cx + cw) - Math.max(0, cx), h: ch, W, H };
+  }
+  // Collector numbers. Inside the number part, OCR's O/o → 0 and I/l → 1.
+  const fixDigits = (t) => t.replace(/[Oo]/g, "0").replace(/[Iil]/g, "1");
+  function findNumbers(text) {
+    const out = [];
+    const t = text.replace(/[|\\]/g, "/");
+    for (const m of t.matchAll(/\b([A-Za-z]{0,4}?)([0-9OoIil]{1,3})([a-z]?)\s*\/\s*([A-Za-z]{0,4}?)([0-9OoIil]{1,3}|[A-Z]{1,4}-P)\b/g)) {
+      const a = fixDigits(m[2]), b = /-P$/.test(m[5]) ? m[5] : fixDigits(m[5]);
+      if (!/\d/.test(m[2]) && !/\d/.test(m[5])) continue; // "OO/OI" is noise, not a number
+      let pa = m[1].toUpperCase(); const pb = m[4].toUpperCase();
+      // Gallery numbers share a prefix (TG06/TG30): repair a clipped or missing one ("G06/TG30", "06/TG30").
+      if (pb && pa !== pb && (pa === "" || pb.endsWith(pa))) pa = pb;
+      out.push(`${pa}${a}/${pb}${b}`);
+    }
+    for (const m of t.matchAll(/\b(SWSH|SM|XY|BW|DP|HGSS|SVP|SV|MEP|TG|GG)\s?([0-9OoIil]{2,3})\b/gi)) out.push(`${m[1]}${fixDigits(m[2])}`.toUpperCase());
+    return [...new Set(out)];
+  }
+  // Name words: tolerate a typo (Charizord) against the first word of catalog card names.
+  function lev(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]; let rowMin = i;
+      for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); rowMin = Math.min(rowMin, cur[j]); }
+      if (rowMin > max) return max + 1; prev = cur;
+    }
+    return prev[b.length];
+  }
+  let startsCache = null;
+  function nameStarts() {
+    if (startsCache && startsCache.n === (S.catalog.en?.items.length || 0) + (S.catalog.ja?.items.length || 0)) return startsCache.set;
+    const set = new Set();
+    for (const l of ["en", "ja"]) for (const it of S.catalog[l]?.items || []) if (it.kind === "s") { const w = it.name.toLowerCase().split(/[\s-]/)[0]; if (w.length >= 3) set.add(w); }
+    startsCache = { n: (S.catalog.en?.items.length || 0) + (S.catalog.ja?.items.length || 0), set };
+    return set;
+  }
+  const NOT_NAMES = new Set(["pokémon", "pokemon", "basic", "stage", "evolves", "weakness", "resistance", "retreat", "trainer", "energy", "illus", "nintendo", "creatures", "damage", "attack", "ability", "rule", "prize", "cards", "card", "from", "your", "this", "each", "more", "does", "opponent"]);
+  function nameWordsFrom(text, starts, minLen) {
+    const toks = text.toLowerCase().replace(/evolves from\s+\S+/g, " ").split(/[^a-zé'-]+/).filter((w) => w.length >= minLen && !NOT_NAMES.has(w));
+    const out = [];
+    for (const w of toks) {
+      if (starts.has(w)) { out.push(w); continue; }
+      const max = w.length >= 8 ? 2 : w.length >= 5 ? 1 : 0; if (!max) continue;
+      let hit = null; for (const s of starts) if (Math.abs(s.length - w.length) <= max && lev(w, s, max) <= max) { hit = s; break; }
+      if (hit && !NOT_NAMES.has(hit)) out.push(hit);
+    }
+    return [...new Set(out)];
+  }
+  const numMatches = (n, k) => { const q = numKey(n); return !!(q && k && q.n === k.n && (q.pre === k.pre || !q.pre) && (!q.d || (q.d === k.d && (!q.dpre || q.dpre === k.dpre)))); };
+
+  /** Read a card photo: name and collector number → ranked catalog candidates, and `best` when sure. */
   async function scan(file, onStatus) {
     onStatus("Loading the text reader (first time takes a moment)…");
-    const T = await loadTesseract();
-    const cv = await prepImage(file);
-    onStatus("Reading the card…");
-    const { data } = await T.recognize(cv, "eng");
-    const text = (data.text || "").replace(/[|]/g, "/");
-    // Collector numbers: 4/102, TG06/TG30, 203/XY-P, 001/SV-P; black star promos: SWSH062, SM183, SVP 085.
-    const nums = [...text.matchAll(/\b([A-Z]{0,4}\d{1,3}[a-z]?)\s*\/\s*([A-Z]{0,4}\d{1,3}|[A-Z]{1,4}-P)\b/gi)].map((m) => `${m[1]}/${m[2]}`.toUpperCase());
-    for (const m of text.matchAll(/\b(SWSH|SM|XY|BW|DP|HGSS|SVP|SV|MEP)\s?(\d{2,3})\b/gi)) nums.push(`${m[1]}${m[2]}`.toUpperCase());
-    const tokens = new Set(text.toLowerCase().split(/[^a-zé'-]+/).filter((w) => w.length >= 4));
-    // Name words: words from the scan that start a catalog card name (Pokémon names, "Dark", "Team Rocket's"…).
-    const starts = new Set();
-    for (const l of ["en", "ja"]) for (const it of S.catalog[l]?.items || []) if (it.kind === "s") starts.add(it.name.toLowerCase().split(/[\s-]/)[0]);
-    const nameWords = [...tokens].filter((w) => starts.has(w)).slice(0, 3);
-    const seen = new Map();
-    const add = (list, bonus) => list.forEach((it, i) => { const s = (seen.get(it) || 0) + bonus - i * 0.5; seen.set(it, s); });
-    for (const n of nums) {
-      add(search(n, { kind: "single", limit: 30 }), 40);
-      for (const w of nameWords) add(search(`${w} ${n}`, { kind: "single", limit: 15 }), 80);
-      const first = n.split("/")[0]; for (const w of nameWords) add(search(`${w} ${first}`, { kind: "single", limit: 15 }), 30);
+    const [worker, bmp] = await Promise.all([getWorker(), loadBitmap(file)]);
+    onStatus("Finding the card…");
+    // Work on at most 3000 px (phone browsers cap canvas size); the strips are cut from this.
+    const ws = Math.min(1, 3000 / Math.max(bmp.width, bmp.height));
+    let src = document.createElement("canvas"); src.width = Math.round(bmp.width * ws); src.height = Math.round(bmp.height * ws);
+    src.getContext("2d").drawImage(bmp, 0, 0, src.width, src.height);
+    let W = src.width, H = src.height;
+    const fs = Math.min(1, 1800 / Math.max(W, H));
+    let full = await ocr(worker, prep(src, 0, 0, W, H, Math.round(W * fs), false), 11);
+    // Tilt: pair each confident word with its nearest same-size neighbour to the right on the same row and
+    // take the median slope between their centres (image y runs down: positive = turned clockwise).
+    const ws1 = wordsOf(full).filter((w) => w.confidence >= 55 && (w.text || "").replace(/[^a-z0-9]/gi, "").length >= 2)
+      .map((w) => ({ cx: (w.bbox.x0 + w.bbox.x1) / 2, cy: (w.bbox.y0 + w.bbox.y1) / 2, x0: w.bbox.x0, x1: w.bbox.x1, h: w.bbox.y1 - w.bbox.y0 }));
+    const slopes = [];
+    for (const a of ws1) {
+      let best = null;
+      for (const b of ws1) {
+        if (b === a || b.x0 <= a.x1 || b.x0 - a.x1 > 5 * a.h || Math.abs(b.cy - a.cy) > a.h || b.h < a.h * 0.6 || b.h > a.h * 1.6) continue;
+        if (!best || b.x0 < best.x0) best = b;
+      }
+      if (best && best.cx - a.cx > 2 * a.h) slopes.push((best.cy - a.cy) / (best.cx - a.cx));
     }
-    for (const w of nameWords) add(search(w, { kind: "single", limit: 20 }), 5);
-    const results = [...seen.entries()].sort((a, b) => b[1] - a[1]).slice(0, 24).map((x) => x[0]);
-    return { results, text, nums, nameWords, query: [nameWords[0], nums[0]].filter(Boolean).join(" ") };
+    const tilt = slopes.length >= 3 ? Math.atan(slopes.sort((x, y) => x - y)[slopes.length >> 1]) : 0;
+    if (Math.abs(tilt) > 0.006 && Math.abs(tilt) < 0.35) {
+      const r = document.createElement("canvas"); r.width = W; r.height = H; const g = r.getContext("2d");
+      g.fillStyle = "#808080"; g.fillRect(0, 0, W, H); g.translate(W / 2, H / 2); g.rotate(-tilt); g.drawImage(src, -W / 2, -H / 2);
+      src = r;
+      full = await ocr(worker, prep(src, 0, 0, W, H, Math.round(W * fs), false), 11);
+    }
+    const bmp2 = src;
+    const words = wordsOf(full).map((w) => ({ ...w, bbox: { x0: w.bbox.x0 / fs, x1: w.bbox.x1 / fs, y0: w.bbox.y0 / fs, y1: w.bbox.y1 / fs } }));
+    const box = cardBox(words, W, H) || { x: W * 0.06, y: H * 0.5 - W * 0.88 * 0.7, w: W * 0.88, h: W * 0.88 * 88 / 63 };
+    onStatus("Reading the name and number…");
+    // A strip of the card from `top` to `bottom` (fractions of its height; may run past the edge, clamped to the photo).
+    const strip = (top, bottom, wide, left = 0, right = 1) => {
+      const y0 = Math.max(0, box.y + box.h * top), y1 = Math.min(H, box.y + box.h * bottom);
+      const x0 = box.x + box.w * left, x1 = box.x + box.w * right;
+      return y1 - y0 < 8 ? null : prep(bmp2, x0, y0, x1 - x0, y1 - y0, wide, true);
+    };
+    const read = async (cv, psm) => (cv ? (await ocr(worker, cv, psm)).text || "" : "");
+    const nameText = await read(strip(-0.01, 0.13, 1500), 6);
+    let numText = await read(strip(0.885, 0.995, 2200), 11);
+    const hasFull = (ns) => ns.some((n) => n.includes("/") || /^[A-Z]{2,4}\d/.test(n));
+    let nums = findNumbers(`${numText}\n${full.text || ""}`);
+    // Not found: the corners on their own, enlarged (the number sits bottom-left on newer cards, bottom-right on older).
+    for (const [t, b, l, r] of [[0.9, 0.995, 0, 0.55], [0.9, 0.995, 0.45, 1], [0.82, 1.04, 0, 1]]) {
+      if (hasFull(nums)) break;
+      onStatus("Looking closer at the card number…");
+      numText += "\n" + await read(strip(t, b, 2400, l, r), 11);
+      nums = findNumbers(`${numText}\n${full.text || ""}`);
+    }
+    // "199 165" with the slash lost, only from the number strip
+    if (!nums.length) for (const m of numText.matchAll(/\b(\d{1,3})\s+(\d{2,3})\b/g)) nums.push(`${m[1]}/${m[2]}`);
+    const starts = nameStarts();
+    // The name comes from the card's top line; other words on the card (attack names, "Evolves from") only if that fails.
+    const topWords = nameWordsFrom(nameText, starts, 3);
+    const nameWords = (topWords.length ? topWords : nameWordsFrom(full.text || "", starts, 4)).slice(0, 3);
+    // Rank: name + full number is strongest; the name from the card's top line counts more than any word on it.
+    const seen = new Map();
+    const add = (list, bonus) => list.forEach((it, i) => seen.set(it, (seen.get(it) || 0) + bonus - i * 0.5));
+    for (const n of nums) {
+      add(search(n, { kind: "single", limit: 40 }), 40);
+      for (const w of nameWords) add(search(`${w} ${n}`, { kind: "single", limit: 15 }), topWords.includes(w) ? 90 : 60);
+      const first = n.split("/")[0]; for (const w of nameWords) add(search(`${w} ${first}`, { kind: "single", limit: 15 }), 25);
+    }
+    for (const w of nameWords) add(search(w, { kind: "single", limit: 20 }), topWords.includes(w) ? 8 : 3);
+    const ranked = [...seen.entries()].sort((a, b) => b[1] - a[1]);
+    const results = ranked.slice(0, 24).map((x) => x[0]);
+    // Sure only if the top card matches a name word AND a full number (or promo code), and nothing else does.
+    const strong = (it) => nameWords.some((w) => it.name.toLowerCase().startsWith(w) || it.name.toLowerCase().includes(" " + w)) &&
+      nums.some((n) => (n.includes("/") || /^[A-Z]{2,4}\d/.test(n)) && numMatches(n, it.numKey));
+    const strongOnes = results.filter(strong);
+    const best = strongOnes.length === 1 && results[0] === strongOnes[0] ? strongOnes[0] : null;
+    return { results, best, text: [nameText, numText, full.text].join("\n"), nums, nameWords, query: [nameWords[0], nums[0]].filter(Boolean).join(" ") };
   }
 
   global.Collection = { conf, setConf: (c) => ls.set(LSK.conf, c), clearConf: () => { localStorage.removeItem(LSK.conf); localStorage.removeItem(LSK.cache); S.col = null; S.sha = null; },
