@@ -56,7 +56,7 @@
       if (!s.checkedAt) status = "unchecked";
       else if (!g10.n && !g9.n) status = "unconfirmed";
       else if (!salesCurrent) status = "stale";
-      else if ((fresh10 || fresh9) && pop) status = "verified";
+      else if (fresh10 || fresh9) status = "verified";
       else if ((g10.n && g10.lastDays <= opt.freshDays) || (g9.n && g9.lastDays <= opt.freshDays)) status = "thin";
       else status = "stale";
 
@@ -72,6 +72,13 @@
         const back = p10 * net(v10 || 0) + p9 * net(v9 || 0) + Math.max(0, 1 - p10 - p9) * rawBuy;
         const cost = rawBuy + opt.gradingFee + opt.shipPerCard;
         ev = { cost, back, profit: back - cost, multiple: back / cost, p10, p9 };
+      }
+      // Without PSA population there are no odds; show the odds a submission needs to break even instead:
+      // p × (graded price after fees) + (1 − p) × raw = raw + grading + shipping.
+      let be = null;
+      if (rawBuy != null && (v10 || v9)) {
+        const cost = rawBuy + opt.gradingFee + opt.shipPerCard, net = (v10 || v9) * (1 - FEE) - FEE_FIXED;
+        if (net > rawBuy) { const p = (cost - rawBuy) / (net - rawBuy); be = { p, oneIn: Math.max(1, Math.floor(1 / p)), grade: use10 ? "PSA 10" : "PSA 9 or 10", cost }; }
       }
 
       // Warnings an experienced buyer would want next to the numbers.
@@ -90,7 +97,7 @@
       if (!rawFromSales) flags.push(`Raw price is the ${fmtDate(c.guide?.asOf)} price guide (fewer than 3 raw eBay sales in ${RAW_WINDOW} days).`);
       if (gem != null && gem < 0.03) flags.push(`Under 3% of graded copies get a 10 — most attempts come back 9 or lower.`);
 
-      return { ...c, g10, g9, raw, rawBuy, rawFromSales, pop, gem, nine, ev, status, flags, soldDays, checkedDays };
+      return { ...c, g10, g9, raw, rawBuy, rawFromSales, pop, gem, nine, ev, be, status, flags, soldDays, checkedDays };
     });
   }
 
@@ -103,6 +110,7 @@
     unchecked: { label: "Not checked", cls: "sig-no_call", what: "sales not downloaded yet" },
   };
   const SORTS = {
+    breakeven: { label: "Easiest to pay off", fn: (a, b) => (b.be?.p != null ? -b.be.p : -9) - (a.be?.p != null ? -a.be.p : -9) },
     profit: { label: "Expected profit per attempt", fn: (a, b) => (b.ev?.profit ?? -1e9) - (a.ev?.profit ?? -1e9) },
     multiple: { label: "Return per $ spent", fn: (a, b) => (b.ev?.multiple ?? -1) - (a.ev?.multiple ?? -1) },
     psa10: { label: "PSA 10 sold price", fn: (a, b) => (b.g10.median ?? 0) - (a.g10.median ?? 0) },
@@ -112,7 +120,7 @@
     recent: { label: "Most recent PSA 10 sale", fn: (a, b) => (a.g10.lastDays ?? 1e9) - (b.g10.lastDays ?? 1e9) },
   };
 
-  const F = { status: "verified", sort: "profit", pokemon: "", rawMax: "", q: "", limit: 36 };
+  const F = { status: "verified", sort: "breakeven", pokemon: "", rawMax: "", q: "", limit: 36 };
   let cache = null;
 
   function opts(config) {
@@ -152,7 +160,7 @@
       <h1>Grading gaps</h1>
       <p class="lede">Cards with cheap raw copies whose PSA 9 and PSA 10 copies sell for many times more. Graded prices are actual eBay sales from the last ${Math.round(o.salesWindow / 30)} months (low-population cards don't sell every month), never a price guide; every number shows its date.</p>
       ${ck == null || ck > 1 ? `<div class="banner" style="padding:0;margin:12px 0 0"><p><strong>Sales data is ${ck == null ? "missing" : ck + " days old"}.</strong> The Grading gaps workflow should run every evening. Check its last run in the Actions tab; until it runs again, cards drop to “Stale” after ${CHECK_STALE} days.</p></div>` : ""}
-      <p class="small muted" style="margin:10px 0 0">eBay sales downloaded ${fmtDate(cache.checkedAt)} (${ago(ck)}) · candidates searched ${fmtDate(cache.discoveredAt)} · PSA population from Scrydex, dated on each card · ${cache.cards.length} candidates (raw up to ${money(cache.criteria?.rawMax)}, PSA 10 at least ${money(cache.criteria?.psa10Min)} or PSA 9 at least ${money(cache.criteria?.psa9Min)}).</p>
+      <p class="small muted" style="margin:10px 0 0">eBay sales downloaded ${fmtDate(cache.checkedAt)} (${ago(ck)}) · candidates searched ${fmtDate(cache.discoveredAt)} · ${cache.cards.some((c) => c.pop) ? "PSA population from Scrydex, dated on each card" : "no PSA population (Scrydex stopped supplying it)"} · ${cache.scannedTotal != null ? `PSA sales checked for ${cache.scannedTotal.toLocaleString()} of ${cache.catalogSize.toLocaleString()} printings${cache.scanDue ? ` (${cache.scanDue.toLocaleString()} still to check — a few hundred a day)` : ""} · ` : ""}${cache.cards.length} candidates (raw up to ${money(cache.criteria?.rawMax)}, PSA 10 at least ${money(cache.criteria?.psa10Min)} or PSA 9 at least ${money(cache.criteria?.psa9Min)}).</p>
       <div class="controls">
         <div class="seg" role="group" aria-label="Which cards">
           <button data-gstatus="verified" aria-pressed="${F.status === "verified"}">Verified (${counts.verified})</button>
@@ -166,7 +174,7 @@
       </div>
       <div id="ggrid"></div>
       <details class="small muted" style="margin-top:20px"><summary>How the numbers work</summary>
-        <p><strong>Raw buy</strong> is the median raw eBay sale of the last ${RAW_WINDOW} days (or the dated price guide when there were fewer than 3). <strong>PSA 9 / PSA 10</strong> are medians of actual sales in the last ${o.salesWindow} days, with sales 4× off the median left out. <strong>Per attempt</strong>: you pay raw + ${money(o.gradingFee)} grading + ${money(o.shipPerCard)} shipping; you get back PSA's gem rate × ${o.oddsHaircut} (people only submit their best copies, so a random raw copy does worse) × the PSA 10 price after ~13% selling fees, the same for PSA 9s, and the raw price for anything graded 8 or lower. <strong>Verified</strong> means the PSA 10 or PSA 9 sold at least twice in ${o.salesWindow} days, most recently within ${o.freshDays} days, and the sales were downloaded in the last ${CHECK_STALE} days. Statuses: ${Object.values(STATUS).map((s) => `${s.label} — ${s.what}`).join("; ")}.</p>
+        <p><strong>Raw buy</strong> is the median raw eBay sale of the last ${RAW_WINDOW} days (or the dated price guide when there were fewer than 3). <strong>PSA 9 / PSA 10</strong> are medians of actual sales in the last ${o.salesWindow} days, with sales 4× off the median left out. <strong>Break-even</strong>: Scrydex no longer supplies PSA population, so the real odds of a 10 aren't known; each card shows the share of submissions that must come back a PSA 10 (or 9) for buying raw and grading to pay off, counting the rest at the raw price. Compare it with the card's gem rate on PSA's population report. <strong>Per attempt</strong> (when population is known): you pay raw + ${money(o.gradingFee)} grading + ${money(o.shipPerCard)} shipping; you get back PSA's gem rate × ${o.oddsHaircut} (people only submit their best copies, so a random raw copy does worse) × the PSA 10 price after ~13% selling fees, the same for PSA 9s, and the raw price for anything graded 8 or lower. <strong>Verified</strong> means the PSA 10 or PSA 9 sold at least twice in ${o.salesWindow} days, most recently within ${o.freshDays} days, and the sales were downloaded in the last ${CHECK_STALE} days. Statuses: ${Object.values(STATUS).map((s) => `${s.label} — ${s.what}`).join("; ")}.</p>
         <p>The catch with every card here: today's PSA 10 price assumes the population stays small. Cheap raw copies mean anyone can grade more, so expect the best gaps to shrink. Buy raw copies with sharp front and back photos — centering decides most 10s.</p>
       </details>`;
     const draw = () => {
@@ -195,7 +203,7 @@
       <div class="slab-label${r.status === "verified" && r.ev?.multiple >= 2 ? " holo" : ""}">
         <span class="slab-set">${esc(r.set || "")}${r.release ? ` · ${esc(r.release.slice(0, 4))}` : ""}</span>
         <span class="slab-name">${esc(r.name)}${r.number ? ` ${esc(r.number)}` : ""}</span>
-        <span class="grade"><b>${r.ev ? (r.ev.profit >= 0 ? "+" : "−") + money(Math.abs(r.ev.profit)) : "—"}</b><span>per attempt</span></span>
+        <span class="grade">${r.ev ? `<b>${(r.ev.profit >= 0 ? "+" : "−") + money(Math.abs(r.ev.profit))}</b><span>per attempt</span>` : r.be ? `<b>1 in ${r.be.oneIn}</b><span>${r.be.grade}s to break even</span>` : `<b>—</b><span>per attempt</span>`}</span>
       </div>
       <div class="card-art">${r.img ? `<img src="${esc(r.img)}" alt="${esc(r.name)}" loading="lazy">` : `<div class="noimg">${esc(r.name)}</div>`}</div>
       <div class="card-set">${esc(r.variantLabel || variantName(r.variant))} · ${esc(r.rarity || "")}</div>
@@ -204,8 +212,8 @@
         ${gradeCell("PSA 9", r.g9)}
         ${gradeCell("PSA 10", r.g10)}
       </div>
-      <p class="slab-why">${r.pop ? `${r.pop.psa10} PSA 10${r.pop.psa10 === 1 ? "" : "s"} and ${r.pop.psa9} PSA 9${r.pop.psa9 === 1 ? "" : "s"} of ${r.pop.total} graded (${(r.gem * 100).toFixed(1)}% gem rate; PSA pop ${fmtDate(r.pop.asOf)}).` : "No PSA population data, so no odds."}
-        ${r.ev ? ` Each try costs about ${money(r.ev.cost)}; expected back ${money(r.ev.back)} (${r.ev.multiple.toFixed(1)}×).` : ""}</p>
+      <p class="slab-why">${r.pop ? `${r.pop.psa10} PSA 10${r.pop.psa10 === 1 ? "" : "s"} and ${r.pop.psa9} PSA 9${r.pop.psa9 === 1 ? "" : "s"} of ${r.pop.total} graded (${(r.gem * 100).toFixed(1)}% gem rate; PSA pop ${fmtDate(r.pop.asOf)}).` : ""}
+        ${r.ev ? ` Each try costs about ${money(r.ev.cost)}; expected back ${money(r.ev.back)} (${r.ev.multiple.toFixed(1)}×).` : r.be ? `Each try costs about ${money(r.be.cost)} (raw + grading + shipping). It pays off if at least <strong>1 in ${r.be.oneIn}</strong> copies you submit comes back a ${r.be.grade} (${(r.be.p * 100).toFixed(1)}%), counting the rest at the raw price. Check PSA's population report for this card's real gem rate before buying.` : ""}</p>
       ${r.flags.length ? `<ul class="gflags">${r.flags.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
       <details class="gsales"><summary>eBay sales (${sales.length})</summary>
         ${sales.length ? `<table><tbody>${sales.map(([g, d, p, url, title]) => `<tr><td>${g}</td><td>${fmtDate(d)}</td><td>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener" title="${esc(title || "")}">${money(p)}</a>` : money(p)}</td></tr>`).join("")}</tbody></table>` : `<p class="small muted">None in the last ${o.salesWindow} days.</p>`}
