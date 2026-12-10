@@ -373,3 +373,6 @@ tbody tr:last-child td { border-bottom: 0; }
 @media (max-width: 1100px) and (min-width: 761px) {
   .slab-label .grade b { font-size: 1.0625rem; }
 }
+.chip-good { border-color: var(--good); }
+.chip-good b { color: var(--good); }
+tr.clickrow { cursor: pointer; }

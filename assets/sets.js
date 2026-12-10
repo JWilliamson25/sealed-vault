@@ -162,7 +162,7 @@
   const logoImg = (src, alt, esc) => (src ? `<img class="tile-logo" src="${esc(src)}" alt="${esc(alt)} logo" loading="lazy" onerror="this.remove()">` : "");
 
   function setTile(r, esc) {
-    return `<a class="tile set-tile" href="#setvalues/set/${encodeURIComponent(r.id)}">
+    return `<a class="tile set-tile" href="#sets/set/${encodeURIComponent(r.id)}">
       <div class="tile-top">${logoImg(r.logo, r.name, esc)}<span class="sig ${CALLS[r.call].cls}">${CALLS[r.call].label}</span></div>
       <div class="tile-name">${esc(r.name)}</div>
       <div class="tile-sub">${r.release ? fmtDate(r.release) : "release date unknown"}${r.kind === "promo" ? " · promo group" : ""}</div>
@@ -172,12 +172,13 @@
         <div>90d<strong>${pctCell(r.c[90].top)}</strong></div>
         <div>180d<strong>${pctCell(r.c[180].top)}</strong></div>
       </div>
-      <div class="chips"><span class="chip"><b>${r.seen || r.n}</b> cards</span>${r.breadth90 != null ? `<span class="chip"><b>${Math.round(r.breadth90 * 100)}%</b> rising</span>` : ""}<span class="chip">score <b>${r.score}</b></span></div>
+      <div class="chips"><span class="chip"><b>${r.seen || r.n}</b> cards</span>${r.breadth90 != null ? `<span class="chip"><b>${Math.round(r.breadth90 * 100)}%</b> rising</span>` : ""}<span class="chip">score <b>${r.score}</b></span>${r.bestSealed && ["strong_buy", "buy", "accumulate"].includes(r.bestSealed.signal) ? `<span class="chip chip-good">sealed: <b>${SEALED_LABEL[r.bestSealed.signal]}</b></span>` : ""}</div>
     </a>`;
   }
+  const SEALED_LABEL = { strong_buy: "Strong buy", buy: "Buy", accumulate: "Accumulate" };
 
   function eraTile(e, esc) {
-    return `<a class="tile era-tile" href="#setvalues/era/${encodeURIComponent(e.name)}">
+    return `<a class="tile era-tile" href="#sets/era/${encodeURIComponent(e.name)}">
       <div class="tile-top">${logoImg(e.logo, e.name, esc)}</div>
       <div class="tile-name">${esc(e.name)}</div>
       <div class="tile-sub">${esc(e.years)}</div>
@@ -187,18 +188,31 @@
     </a>`;
   }
 
+  /* ------------------------------------------------- sealed products per set --- */
+  // TCGplayer names sets "SWSH07: Evolving Skies" or "SV: Scarlet & Violet 151"; Scrydex says "Evolving Skies", "151".
+  const norm = (n) => String(n || "").toLowerCase().replace(/^[a-z0-9.\- ]{1,12}:\s*/, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").replace(/\b(set|pokemon)\b/g, " ").replace(/\s+/g, " ").trim();
+  function sealedFor(r, sealedRows) {
+    const want = norm(r.name);
+    if (!want) return [];
+    const same = (n) => { const x = norm(n); return x === want || (want.length >= 3 && (x.endsWith(" " + want) || x === want)); };
+    return (sealedRows || []).filter((p) => p.set && p.set.kind !== "catchall" && same(p.set.name));
+  }
+  const SIG_ORDER = ["strong_buy", "buy", "verify", "accumulate", "wait", "overheated", "falling", "pass", "no_call"];
+  const bestSealed = (list) => list.slice().sort((a, b) => SIG_ORDER.indexOf(a.signal) - SIG_ORDER.indexOf(b.signal) || b.score - a.score)[0];
+
   /* ----------------------------------------------------------------- views --- */
   async function render(main, ctx) {
     const { esc } = ctx;
-    main.innerHTML = `<h1>Set values</h1><p class="lede">Loading…</p>`;
+    main.innerHTML = `<h1>Sets</h1><p class="lede">Loading…</p>`;
     const data = await load();
-    if (main.dataset.view !== "setvalues") return;
+    if (main.dataset.view !== "sets") return;
     if (!data) {
-      main.innerHTML = `<h1>Set values</h1><div class="empty" style="margin-top:16px;text-align:left">
-        <p><strong>No set data yet.</strong> Actions → <strong>Set values</strong> → Run workflow. Tick “Also import daily history” the first time for full graphs (about 10,000 Scrydex credits, once). After that it runs every evening (about 250–300 credits a day).</p></div>`;
+      ctx.fallback(); // the sealed view of each set, until card values arrive
+      main.insertAdjacentHTML("afterbegin", `<div class="banner" style="padding:0;margin:0 0 12px"><p><strong>Card values for every set aren't loaded yet</strong> — this is the sealed view for now. Run Actions → <strong>Set values</strong> → Run workflow (tick “Also import daily history” the first time). When it finishes, this tab becomes the era browser with graphs.</p></div>`);
       return;
     }
     const rows = analyse(data.index, data.hist, ctx);
+    for (const r of rows) { r.sealed = sealedFor(r, ctx.sealed); r.bestSealed = r.sealed.length ? bestSealed(r.sealed) : null; }
     const parts = location.hash.slice(1).split("/").map(decodeURIComponent);
     if (parts[1] === "set" || (parts[1] && parts[1] !== "era")) return detail(main, ctx, rows.find((r) => r.id === (parts[1] === "set" ? parts[2] : parts[1])), rows);
     const eraList = eras(rows);
@@ -208,8 +222,8 @@
     const real = rows.filter((r) => r.kind !== "promo");
     const counts = Object.fromEntries(Object.keys(CALLS).map((k) => [k, real.filter((r) => r.call === k).length]));
     main.innerHTML = `
-      <h1>Set values</h1>
-      <p class="lede">Every English set's cards, priced daily. Pick an era, then a set. Graphs show each set's <strong>top 10</strong> — its ten most valuable cards today, the chase basket investors buy.</p>
+      <h1>Sets</h1>
+      <p class="lede">Every English set: what its cards are worth and how that's moving, plus its sealed products. Pick an era, then a set. Graphs show each set's <strong>top 10</strong> — its ten most valuable cards today, the chase basket investors buy.</p>
       ${age > 1 ? `<div class="banner" style="padding:0;margin:12px 0 0"><p><strong>Set prices are ${age} days old.</strong> The Set values workflow should run every evening — check the Actions tab.</p></div>` : ""}
       <p class="small muted" style="margin:10px 0 0">Scrydex raw near-mint prices as of ${fmtDate(data.index.asOf)} · ${real.length} sets · ${data.index.historySets ? `daily history imported for ${data.index.historySets} sets` : "points before today rebuilt from Scrydex's 7/30/90/180-day price trends"}.</p>
       <div class="controls">
@@ -237,10 +251,10 @@
 
   function eraView(main, ctx, e, rows, data) {
     const { esc } = ctx;
-    if (!e) { location.hash = "#setvalues"; return; }
+    if (!e) { location.hash = "#sets"; return; }
     main.innerHTML = `
-      <p><a href="#setvalues">← All eras</a></p>
-      <div class="era-head">${logoImg(e.logo, e.name, esc)}<div><h1 style="margin:0">${esc(e.name)}</h1><p class="lede" style="margin:2px 0 0">${esc(e.years)} · ${e.sets.length} sets · ${e.cards.toLocaleString()} cards · median set ${pctTxt(e.m90)} over 90 days</p></div></div>
+      <p><a href="#sets">← All eras</a></p>
+      <div class="era-head">${logoImg(e.logo, e.name, esc)}<div><h1 style="margin:0">${esc(e.name)}</h1><p class="lede" style="margin:2px 0 0">${esc(e.years)} · ${e.sets.length} set${e.sets.length === 1 ? "" : "s"} · ${e.cards.toLocaleString()} cards · median set ${pctTxt(e.m90)} over 90 days</p></div></div>
       <div class="controls">
         <select id="setsort" aria-label="Sort">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${F.sort === k ? "selected" : ""}>${v.label}</option>`).join("")}</select>
       </div>
@@ -261,10 +275,10 @@
 
   function detail(main, ctx, r, rows) {
     const { esc } = ctx;
-    if (!r) { location.hash = "#setvalues"; return; }
+    if (!r) { location.hash = "#sets"; return; }
     const st = CALLS[r.call];
     main.innerHTML = `
-      <p><a href="#setvalues">All eras</a> / <a href="#setvalues/era/${encodeURIComponent(r.series || "Other")}">${esc(r.series || "Other")}</a></p>
+      <p><a href="#sets">All eras</a> / <a href="#sets/era/${encodeURIComponent(r.series || "Other")}">${esc(r.series || "Other")}</a></p>
       <div class="era-head">${logoImg(r.logo, r.name, esc)}<h1 style="margin:0">${esc(r.name)}</h1></div>
       <p class="lede">${esc(r.series || "")}${r.release ? ` · released ${fmtDate(r.release)}` : ""} · ${r.n} cards priced · Scrydex raw near-mint, ${fmtDate(cache.index.asOf)}</p>
       <div class="controls"><span class="sig ${st.cls}">${st.label}</span><span class="small">score ${r.score}</span><button class="btn" id="set1ask">Ask Claude about this set</button></div>
@@ -277,6 +291,13 @@
       <h2 style="margin-top:20px">Top 10 value over time</h2>
       <div id="setchart"></div>
       <p class="small muted">${r.imported ? "Daily points from Scrydex's price history for today's top 10 cards." : ""} ${r.rebuilt ? "Some points are rebuilt from Scrydex's 7/30/90/180-day trends." : ""} A year of real history needs the daily run to keep going until ${fmtDate(new Date(Date.parse(cache.index.asOf) + 365 * DAY).toISOString())}${r.imported ? " (or less, counting the imported history)" : ""}.</p>
+      <h2 style="margin-top:20px">Sealed</h2>
+      ${r.sealed.length ? (() => {
+        const sorted = r.sealed.slice().sort((a, b) => SIG_ORDER.indexOf(a.signal) - SIG_ORDER.indexOf(b.signal) || b.score - a.score);
+        const tbl = (list) => `<div class="table-wrap"><table><thead><tr><th>Product</th><th class="num">Market</th><th class="num">Buy under</th><th>Call</th></tr></thead><tbody>
+          ${list.map((p) => `<tr data-open="${p.id}" class="clickrow"><td class="pname">${esc(p.name)}</td><td class="num">${money(p.price)}</td><td class="num">${money(p.target)}</td><td>${ctx.sigPill(p.signal)}<div class="small muted">score ${p.score}</div></td></tr>`).join("")}</tbody></table></div>`;
+        return tbl(sorted.slice(0, 8)) + (sorted.length > 8 ? `<details style="margin-top:8px"><summary class="small">All ${sorted.length} sealed products</summary>${tbl(sorted.slice(8))}</details>` : "");
+      })() : `<p class="small muted">No sealed products from this set are tracked (the sealed side follows sets with a card from your chase list).</p>`}
       <h2 style="margin-top:20px">Top 10 cards</h2>
       <div class="table-wrap"><table><thead><tr><th>Card</th><th class="num">Raw NM</th><th class="num">30d</th><th class="num">90d</th><th class="num">180d</th></tr></thead><tbody>
         ${r.cards.map((x) => `<tr><td class="pname">${esc(x.name)} <span class="muted small">${esc(x.number || "")} · ${esc(variantName(x.variant))}</span>${x.chase && !x.name.toLowerCase().startsWith(x.chase.toLowerCase()) ? ` <span class="tier-tag">· ${esc(x.chase)}</span>` : ""}</td><td class="num">${money(x.price)}</td><td class="num">${pctCell(x.ch30)}</td><td class="num">${pctCell(x.ch90)}</td><td class="num">${pctCell(x.ch180)}</td></tr>`).join("")}
