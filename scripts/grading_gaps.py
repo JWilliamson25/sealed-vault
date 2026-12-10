@@ -118,9 +118,18 @@ def fetch_pop(api: Api, sid: str, variant: str | None):
     return variant_pop(v) if v else None
 
 
+def price_shape(c: dict) -> dict:
+    """What one card's price data looks like (field names and a few values, no secrets), for diagnosing a run."""
+    return {"id": c.get("id"), "name": c.get("name"), "keys": sorted(c.keys()),
+            "variants": [{"name": v.get("name"), "keys": sorted(v.keys()),
+                          "prices": [{k: p.get(k) for k in ("type", "condition", "company", "grade", "market", "low", "is_perfect", "is_signed", "is_error")}
+                                     for p in (v.get("prices") or [])[:8]]} for v in (c.get("variants") or [])[:4]]}
+
+
 def discover(api: Api, cfg: dict, old: dict) -> tuple[dict, list, int | None]:
     found: dict[str, dict] = {}
     log = []
+    diag = {"sample": None, "closest": []}
     searched = set()
     mons = cfg["pokemon"]
     start = int(old.get("discoverResume") or 0) % max(1, len(mons))  # pick up where a capped run stopped
@@ -136,7 +145,14 @@ def discover(api: Api, cfg: dict, old: dict) -> tuple[dict, list, int | None]:
         searched.add(mon)
         n = 0
         priced = sum(1 for c in cards if any(variant_prices(v).get("raw") for v in c.get("variants") or []))
+        if diag["sample"] is None and cards:
+            diag["sample"] = price_shape(cards[0])
         for c in cards:
+            for v in c.get("variants") or []:  # the near misses, to tune the thresholds if nothing qualifies
+                px = variant_prices(v)
+                if px.get("raw") and px["raw"] <= cfg["rawMax"] and (px.get("psa10") or px.get("psa9")):
+                    diag["closest"].append([round(max(px.get("psa10") or 0, (px.get("psa9") or 0) * 3) / px["raw"], 1),
+                                            c.get("name"), (c.get("expansion") or {}).get("name"), v.get("name"), px])
             exp = c.get("expansion") or {}
             for v in c.get("variants") or []:
                 px = variant_prices(v)
@@ -183,6 +199,8 @@ def discover(api: Api, cfg: dict, old: dict) -> tuple[dict, list, int | None]:
             c["pop"]["asOf"] = today
         if k in prev and prev[k].get("sold"):
             c["sold"] = prev[k]["sold"]  # keep the last sales until today's refresh replaces them
+    diag["closest"] = sorted(diag["closest"], key=lambda x: -x[0])[:15]
+    log.append({"diagnostics": diag})
     return found, log, resume
 
 
