@@ -49,6 +49,38 @@
    "note": "Radiant Collection holo (plain, not full art). NM raw ~$10-13 in 2024; ~$20.95 early 2026 (one tracker, approximate date); peaked ~$63 during the 30th-anniversary run-up. eBay solds ran $26-60 in July 2026, mostly $30s-low $40s. PSA 10 scarce (~5% gem rate).",
    "verified": "2026-11-13"
   },
+  "125897": {
+   "name": "Pikachu - 58/102 (PokeTour 1999) — Miscellaneous Cards & Products 058/102",
+   "ceiling": {
+    "price": 457.0,
+    "date": "2026-09-15"
+   },
+   "longLow": {
+    "price": 99.78,
+    "date": "2026-05-15"
+   },
+   "longHigh": {
+    "price": 457.0,
+    "date": "2026-09-15"
+   },
+   "psa10Sold": {
+    "low": 7175.14,
+    "high": 8600.0,
+    "date": "2026-12-10"
+   },
+   "psa9Sold": {
+    "price": 607.43,
+    "date": "2026-12-10"
+   },
+   "reprint": "same_art",
+   "hype": "Pokemon 30th anniversary; Base Pikachu in 30th Celebration Classic Collection; strong PSA 10 sales Aug 2026",
+   "note": "Thin: ~5 raw sales a year. 2026 raw: $208.92 Jan, $210.39 Feb, $358.70 Apr, $99.78 May, $320 May, $457 Sep (last). PC ungraded $298. The $75 TCGplayer market looks stale; lowest listing $249.99. Same art in Base Set 2, Legendary Collection, 30th Celebration Classic Collection; the PokeTour stamp itself not reprinted.",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-base-set/pikachu-poketour-1999-58",
+    "https://www.pokellector.com/30th-Celebration-Classic-Collection-Expansion"
+   ],
+   "verified": "2026-12-10"
+  },
   "127193": {
    "name": "Umbreon GX (Secret) — SM Base Set 154/149",
    "sold": {
@@ -106,6 +138,68 @@
    ],
    "verified": "2026-12-08"
   },
+  "162830": {
+   "name": "Mew - 53/108 (League Challenge) [2nd Place] — League & Championship Cards 053/108",
+   "ceiling": {
+    "price": 477.88,
+    "date": "2026-02-15"
+   },
+   "longLow": {
+    "price": 27.0,
+    "date": "2025-09-15"
+   },
+   "longHigh": {
+    "price": 477.88,
+    "date": "2026-02-15"
+   },
+   "psa10Sold": {
+    "low": 899.95,
+    "high": 1325.0,
+    "date": "2026-12-10"
+   },
+   "psa9Sold": {
+    "price": 109.95,
+    "date": "2026-12-10"
+   },
+   "reprint": "same_art",
+   "hype": "Mew demand around Pokemon's 30th anniversary (2026)",
+   "note": "XY Evolutions Mew 53/108 League Challenge 2nd Place stamp. $477.88 and $289.99 look like outliers; normal-range high $149.99 (2026-07). Last four raw: $97.09 (08-31), $133.69 (07-28), $149.99 (07-18), $72.01 (07-08), median ~$115; none after Aug 31. PSA 9 last sold 2025-07. Unstamped Evolutions Mew shares the art.",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-evolutions/mew-2nd-place-league-53"
+   ],
+   "verified": "2026-12-10"
+  },
+  "162832": {
+   "name": "Mew - 53/108 (League Challenge) [3rd Place] — League & Championship Cards 053/108",
+   "ceiling": {
+    "price": 200.0,
+    "date": "2026-06-15"
+   },
+   "longLow": {
+    "price": 20.84,
+    "date": "2024-12-15"
+   },
+   "longHigh": {
+    "price": 200.0,
+    "date": "2026-06-15"
+   },
+   "psa10Sold": {
+    "low": 960.0,
+    "high": 960.0,
+    "date": "2026-12-10"
+   },
+   "psa9Sold": {
+    "price": 250.0,
+    "date": "2026-12-10"
+   },
+   "reprint": "same_art",
+   "hype": "Mew demand around Pokemon's 30th anniversary (2026)",
+   "note": "XY Evolutions Mew 53/108 League Challenge 3rd Place stamp. 2026-06-12 sale shown as $200 (also $300, ambiguous). Last four raw: $179.88 (10-20), $83 (09-04), $200 (06-12), $65 (04-05), median ~$131; none in last 30d. PSA 9 $250 on 2026-10-08. Unstamped Evolutions Mew shares the art.",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-evolutions/mew-3rd-place-league-53"
+   ],
+   "verified": "2026-12-10"
+  },
   "183805": {
    "name": "Pikachu & Zekrom GX (Full Art) — SM - Team Up 162/181",
    "longHigh": {
@@ -141,6 +235,38 @@
    ],
    "verified": "2026-12-09"
   },
+  "197806": {
+   "name": "Mewtwo GX — Hidden Fates: Shiny Vault SV59/SV94",
+   "sold": {
+    "low": 115.0,
+    "high": 154.68,
+    "median": 143.06,
+    "date": "2026-12-10"
+   },
+   "psa10Sold": {
+    "low": 256.0,
+    "high": 382.94,
+    "date": "2026-12-10"
+   },
+   "psa9Sold": {
+    "price": 112.5,
+    "date": "2026-12-10"
+   },
+   "pop": {
+    "psa10": 7768,
+    "date": "2026-12-11",
+    "total": 14419
+   },
+   "reprint": "none",
+   "hype": "General Mewtwo boom (Team Rocket's Mewtwo ex, Ascended Heroes) and steady Hidden Fates nostalgia",
+   "note": "TCGplayer NM sales Nov 20-Dec 5 $143-155 (median ~$148); eBay $115-140. PSA 10 mostly $300-330 (latest $316 on 2026-12-11); PSA 9 sells under raw. Raw $40-42 in Mar 2022. All-time high not found.",
+   "sources": [
+    "https://www.pokeinvest.io/card/15948",
+    "https://www.pokeinvest.io/pop-report/hidden-fates",
+    "https://www.pricecharting.com/game/pokemon-hidden-fates/mewtwo-gx-sv59"
+   ],
+   "verified": "2026-12-10"
+  },
   "202379": {
    "name": "Pikachu - BW54 — Black and White Promos BW54",
    "longLow": {
@@ -164,6 +290,38 @@
     "https://www.pikawiz.com/card/blackwhitepromo/pikachu/BW54"
    ],
    "verified": "2026-12-09"
+  },
+  "212992": {
+   "name": "Umbreon - 60/108 (Regional Championships) — League & Championship Cards 060/108",
+   "ceiling": {
+    "price": 431.59,
+    "date": "2026-08-15"
+   },
+   "longLow": {
+    "price": 160.08,
+    "date": "2026-03-15"
+   },
+   "longHigh": {
+    "price": 431.59,
+    "date": "2026-08-15"
+   },
+   "psa10Sold": {
+    "low": 4500.0,
+    "high": 14200.0,
+    "date": "2026-12-10"
+   },
+   "psa9Sold": {
+    "price": 1000.0,
+    "date": "2026-12-10"
+   },
+   "reprint": "same_art",
+   "hype": "Umbreon demand since Prismatic Evolutions; this card's PSA 10 tripled May-Sep 2026",
+   "note": "BW Dark Explorers Umbreon 60/108 holo, Regional Championships stamp (not the Staff variant). Last four raw: $210 LP (10-22), $384.62 (09-22), $431.59 (08-02), $200 (07-18), median ~$297; none in last 30d. PSA 10 $14,200 (2026-09-27); PSA 9 $1,000 (2026-10-08); CGC 9 $760 (2026-11-09). Unstamped Dark Explorers Umbreon shares the art.",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-dark-explorers/umbreon-regional-60",
+    "https://sportscardinvestor.com/cards/umbreon-pokemon/2012-black-white-dark-explorers-holo-spring-regional-championships-060-108"
+   ],
+   "verified": "2026-12-10"
   },
   "232496": {
    "name": "Charizard VMAX — Shining Fates: Shiny Vault SV107/SV122",
@@ -545,6 +703,87 @@
    ],
    "verified": "2026-12-08"
   },
+  "607818": {
+   "name": "Mew - 8 (Glossy Finish) — WoTC Promo 8",
+   "reprint": "none",
+   "hype": "Modest; 30th Celebration Mew demand does not reach this promo",
+   "note": "No dated sales of the Glossy Finish variant found. Plain Mew #8 sells $9-15 raw (PriceCharting, Dec 1-6 2026), PSA 9 $55 (2026-12-01); identical art makes the glossy hard to tell apart. eBay glossy NM ask $44.99 ended unsold 2026-09-23; Dec 2026 asks $19.75-25.",
+   "sources": [
+    "https://www.pricecharting.com/game/643533",
+    "https://www.ebay.com/itm/117419486682"
+   ],
+   "verified": "2026-12-10"
+  },
+  "633040": {
+   "name": "Team Rocket's Mewtwo ex - 240/182 — SV10: Destined Rivals 240/182",
+   "sold": {
+    "low": 43.56,
+    "high": 44.14,
+    "median": 43.86,
+    "date": "2026-12-10"
+   },
+   "psa10Sold": {
+    "low": 162.5,
+    "high": 165.0,
+    "date": "2026-12-10"
+   },
+   "psa9Sold": {
+    "price": 53.4,
+    "date": "2026-12-10"
+   },
+   "pop": {
+    "psa10": 7963,
+    "date": "2026-12-11",
+    "total": 13063
+   },
+   "reprint": "same_art",
+   "hype": "Ascended Heroes 281 SIR (2026) and 2026 Champions League promo pull Team Rocket's Mewtwo demand to newer cards; 231 SIR remains the set chase",
+   "note": "Raw ~$78 Oct 2025 (pokeinvesting), ~$70-83 Jun 2025; all-time high not verified (implied ~$146 at May 2025 release). Same base art on SVP 205/216 and Ascended Heroes 079; the gold 240 itself not reprinted. 61% gem rate, heavy PSA 10 supply.",
+   "sources": [
+    "https://www.pokeinvest.io/card/destined-rivals/team-rockets-mewtwo-ex-240",
+    "https://www.pricecharting.com/console/pokemon-destined-rivals?view=table"
+   ],
+   "verified": "2026-12-10"
+  },
+  "84192": {
+   "name": "Charizard — Boundaries Crossed 20/149",
+   "ceiling": {
+    "price": 136.5,
+    "date": "2026-09-15"
+   },
+   "longHigh": {
+    "price": 136.5,
+    "date": "2026-09-15"
+   },
+   "sold": {
+    "low": 19.49,
+    "high": 69.99,
+    "median": 55.0,
+    "date": "2026-12-10"
+   },
+   "psa10Sold": {
+    "low": 1234.82,
+    "high": 5375.0,
+    "date": "2026-12-10"
+   },
+   "psa9Sold": {
+    "price": 406.0,
+    "date": "2026-12-10"
+   },
+   "pop": {
+    "psa10": 9,
+    "date": "2026-12-11",
+    "total": 346
+   },
+   "reprint": "same_art",
+   "hype": "General Charizard demand; low PSA 10 pop; no card-specific catalyst",
+   "note": "Reverse holo. Ceiling is the PriceCharting page high, true all-time high not found. NM sales steady $47.50-61.30 Aug 2025-Mar 2026; sub-$25 sales ($12.50 Aug 2026) look like played copies. Last sale 2026-11-12. PSA 10 value rests on one $5,375 sale (2025-10). Same art on Cosmos holo XY blister promos (2014-15).",
+   "sources": [
+    "https://www.pricecharting.com/game/956687",
+    "https://www.pokeinvest.io/card/boundaries-crossed/charizard-reverse-holo-20-psa-10"
+   ],
+   "verified": "2026-12-10"
+  },
   "87397": {
    "name": "Mew (47) — WoTC Promo 47/53",
    "longHigh": {
@@ -574,6 +813,17 @@
    ],
    "verified": "2026-12-09"
   },
+  "87401": {
+   "name": "Mew — POP Series 4 004/017",
+   "reprint": "none",
+   "hype": "Speculative POP-era Mew PSA 9 sales $3k-8k on Goldin/Fanatics Sep-Nov 2026; 30th-anniversary Mew demand",
+   "note": "Variant confusion: TCGplayer Normal SKU shows $85 market but lowest listing $808.94; trackers mix holo/non-holo. eBay 'Non-Holo' titled sales $280-1,000 May-Oct 2026 (unverified variant). Only recent sale $65.20 LP 2026-11-22. Cannot price reliably.",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-pop-series-4/mew-4",
+    "https://www.pokemonwizard.com/cards/87401/mew"
+   ],
+   "verified": "2026-12-10"
+  },
   "87414": {
    "name": "Mewtwo (Movie Promo) — WoTC Promo 03/53",
    "sold": {
@@ -599,6 +849,37 @@
     "https://www.pikawiz.com/card/wotcpromo/mewtwo/3"
    ],
    "verified": "2026-12-09"
+  },
+  "87420": {
+   "name": "Mewtwo (56) — Expedition 056/165",
+   "sold": {
+    "low": 135.0,
+    "high": 210.0,
+    "median": 154.0,
+    "date": "2026-12-10"
+   },
+   "psa10Sold": {
+    "low": 10293.44,
+    "high": 21306.96,
+    "date": "2026-12-10"
+   },
+   "psa9Sold": {
+    "price": 1777.77,
+    "date": "2026-12-10"
+   },
+   "pop": {
+    "psa10": 39,
+    "date": "2026-10-12",
+    "total": 616
+   },
+   "reprint": "none",
+   "hype": "30th Celebration retail Mewtwo promo (from 2026-10-02) and anniversary nostalgia; graded prices jumping while raw falls",
+   "note": "Reverse holo. Late-Nov 2026 solds $135-210; raw down ~28% in 30 days (pokeprices). Aug-Oct 2026 sales up to $326. PSA 9 $1,750 (2026-11-09), $1,778 (2026-11-28); PSA 10 $10,293 (2026-11-15). Not in the 30th Celebration Classic Collection.",
+   "sources": [
+    "https://www.pricecharting.com/fr/game/pokemon-expedition/mewtwo-reverse-holo-56",
+    "https://www.pokeinvest.io/card/expedition/mewtwo-reverse-holo-56"
+   ],
+   "verified": "2026-12-10"
   },
   "87426": {
    "name": "Mewtwo (Delta Species) — EX Holon Phantoms 24/110",
