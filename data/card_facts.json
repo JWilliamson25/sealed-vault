@@ -49,6 +49,47 @@
    "note": "Radiant Collection holo (plain, not full art). NM raw ~$10-13 in 2024; ~$20.95 early 2026 (one tracker, approximate date); peaked ~$63 during the 30th-anniversary run-up. eBay solds ran $26-60 in July 2026, mostly $30s-low $40s. PSA 10 scarce (~5% gem rate).",
    "verified": "2026-11-13"
   },
+  "117267": {
+   "name": "Charizard EX - XY121 — XY Promos XY121",
+   "dist": "box_promo",
+   "ceiling": {
+    "price": 300.0,
+    "date": "2026-12-15"
+   },
+   "longHigh": {
+    "price": 300.0,
+    "date": "2026-12-15"
+   },
+   "sold": {
+    "low": 110.0,
+    "high": 300.0,
+    "median": 165.0,
+    "date": "2026-12-11"
+   },
+   "psa10Sold": {
+    "low": 5631.0,
+    "high": 9000.0,
+    "date": "2026-12-11"
+   },
+   "psa9Sold": {
+    "price": 900.0,
+    "date": "2026-12-11"
+   },
+   "pop": {
+    "psa10": 411,
+    "date": "2026-12-11",
+    "total": 12726
+   },
+   "reprint": "none",
+   "hype": "PSA10 spike to $15.5k (Oct 2026) pulled raw up; now cooling",
+   "note": "2026-12-12: Charizard-EX Red & Blue Collection promo (2016), Kouki Saitou art. NM solds 11/30-12/11: TCGP $160-190, eBay $110-300 ($300 single outlier). PSA10 $12-15.5k Oct -> $5.6-9k Nov 29-Dec 3. Raw -16.6%/7d. 2y low est. ~$30 (pokeprices +296%/2y).",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-promo/charizard-ex-xy121",
+    "https://www.pokeinvest.io/card/promo/charizard-ex-xy121",
+    "https://bulbapedia.bulbagarden.net/wiki/Charizard-EX_(XY_Promo_121)"
+   ],
+   "verified": "2026-12-11"
+  },
   "125897": {
    "name": "Pikachu - 58/102 (PokeTour 1999) — Miscellaneous Cards & Products 058/102",
    "ceiling": {
@@ -389,6 +430,38 @@
    ],
    "verified": "2026-12-08"
   },
+  "253176": {
+   "name": "Mew VMAX (Secret) — SWSH08: Fusion Strike 268/264",
+   "sold": {
+    "low": 60.0,
+    "high": 101.58,
+    "median": 80.0,
+    "date": "2026-12-11"
+   },
+   "psa10Sold": {
+    "low": 211.5,
+    "high": 315.0,
+    "date": "2026-12-11"
+   },
+   "psa9Sold": {
+    "price": 95.0,
+    "date": "2026-12-11"
+   },
+   "pop": {
+    "psa10": 3838,
+    "date": "2026-12-11",
+    "total": 6098
+   },
+   "reprint": "none",
+   "hype": "Mew/SWSH nostalgia around 30th anniversary; no specific catalyst",
+   "note": "2026-12-12: TCGP NM $90-95 (9/23-10/15), $85-89 mid-Nov, $80-82 (12/03-12/06); eBay $60-81 (12/04-12/09). Sliding. 2-yr low est. ~$35 Dec 2024 (pokeprices +116%/2y, not a dated sale). Ceiling not found.",
+   "sources": [
+    "https://www.pricecharting.com/game/2771294",
+    "https://scrydex.com/pokemon/cards/mew-vmax/swsh8-268",
+    "https://www.pokeprices.io/set/Fusion%20Strike/card/mew-vmax-268"
+   ],
+   "verified": "2026-12-11"
+  },
   "263872": {
    "name": "Charizard V (Full Art) — SWSH09: Brilliant Stars 153/172",
    "sold": {
@@ -672,6 +745,41 @@
    ],
    "verified": "2026-12-08"
   },
+  "513721": {
+   "name": "Pikachu - 173/165 — SV: Scarlet & Violet 151 173/165",
+   "longLow": {
+    "price": 30.0,
+    "date": "2025-08-15"
+   },
+   "sold": {
+    "low": 47.0,
+    "high": 64.0,
+    "median": 55.0,
+    "date": "2026-12-11"
+   },
+   "psa10Sold": {
+    "low": 340.0,
+    "high": 550.0,
+    "date": "2026-12-11"
+   },
+   "psa9Sold": {
+    "price": 72.0,
+    "date": "2026-12-11"
+   },
+   "pop": {
+    "psa10": 9065,
+    "date": "2026-12-11"
+   },
+   "reprint": "none",
+   "hype": "Pokemon 30th anniversary (Feb 2026) drove a 151 spike (Pikachu $86, +52% week to 2026-03-09)",
+   "note": "2026-12-12: raw bottomed $47-49 (TCGP NM 11/27-12/03), rebounded to $51-64 eBay 12/07-12/11. ~$103 peak mid-2026 not dated. 151 printed heavily; no same-art reprint found. Ceiling not found.",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-scarlet-&-violet-151/pikachu-173",
+    "https://scrydex.com/pokemon/cards/pikachu/sv3pt5-173",
+    "https://rarecandy.com/blog/pokemon-151-price-spike"
+   ],
+   "verified": "2026-12-11"
+  },
   "517045": {
    "name": "Charizard ex - 199/165 — SV: Scarlet & Violet 151 199/165",
    "sold": {
@@ -702,6 +810,98 @@
     "https://www.pokeinvest.io/card/45353"
    ],
    "verified": "2026-12-08"
+  },
+  "528230": {
+   "name": "Umbreon (Obsidian Flames Stamped) — Miscellaneous Cards & Products 130/197",
+   "dist": "mass_promo",
+   "psa10Sold": {
+    "low": 79.0,
+    "high": 79.0,
+    "date": "2026-12-11"
+   },
+   "psa9Sold": {
+    "price": 37.0,
+    "date": "2026-12-11"
+   },
+   "reprint": "same_art",
+   "hype": "Umbreon/Eeveelution demand (Prismatic Evolutions)",
+   "note": "2026-12-12: Europe store promo (Swiss shops Sep 2023; Toychamp NL/BE gift-with-purchase from 2023-10-30). No dated raw solds found. PSA9 $37@2026-08, PSA10 $79@2025-04. Sister GameStop-stamp raw ~$26 (Nov) -> ~$20 (Dec 2026). Art reprinted (stamp not).",
+   "sources": [
+    "https://www.pokeguardian.com/1424391_umbreon-espeon-store-promo-revealed-gamestop-best-buy-and-eb-games-exclusive-offer",
+    "https://www.pricecharting.com/game/pokemon-obsidian-flames/umbreon-reverse-holo-130"
+   ],
+   "verified": "2026-12-11"
+  },
+  "565479": {
+   "name": "Mew ex - 151/165 — Prize Pack Series Cards 151/165",
+   "ceiling": {
+    "price": 88.0,
+    "date": "2026-03-15"
+   },
+   "longLow": {
+    "price": 40.49,
+    "date": "2026-02-15"
+   },
+   "longHigh": {
+    "price": 78.33,
+    "date": "2026-03-15"
+   },
+   "psa10Sold": {
+    "low": 399.0,
+    "high": 552.0,
+    "date": "2026-12-11"
+   },
+   "psa9Sold": {
+    "price": 99.99,
+    "date": "2026-12-11"
+   },
+   "reprint": "same_art",
+   "hype": "Mew ex 151 chase/competitive; stamped Prize Pack spiked 2026-03",
+   "note": "2026-12-12: 151/165 is the Double Rare regular-art Mew ex (Prize Pack Series 5 stamp). No dated stamped solds retrieved; tcgindex NM month-ends Sep-Dec 2026 $43.18/$43.48/$41.74/$41.94. Plain 151 card ~$6 raw. Same art: plain 151, Ultra Ball League stamp.",
+   "sources": [
+    "https://tcgindex.io/pokemon/card/pokemon-prize-pack-series-cards-mew-ex-double-rare",
+    "https://rarepokemoncard.com/id/kartu/prize-pack-series-cards-mew-ex-151-165-holofoil"
+   ],
+   "verified": "2026-12-11"
+  },
+  "593275": {
+   "name": "Pikachu (Rain City Showcase) — Miscellaneous Cards & Products 062/193",
+   "dist": "event_promo",
+   "ceiling": {
+    "price": 249.99,
+    "date": "2026-04-15"
+   },
+   "longLow": {
+    "price": 105.69,
+    "date": "2025-10-15"
+   },
+   "longHigh": {
+    "price": 249.99,
+    "date": "2026-04-15"
+   },
+   "sold": {
+    "low": 89.88,
+    "high": 169.99,
+    "median": 139.99,
+    "date": "2026-12-11"
+   },
+   "psa10Sold": {
+    "low": 1375.0,
+    "high": 2358.0,
+    "date": "2026-12-11"
+   },
+   "psa9Sold": {
+    "price": 160.0,
+    "date": "2026-12-11"
+   },
+   "reprint": "same_art",
+   "hype": "NBA/Seattle Rain City Showcase buzz",
+   "note": "2026-12-12: Paldea Evolved Pikachu with Rain City Showcase logo, given at 2024-10-11 NBA preseason game (Seattle, ~18k seats). Solds: $168-175 Sep, $139.99 Nov 2, $89.88 Dec 7; 1-3 sales/mo. PSA9 ~$160 (Nov 26) ~ raw.",
+   "sources": [
+    "https://www.pricecharting.com/game/7747646",
+    "https://www.pokeguardian.com/2094063_nba-basketball-2024-rain-city-showcase-pikachu-promo-revealed"
+   ],
+   "verified": "2026-12-11"
   },
   "607818": {
    "name": "Mew - 8 (Glossy Finish) — WoTC Promo 8",
@@ -914,6 +1114,48 @@
     "https://www.pokeinvest.io/card/holon-phantoms/mewtwo-reverse-holo-24"
    ],
    "verified": "2026-12-09"
+  },
+  "87433": {
+   "name": "Mewtwo LV.X — Legends Awakened 144/146",
+   "ceiling": {
+    "price": 350.0,
+    "date": "2026-07-15"
+   },
+   "longLow": {
+    "price": 88.0,
+    "date": "2025-08-15"
+   },
+   "longHigh": {
+    "price": 350.0,
+    "date": "2026-07-15"
+   },
+   "sold": {
+    "low": 89.99,
+    "high": 197.5,
+    "median": 164.0,
+    "date": "2026-12-11"
+   },
+   "psa10Sold": {
+    "low": 15000.0,
+    "high": 40000.0,
+    "date": "2026-12-11"
+   },
+   "psa9Sold": {
+    "price": 2950.0,
+    "date": "2026-12-11"
+   },
+   "pop": {
+    "psa10": 18,
+    "date": "2026-12-11"
+   },
+   "reprint": "none",
+   "hype": "Team Rocket's Mewtwo ex prints and 30th-anniversary nostalgia; DP LV.X graded strength",
+   "note": "2026-12-12: raw solds 11-03 $197.50, 11-04 $181, 12-04 $89.99, 12-10 $146.89 (PriceCharting); noisy, many likely played. PSA10 trackers ~$15k-25.5k (not ~$1,254).",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-legends-awakened/mewtwo-lv-x-144",
+    "https://pokeinvesting.com/card/legends-awakened-mewtwo-lv-x"
+   ],
+   "verified": "2026-12-11"
   },
   "88088": {
    "name": "Pikachu — Majestic Dawn 70/100",
