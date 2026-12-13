@@ -153,6 +153,42 @@
    ],
    "verified": "2026-12-08"
   },
+  "137526": {
+   "name": "Umbreon GX - SM36 — SM Promos SM36",
+   "longLow": {
+    "price": 14.0,
+    "date": "2024-12-15"
+   },
+   "sold": {
+    "low": 46.5,
+    "high": 51.18,
+    "median": 49.98,
+    "date": "2026-12-12"
+   },
+   "psa10Sold": {
+    "low": 3800.0,
+    "high": 8000.0,
+    "date": "2026-12-12"
+   },
+   "psa9Sold": {
+    "price": 499.0,
+    "date": "2026-12-12"
+   },
+   "pop": {
+    "psa10": 41,
+    "date": "2026-12-13",
+    "total": 802
+   },
+   "reprint": "none",
+   "hype": "Umbreon/Eeveelution demand since Prismatic Evolutions; 5.1% gem rate makes raw a grading lottery",
+   "note": "low derived from pokeprices.io +241.6%/2y; TCGP NM solds 11/1-11/23 46.50-51.18; broader raw median 32.62 (pokeinvest, 200 sales), lowest listing 28; PSA10 3,800 (May) to 8,000 (Oct 2026) verified; raw -13.7%/90d",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-promo/umbreon-gx-sm36",
+    "https://www.pokeinvest.io/card/promo/umbreon-gx-sm36",
+    "https://www.pokeprices.io/set/Promo/card/umbreon-gx-sm36"
+   ],
+   "verified": "2026-12-12"
+  },
   "158738": {
    "name": "Umbreon - 64/116 — Deck Exclusives 064/116",
    "dist": "deck",
@@ -462,6 +498,46 @@
    ],
    "verified": "2026-12-11"
   },
+  "253394": {
+   "name": "Reshiram & Charizard GX - SM247 — SM Promos SM247",
+   "longLow": {
+    "price": 35.0,
+    "date": "2025-10-15"
+   },
+   "longHigh": {
+    "price": 49.0,
+    "date": "2026-10-15"
+   },
+   "sold": {
+    "low": 37.25,
+    "high": 44.07,
+    "median": 39.3,
+    "date": "2026-12-12"
+   },
+   "psa10Sold": {
+    "low": 497.0,
+    "high": 520.0,
+    "date": "2026-12-12"
+   },
+   "psa9Sold": {
+    "price": 57.93,
+    "date": "2026-12-12"
+   },
+   "pop": {
+    "psa10": 2117,
+    "date": "2026-12-13",
+    "total": 12781
+   },
+   "reprint": "risk",
+   "hype": "Tag Team GX rose 2025-26; Pikachu & Zekrom GX reprinted in 30th Celebration Classic Collection (this card not)",
+   "note": "TCGP NM solds 11/21-12/11 37.25-44.07, newest ~36.7-37.25; pokeinvest 50d median 37.25; low/high from Wargamer 2026-10-13 TCGP market; still drifting down",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-promo/reshiram-&-charizard-gx-sm247",
+    "https://www.pokeinvest.io/card/promo/reshiram-and-charizard-gx-sm247",
+    "https://www.wargamer.com/pokemon-trading-card-game/tag-team-pokemon-price-spikes"
+   ],
+   "verified": "2026-12-12"
+  },
   "263872": {
    "name": "Charizard V (Full Art) — SWSH09: Brilliant Stars 153/172",
    "sold": {
@@ -523,6 +599,37 @@
     "https://cardladder.com/ladder/card/ETxoKsfShko6cdqSPCN7"
    ],
    "verified": "2026-12-08"
+  },
+  "274470": {
+   "name": "Mewtwo V (Alternate Full Art) — Pokemon GO 072/078",
+   "sold": {
+    "low": 35.0,
+    "high": 70.0,
+    "median": 47.5,
+    "date": "2026-12-12"
+   },
+   "psa10Sold": {
+    "low": 215.0,
+    "high": 300.0,
+    "date": "2026-12-12"
+   },
+   "psa9Sold": {
+    "price": 55.55,
+    "date": "2026-12-12"
+   },
+   "pop": {
+    "psa10": 8577,
+    "date": "2026-12-13",
+    "total": 17865
+   },
+   "reprint": "none",
+   "hype": "30th Celebration (Sep 2026) has new Mewtwo cards; no reprint of this art",
+   "note": "~40 raw solds 11/11-12/12 median ~47.5, TCGP NM 42-52; PSA10 30 sales 11/24-12/12 median ~249; PSA9 55.55-69.99 12/7-12/11; gem rate 48%",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-go/mewtwo-v-72",
+    "https://www.pokeinvest.io/card/go/mewtwo-v-72"
+   ],
+   "verified": "2026-12-12"
   },
   "284258": {
    "name": "Pikachu — SWSH11: Lost Origin Trainer Gallery TG05/TG30",
@@ -647,6 +754,42 @@
     "https://www.pokeprices.io/set/Crown%20Zenith/card/mewtwo-vstar-gg44"
    ],
    "verified": "2026-12-09"
+  },
+  "478027": {
+   "name": "Mew — SWSH: Crown Zenith: Galarian Gallery GG10/GG70",
+   "longLow": {
+    "price": 9.0,
+    "date": "2024-12-15"
+   },
+   "sold": {
+    "low": 49.0,
+    "high": 70.0,
+    "median": 63.0,
+    "date": "2026-12-12"
+   },
+   "psa10Sold": {
+    "low": 490.0,
+    "high": 810.0,
+    "date": "2026-12-12"
+   },
+   "psa9Sold": {
+    "price": 90.0,
+    "date": "2026-12-12"
+   },
+   "pop": {
+    "psa10": 7802,
+    "date": "2026-12-12",
+    "total": 29295
+   },
+   "reprint": "none",
+   "hype": "30th Celebration has new Mew cards; GG10 art not reprinted",
+   "note": "low derived from pokeprices.io +596%/2y; ~39 raw solds 11/16-12/12 median ~63; PSA10 median ~600 (2,457 sale is an outlier); PSA9 82-112 12/7-12/10; -12% over 180d from mid-2026 peak",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-crown-zenith/mew-gg10",
+    "https://www.pokeinvest.io/card/crown-zenith/mew-gg10",
+    "https://www.pokeprices.io/set/Crown%20Zenith/card/mew-gg10"
+   ],
+   "verified": "2026-12-12"
   },
   "478058": {
    "name": "Pikachu — SWSH: Crown Zenith: Galarian Gallery GG30/GG70",
