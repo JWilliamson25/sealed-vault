@@ -631,6 +631,68 @@
    ],
    "verified": "2026-12-12"
   },
+  "277011": {
+   "name": "Mewtwo VSTAR (79) (Secret) — Pokemon GO 079/078",
+   "sold": {
+    "low": 28.07,
+    "high": 60.0,
+    "median": 44.0,
+    "date": "2026-12-13"
+   },
+   "psa10Sold": {
+    "low": 125.55,
+    "high": 175.0,
+    "date": "2026-12-13"
+   },
+   "psa9Sold": {
+    "price": 75.0,
+    "date": "2026-12-13"
+   },
+   "pop": {
+    "psa10": 3850,
+    "date": "2026-12-13",
+    "total": 6680
+   },
+   "reprint": "none",
+   "hype": "Mewtwo and Mega Mewtwo X/Y in Pokemon Legends: Z-A; no English Mega Mewtwo ex card confirmed",
+   "note": "$27.35@2024-01 (bleedingcool). Raw solds 11/22-12/06 (30, excl. $16.50/$18.50 outliers); TCGplayer-only median $43.01; pokeinvest median $42.78/200 sales. Art shared with 031/086 in-set; Japanese VSTAR Universe 051 reprint only; no English reprint. All-time high and 2-yr low/high not verified.",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-go/mewtwo-vstar-79",
+    "https://cardcodex.com/pokemon/sword-shield/pokemon-go/mewtwo-vstar-79-78-rare-rainbow/"
+   ],
+   "verified": "2026-12-13"
+  },
+  "277024": {
+   "name": "Mewtwo VSTAR (86) (Secret) — Pokemon GO 086/078",
+   "sold": {
+    "low": 24.99,
+    "high": 40.49,
+    "median": 30.8,
+    "date": "2026-12-13"
+   },
+   "psa10Sold": {
+    "low": 127.03,
+    "high": 229.99,
+    "date": "2026-12-13"
+   },
+   "psa9Sold": {
+    "price": 54.99,
+    "date": "2026-12-13"
+   },
+   "pop": {
+    "psa10": 3149,
+    "date": "2026-12-13",
+    "total": 5991
+   },
+   "reprint": "none",
+   "hype": "Mewtwo and Mega Mewtwo X/Y in Pokemon Legends: Z-A; no English Mega Mewtwo ex card confirmed",
+   "note": "$14.21@2024-01 (bleedingcool). tcgwatchtower $34.47 (11/04) -> $32.10 (12/04), -7%. Last week solds mostly $25-31; TCGplayer $24.99 (12/07), $28.99 (12/06). Art shared with 031/079 in-set; no English reprint. All-time high and 2-yr low/high not verified.",
+   "sources": [
+    "https://pricecharting.com/game/pokemon-go/mewtwo-vstar-86",
+    "https://tcgwatchtower.com/pokemon/sets/sword-shield/pokemon-go/cards/mewtwo-vstar-086"
+   ],
+   "verified": "2026-12-13"
+  },
   "284258": {
    "name": "Pikachu — SWSH11: Lost Origin Trainer Gallery TG05/TG30",
    "sold": {
@@ -887,6 +949,37 @@
     "https://www.wargamer.com/pokemon-trading-card-game/charizard-ex-223-phantasmal"
    ],
    "verified": "2026-12-08"
+  },
+  "509989": {
+   "name": "Charizard ex - 228/197 — SV03: Obsidian Flames 228/197",
+   "sold": {
+    "low": 29.97,
+    "high": 43.96,
+    "median": 33.25,
+    "date": "2026-12-13"
+   },
+   "psa10Sold": {
+    "low": 227.79,
+    "high": 287.03,
+    "date": "2026-12-13"
+   },
+   "psa9Sold": {
+    "price": 62.0,
+    "date": "2026-12-13"
+   },
+   "pop": {
+    "psa10": 9210,
+    "date": "2026-12-13",
+    "total": 35841
+   },
+   "reprint": "same_art",
+   "hype": "Mega Charizard X ex (Phantasmal Flames) and Mega-era Charizard cards keep demand steady",
+   "note": "TCGplayer $25.76@2023-12, $20.42@2024-04 (bleedingcool). Sep-Dec 2026 NM solds mostly $30-36. PSA 9 solds 12/08-12/09: $50-87.71. Same art as 215/197 full art and SVP 074; gold print itself not reprinted. All-time high and 2-yr low/high not verified.",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-obsidian-flames/charizard-ex-228",
+    "https://www.pokeinvest.io/card/obsidian-flames/charizard-ex-228-psa-10"
+   ],
+   "verified": "2026-12-13"
   },
   "513721": {
    "name": "Pikachu - 173/165 — SV: Scarlet & Violet 151 173/165",
