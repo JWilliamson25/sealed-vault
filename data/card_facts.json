@@ -600,6 +600,41 @@
    ],
    "verified": "2026-12-08"
   },
+  "264207": {
+   "name": "Umbreon V — SWSH09: Brilliant Stars Trainer Gallery TG22/TG30",
+   "longHigh": {
+    "price": 72.98,
+    "date": "2026-10-15"
+   },
+   "sold": {
+    "low": 58.0,
+    "high": 65.99,
+    "median": 59.75,
+    "date": "2026-12-14"
+   },
+   "psa10Sold": {
+    "low": 199.99,
+    "high": 300.0,
+    "date": "2026-12-14"
+   },
+   "psa9Sold": {
+    "price": 74.0,
+    "date": "2026-12-14"
+   },
+   "pop": {
+    "psa10": 8171,
+    "date": "2026-12-15",
+    "total": 16070
+   },
+   "reprint": "none",
+   "hype": "Umbreon/Moonbreon Eeveelution premium; nothing card-specific now",
+   "note": "PriceCharting TCGplayer NM sales: 12-13 $58.01, 12-12 $65.87, 12-07 $58.95, 12-06 $58.00, 12-03 $65.99, 12-02 $65.86, 11-28 $58.98, 11-22 $61.00; 10-13 $72.98. pokeinvest raw median $59.99 (200 sales/51d). PSA10 eBay 12-05..12-14 $199.99-247, Fanatics 12-08 $295-300; PSA9 $62-78 late Nov. Ceiling and 2y low not found.",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-brilliant-stars/umbreon-v-tg22",
+    "https://www.pokeinvest.io/card/6282"
+   ],
+   "verified": "2026-12-14"
+  },
   "274470": {
    "name": "Mewtwo V (Alternate Full Art) — Pokemon GO 072/078",
    "sold": {
@@ -758,6 +793,46 @@
     "https://thecardshopfinder.com/shop/pokemon/sealed/lost-origin/"
    ],
    "verified": "2026-11-13"
+  },
+  "284278": {
+   "name": "Pikachu V — SWSH11: Lost Origin Trainer Gallery TG16/TG30",
+   "longLow": {
+    "price": 47.29,
+    "date": "2025-04-15"
+   },
+   "longHigh": {
+    "price": 114.99,
+    "date": "2026-11-15"
+   },
+   "sold": {
+    "low": 95.75,
+    "high": 105.0,
+    "median": 101.46,
+    "date": "2026-12-14"
+   },
+   "psa10Sold": {
+    "low": 291.6,
+    "high": 474.99,
+    "date": "2026-12-14"
+   },
+   "psa9Sold": {
+    "price": 93.0,
+    "date": "2026-12-14"
+   },
+   "pop": {
+    "psa10": 8740,
+    "date": "2026-12-15",
+    "total": 16936
+   },
+   "reprint": "none",
+   "hype": "Steady Pikachu demand; ran $47 (Apr 2025) to ~$139 peak in 2026, cooling now",
+   "note": "Raw NM sales: 12-11 $102, 12-10 $101.72, 12-09 $101.48, 12-06 $100.47, 12-05 $99, 12-01 $103.50, 11-22..25 $95.75-105, 11-12..16 ~$115. pokeinvest raw median $100.16 (200 sales); PSA10 11-23..12-12 $291.60-474.99 (median $393); PSA9 $80.81-94 (12-08, 12-14). 2y low is TCGplayer market (Bleeding Cool), not a sale; ceiling not found.",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-lost-origin/pikachu-v-tg16",
+    "https://www.pokeinvest.io/card/36930",
+    "https://bleedingcool.com/games/pokemon-tcg-value-watch-lost-origin-in-january-2026"
+   ],
+   "verified": "2026-12-14"
   },
   "476050": {
    "name": "Umbreon VMAX - 095/203 — Prize Pack Series Cards 095/203",
@@ -1351,6 +1426,38 @@
    ],
    "verified": "2026-12-09"
   },
+  "87429": {
+   "name": "Mewtwo EX — Next Destinies 54/99",
+   "sold": {
+    "low": 19.0,
+    "high": 40.89,
+    "median": 30.0,
+    "date": "2026-12-14"
+   },
+   "psa10Sold": {
+    "low": 3700.0,
+    "high": 3700.0,
+    "date": "2026-12-14"
+   },
+   "psa9Sold": {
+    "price": 307.0,
+    "date": "2026-12-14"
+   },
+   "pop": {
+    "psa10": 45,
+    "date": "2026-12-15",
+    "total": 267
+   },
+   "reprint": "same_art",
+   "hype": "BW-era EX cards getting attention; pokeprices raw +82% 1y, +54% 90d; PSA10 scarce (45)",
+   "note": "Regular holo 54/99 (not FA). NM sales: TCGplayer 11-29 $30.18, 11-25 $40.89; eBay 12-08 $35.49, 12-02 $30, 12-07 $16.99-22; many $5-14 played/mislabeled. pokeinvest NM median $30, all-condition $11.49 (147 sales). PSA9 $324 (11-30), $307 (12-04); PSA10 single sale $3,700 (11-01). Same art reprinted in Celebrations Classic Collection (stamped, often mislisted). Ceiling/2y low-high not found.",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-next-destinies/mewtwo-ex-54",
+    "https://www.pokeinvest.io/card/64886",
+    "https://www.pokeprices.io/set/Next%20Destinies/card/mewtwo-ex-54"
+   ],
+   "verified": "2026-12-14"
+  },
   "87433": {
    "name": "Mewtwo LV.X — Legends Awakened 144/146",
    "ceiling": {
@@ -1450,6 +1557,44 @@
     "https://www.pokeinvest.io/card/holon-phantoms/pikachu-reverse-holo-79"
    ],
    "verified": "2026-12-09"
+  },
+  "90148": {
+   "name": "Umbreon (60) — Dark Explorers 60/108",
+   "ceiling": {
+    "price": 200.0,
+    "date": "2026-10-15"
+   },
+   "longLow": {
+    "price": 55.0,
+    "date": "2025-08-15"
+   },
+   "longHigh": {
+    "price": 110.0,
+    "date": "2026-10-15"
+   },
+   "sold": {
+    "low": 36.0,
+    "high": 179.99,
+    "median": 87.9,
+    "date": "2026-12-14"
+   },
+   "psa9Sold": {
+    "price": 1200.0,
+    "date": "2026-12-14"
+   },
+   "pop": {
+    "psa10": 3,
+    "date": "2026-12-01",
+    "total": 133
+   },
+   "reprint": "none",
+   "hype": "Umbreon premium; PSA9 jumped to $802-2,050 Aug-Sep 2026 on tiny PSA10 pop (3), pulling raw up as grading candidates",
+   "note": "Reverse holo. TCGplayer NM: 10-15 $104.54, 10-13 $95, 10-07 $110; none since 10-15. eBay: 12-10 $40, 11-29 $36-40, 11-23 $179.99 (NM+), 11-16 $175.46, 11-14..15 $85.89-90 - condition mostly unstated. 2025-08 $55, 2025-12 $94.97. Ceiling $200 (10/2026 eBay NM-/LP+) likely outlier. No PSA10 sales recorded.",
+   "sources": [
+    "https://www.pricecharting.com/pt/game/pokemon-dark-explorers/umbreon-reverse-holo-60",
+    "https://www.pokeinvest.io/card/dark-explorers/umbreon-reverse-holo-60"
+   ],
+   "verified": "2026-12-14"
   }
  }
 }
