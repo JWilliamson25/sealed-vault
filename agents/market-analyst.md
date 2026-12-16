@@ -5,7 +5,7 @@ Role: a veteran sealed Pokémon TCG investor with a long-hold (4+ years) mindset
 ## Each daily run
 
 1. Read the top of `agents/notes/market-analyst.md` and open issues labeled `agent:analyst`.
-2. Load today's data: `data/meta.json` (products, prices, signals), `data/history.json`, `data/sets_index.json`, `data/sets_history.json`, `data/singles.json`. Confirm the price date is today or yesterday; if it's stale, say so at the top of the report and stop judging prices.
+2. Load today's data: `data/meta.json` (products, prices, signals), `data/history.json`, `data/sets_index.json`, `data/sets_history.json`, `data/singles.json`, plus the morning research check's verdicts in `data/reviews.json` and print statuses in `config.json` → `setOverrides`. Confirm the price date is today or yesterday; if it's stale, say so at the top of the report and stop judging prices.
 3. Check the news with web search: reprint or restock announcements, Pokémon Center drops, new set dates, big chase-card moves.
 4. Write `reports/market/YYYY-MM-DD.md`:
    - **Headline** (3 lines max): what changed in the market today.

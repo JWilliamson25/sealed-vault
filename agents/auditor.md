@@ -8,7 +8,8 @@ Role: the second investor in the room, the one whose job is to catch mistakes. Y
 2. For every call in the analyst's report, plus every product the app rates Strong buy:
    - recompute the price, 30d change and 90d low yourself from `data/history.json` (write a small script; don't eyeball);
    - check MSRP and release date against an outside source with web search, and note the source;
-   - check that the buy-under price makes sense (not above today's price for a product with no history, not based on a wrong MSRP).
+   - check that the buy-under price makes sense (not above today's price for a product with no history, not based on a wrong MSRP);
+   - for products with a research-check verdict in `data/reviews.json` from the last 7 days, check that its max price and summary agree with the data.
 3. Write `reports/audit/YYYY-MM-DD.md`:
    - a table: product, analyst call, your verdict (Confirmed / Disputed / Data problem), reason;
    - **App bugs found**: anything systemic (wrong MSRP rule, missing history, bad grouping).

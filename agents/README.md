@@ -8,6 +8,10 @@
 | Product scout | `product-scout.md` | Weekly (phase 2) | `agent:scout` |
 | Developer | `developer.md` | Weekly (phase 2) | `agent:dev` + `approved` |
 | Security reviewer | `security.md` | After each dev PR (phase 2) | `agent:security` |
+| Research check (analyst's field work) | scheduled-task prompt | Daily, 6:23 am Central | gates buys via `data/reviews.json`, `data/card_facts.json` |
+| Reprint check (analyst's field work) | scheduled-task prompt | Mondays, 8:36 am Central | print status in `config.json` → `setOverrides` |
+
+The research check and reprint check existed before the team and keep running as they are. The market analyst reads their output; the auditor checks it.
 
 ## How work moves
 
