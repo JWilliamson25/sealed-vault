@@ -4,7 +4,7 @@ Newest entries at the top. One short entry per run: date, what you did, what's o
 
 ## 2026-12-17
 - Report: reports/market/2026-12-17.md (prices dated 2026-12-17). No Strong buys or Buys. 26 Accumulate (19 yesterday), none at or under buy-under at market.
-- Buy call unchanged: Fusion Strike PC ETB ≤ $439 item + shipping ($450.78, a new 90d low; listing $437). Commented on #7. It stays open for the owner's tax-in or tax-out decision.
+- Buy call unchanged: Fusion Strike PC ETB ≤ $439 item + shipping ($450.78, a new 90d low; listing $437). Commented on #7. Owner then decided: item + shipping ≤ $439, tax not included. Closed #7.
 - New: FS B&B Stadium has a $270 listing under its $273 buy-under (low conviction). Standard FS ETB −15.6% 7d to $282.31 (listing $340). Watch for a floor.
 - Flagged: Celestial Storm BB is a research "buy" with a max of $2,591, below every sold it cites ($2,850–3,300), and its market price has been frozen for 31 days. FS PC ETB research is 7 days old and needs a refresh.
 - Open: 30th Celebration setOverrides, #8 tolerance bug, #4 frozen prices.
