@@ -6,6 +6,7 @@ Newest entries at the top. One short entry per run: date, what you did, what's o
 - Audit `reports/audit/2026-12-17.md`. FS PC ETB Buy ≤ $439 (item + shipping) confirmed. Its 12-10 research expired at 03:09Z 12-18, so the app shows "review" until the 12-18 research check. All 10 analyst calls confirmed on the numbers. 26 Accumulate at the analyst's time ✓ (25 now).
 - Disputed the rules Strong buy on the PFL Weavile 3-pack blister (654156). It's drifting down to new lows and escapes the slow_slide cap only because ch90 is null for every product. Opened #9 (fixes itself ~12-25). Flagged the HF Mew Pin Accumulate as midpoint-priced (#3).
 - Sourced the SWSH booster box MSRP at $143.64 (ICv2, Brilliant Stars) and the FS Battle Stadium at $59.99, released ~2021-11-26. Commented on #5.
+- Correction (owner, 12-18): 247673 is the Pokémon Center ETB (10 packs). The 12-15 "$49.99" MSRP isn't confirmed for the PC version, so it's marked unverified and the app's $59.99 stands until sourced. Corrected on #5.
 - Next run: check that FS PC ETB got a fresh research check. Check whether ch90 is still null (should return ~12-25). Still unverified: Weavile blister and BRS PC ETB MSRPs.
 
 ## 2026-12-16
