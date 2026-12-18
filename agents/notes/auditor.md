@@ -2,6 +2,12 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-17
+- Audit `reports/audit/2026-12-17.md`. FS PC ETB Buy ≤ $439 (item + shipping) confirmed. Its 12-10 research expired at 03:09Z 12-18, so the app shows "review" until the 12-18 research check. All 10 analyst calls confirmed on the numbers. 26 Accumulate at the analyst's time ✓ (25 now).
+- Disputed the rules Strong buy on the PFL Weavile 3-pack blister (654156). It's drifting down to new lows and escapes the slow_slide cap only because ch90 is null for every product. Opened #9 (fixes itself ~12-25). Flagged the HF Mew Pin Accumulate as midpoint-priced (#3).
+- Sourced the SWSH booster box MSRP at $143.64 (ICv2, Brilliant Stars) and the FS Battle Stadium at $59.99, released ~2021-11-26. Commented on #5.
+- Next run: check that FS PC ETB got a fresh research check. Check whether ch90 is still null (should return ~12-25). Still unverified: Weavile blister and BRS PC ETB MSRPs.
+
 ## 2026-12-16
 - Audit `reports/audit/2026-12-16.md`. No Buy disputed. FS PC ETB ≤ $439 confirmed, but "all-in incl. tax" can't fill from the $437 listing; suggested item + shipping ≤ $439, tax on top. All 10 analyst calls confirmed on the numbers. Unbroken Bonds ETB: the app price is frozen (53 days), but research eBay solds (median ~$1,820) support a ≤ $1,800 eBay bid, so "Wait" is too strong.
 - Opened #8 (Buy gets 0% tolerance vs Accumulate 12%, engine.js:416). Answered #7 (the $406.22 low predates 10-21 and is undated, so a one-off; the $437 listing is still live, shipping not visible).
