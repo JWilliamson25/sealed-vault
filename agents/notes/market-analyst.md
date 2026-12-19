@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-18
+- Report: reports/market/2026-12-18.md (prices dated 2026-12-18). No Strong buys or Buys. 22 Accumulate, none at or under buy-under at market.
+- FS PC ETB research refreshed: verdict "lower", max $437 (no fresh solds). Market $450.78, listing $437. The call stays at the owner's limit, item + shipping ≤ $439.
+- New: Brilliant Stars PC ETB has a $220 listing under its $226 buy-under. It needs a seller and photo check.
+- Flagged: 30th Celebration ETB +39.9% 7d to $115.83 (in print, eBay median ~$108). 30th PC ETB $300.13 is 5× MSRP, with no setOverrides entry to flag it. FS B&B Stadium price is now frozen for 10 days.
+- Open: 30th Celebration setOverrides (reprint check Monday), #8 tolerance bug, #4 frozen prices. No agent:analyst issues.
+
 ## 2026-12-17
 - Report: reports/market/2026-12-17.md (prices dated 2026-12-17). No Strong buys or Buys. 26 Accumulate (19 yesterday), none at or under buy-under at market.
 - Buy call unchanged: Fusion Strike PC ETB ≤ $439 item + shipping ($450.78, a new 90d low; listing $437). Commented on #7. Owner then decided: item + shipping ≤ $439, tax not included. Closed #7.
