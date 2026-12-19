@@ -2,6 +2,12 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-18
+- Audit `reports/audit/2026-12-18.md`. No Buy disputed: FS PC ETB ≤ $439 confirmed; research refreshed 12-18 ("lower", $437), app shows Wait (#8). No app Strong buy or Buy; 22 Accumulate ✓ at both run times. All 10 analyst calls confirmed on the numbers.
+- Flagged again: Mew Pin "fine bid" is midpoint-priced (#3). BS PC ETB $220 listing is fine if it really is the PC version (standard ETB is $174.91).
+- Verified: 30th Celebration release 2026-09-16, ETB $49.99, PC ETB $59.99 (TCGplayer, TrackaLacker). Weavile blister $14.99 (Target). No new bugs, no issues opened.
+- Next run: check that ch90 returns ~12-25 (#9). Watch the Weavile blister (lowest listing $36.15 under the $38.90 cap, still drifting). Still unverified: BS/SWSH PC ETB MSRP.
+
 ## 2026-12-17
 - Audit `reports/audit/2026-12-17.md`. FS PC ETB Buy ≤ $439 (item + shipping) confirmed. Its 12-10 research expired at 03:09Z 12-18, so the app shows "review" until the 12-18 research check. All 10 analyst calls confirmed on the numbers. 26 Accumulate at the analyst's time ✓ (25 now).
 - Disputed the rules Strong buy on the PFL Weavile 3-pack blister (654156). It's drifting down to new lows and escapes the slow_slide cap only because ch90 is null for every product. Opened #9 (fixes itself ~12-25). Flagged the HF Mew Pin Accumulate as midpoint-priced (#3).
