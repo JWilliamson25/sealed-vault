@@ -796,19 +796,19 @@
   "284258": {
    "name": "Pikachu — SWSH11: Lost Origin Trainer Gallery TG05/TG30",
    "sold": {
-    "low": 26.0,
-    "high": 57.0,
-    "median": 39.0,
-    "date": "2026-12-09"
+    "low": 25.0,
+    "high": 49.99,
+    "median": 37.7,
+    "date": "2026-12-18"
    },
    "psa10Sold": {
-    "low": 560.0,
-    "high": 655.0,
-    "date": "2026-12-09"
+    "low": 525.0,
+    "high": 700.0,
+    "date": "2026-12-18"
    },
    "psa9Sold": {
-    "price": 75.0,
-    "date": "2026-12-09"
+    "price": 55.0,
+    "date": "2026-12-18"
    },
    "pop": {
     "psa10": 4002,
@@ -816,13 +816,20 @@
     "total": 20049
    },
    "reprint": "none",
-   "hype": "Pikachu evergreen; 30th Celebration Pikachu cards drawing attention",
-   "note": "PriceCharting raw 2026-11-11..12-07 ~38 sales $26-57, median ~$39; TCGwatchtower NM $39.92 (11-04), $38.90 (12-04); pokeinvest median $38 (157 sales). PSA 10 fell from $750-840 (early Nov) to $560-606 (12-03..12-07). Long-run low/high not found.",
+   "hype": "Pikachu evergreen; Trainer Gallery/character-rare appreciation; 30th-anniversary year",
+   "note": "2026-12-19: raw eBay 12-13..12-18 (30) $25-49.99 med $35.50; TCGplayer NM 11-15..12-16 (12) $34-47.25 med ~$39; combined 12-10..12-18 med $37.70. Low from BleedingCool 2025-05-11 TCGplayer market; $25.41 Jan-26. 365d high $65.43 month unconfirmed, so high/ceiling not recorded. PSA 10 ~$115 Jan-25 -> ~$603 median Dec-26 (5x). No fresh pop count.",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-lost-origin/pikachu-tg05",
-    "https://www.pokeinvest.io/card/36929"
+    "https://www.pokeinvest.io/card/36929",
+    "https://www.pricecharting.com/de/game/pokemon-lost-origin/pikachu-tg05",
+    "https://bleedingcool.com/games/pokemon-tcg-value-watch-lost-origin-in-may-2025",
+    "https://tcgwatchtower.com/pokemon/sets/sword-shield/lost-origin/cards/pikachu-TG05"
    ],
-   "verified": "2026-12-09"
+   "verified": "2026-12-18",
+   "longLow": {
+    "price": 13.57,
+    "date": "2025-05-15"
+   }
   },
   "284266": {
    "name": "Gengar — SWSH11: Lost Origin Trainer Gallery TG06/TG30",
@@ -1105,32 +1112,43 @@
    "name": "Charizard ex - 228/197 — SV03: Obsidian Flames 228/197",
    "sold": {
     "low": 29.97,
-    "high": 43.96,
-    "median": 33.25,
-    "date": "2026-12-13"
+    "high": 49.99,
+    "median": 33.32,
+    "date": "2026-12-18"
    },
    "psa10Sold": {
-    "low": 227.79,
-    "high": 287.03,
-    "date": "2026-12-13"
+    "low": 200.0,
+    "high": 280.0,
+    "date": "2026-12-18"
    },
    "psa9Sold": {
-    "price": 62.0,
-    "date": "2026-12-13"
+    "price": 53.1,
+    "date": "2026-12-18"
    },
    "pop": {
-    "psa10": 9210,
-    "date": "2026-12-13",
-    "total": 35841
+    "psa10": 9215,
+    "date": "2026-12-19",
+    "total": 35902
    },
    "reprint": "same_art",
-   "hype": "Mega Charizard X ex (Phantasmal Flames) and Mega-era Charizard cards keep demand steady",
-   "note": "TCGplayer $25.76@2023-12, $20.42@2024-04 (bleedingcool). Sep-Dec 2026 NM solds mostly $30-36. PSA 9 solds 12/08-12/09: $50-87.71. Same art as 215/197 full art and SVP 074; gold print itself not reprinted. All-time high and 2-yr low/high not verified.",
+   "hype": "Perennial #1 chase Pokemon; Mega Charizard cards keep demand steady; no fresh catalyst",
+   "note": "2026-12-19: raw eBay 12-13..12-16 30 sales $20-49 med $31.25; TCGplayer NM 11-15..12-16 13 sales med $33.32. tcgindex month-ends Apr-26 $45.67 -> Dec $31.85 (slow slide). Low/high from hobbybin market history (no data Dec-24..Oct-25). Highest single sale not found; release-era ~$46 (2023-08, packspy).",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-obsidian-flames/charizard-ex-228",
-    "https://www.pokeinvest.io/card/obsidian-flames/charizard-ex-228-psa-10"
+    "https://www.pokeinvest.io/card/obsidian-flames/charizard-ex-228-psa-10",
+    "https://www.pricecharting.com/de/game/pokemon-obsidian-flames/charizard-ex-228",
+    "https://thehobbybin.com/products/pokemon-obsidian-flames-charizard-ex-228",
+    "https://tcgindex.io/pokemon/card/pokemon-sv03-obsidian-flames-charizard-ex-228-197-hyper-rare"
    ],
-   "verified": "2026-12-13"
+   "verified": "2026-12-18",
+   "longLow": {
+    "price": 25.53,
+    "date": "2025-11-15"
+   },
+   "longHigh": {
+    "price": 47.55,
+    "date": "2026-06-15"
+   }
   },
   "513721": {
    "name": "Pikachu - 173/165 — SV: Scarlet & Violet 151 173/165",
@@ -1374,31 +1392,46 @@
   "87397": {
    "name": "Mew (47) — WoTC Promo 47/53",
    "longHigh": {
-    "price": 300.0,
+    "price": 170.16,
     "date": "2026-10-15"
    },
    "sold": {
-    "low": 115.0,
-    "high": 235.0,
-    "median": 160.0,
-    "date": "2026-12-09"
+    "low": 140.0,
+    "high": 180.0,
+    "median": 159.0,
+    "date": "2026-12-18"
    },
    "psa9Sold": {
-    "price": 366.0,
-    "date": "2026-12-09"
+    "price": 300.0,
+    "date": "2026-12-18"
    },
    "pop": {
     "psa10": 347,
     "date": "2026-12-09"
    },
    "reprint": "none",
-   "hype": "Mew/WotC nostalgia; PSA 9 roughly doubled in 2026",
-   "note": "Non-holo Mew 47/53 (2002 League promo, not Ancient Mew). TCGplayer NM steady: $165 (2026-08/09), $155 (09), $160 (10), $149-163 (11-09..12-03). eBay 14 sales 11-14..12-05 $115-235 median ~$160; high $299.95 eBay 10-09. PSA 9 $134-200 (2026-03..05) -> $300-405 (11/12). Only ~4 months of dated raw history found.",
+   "hype": "Mew in focus from 30th Celebration (Sep-26) and WotC nostalgia",
+   "note": "2026-12-19: Non-holo 2002 league promo. Ceiling $250 (2026-10-04, pokescope); excluded $299.95 (10-09, 'PSA worthy'). Low/high are pokescope market (Jun-Dec 2026 only). 12 raw solds 11-20..12-13 $140-180 med $159; latest $150 (12-13). PSA 9 $239.51-405 (11-30..12-14). PSA 10 $240 Jul-25 -> ~$2.2k (12-07). Pop total not reliable (pikawiz garbled).",
    "sources": [
     "https://www.pricecharting.com/game/2386848",
-    "https://www.pokemonwizard.com/cards/87397/mew-47"
+    "https://www.pokemonwizard.com/cards/87397/mew-47",
+    "https://pokescope.app/card/basep-47/",
+    "https://www.pikawiz.com/card/wotcpromo/mew/47"
    ],
-   "verified": "2026-12-09"
+   "verified": "2026-12-18",
+   "ceiling": {
+    "price": 250.0,
+    "date": "2026-10-15"
+   },
+   "longLow": {
+    "price": 133.59,
+    "date": "2026-06-15"
+   },
+   "psa10Sold": {
+    "low": 1675.0,
+    "high": 3629.88,
+    "date": "2026-12-18"
+   }
   },
   "87401": {
    "name": "Mew — POP Series 4 004/017",
@@ -1480,27 +1513,28 @@
    },
    "sold": {
     "low": 99.0,
-    "high": 500.0,
-    "median": 295.0,
-    "date": "2026-12-09"
+    "high": 499.99,
+    "median": 200.0,
+    "date": "2026-12-18"
    },
    "psa9Sold": {
     "price": 2199.0,
-    "date": "2026-12-09"
+    "date": "2026-12-18"
    },
    "pop": {
     "psa10": 32,
-    "date": "2026-12-09",
-    "total": 773
+    "date": "2026-12-17",
+    "total": 793
    },
    "reprint": "none",
-   "hype": "Delta-species reverse holo speculation; PSA 9 collapsing from Oct peak",
-   "note": "Reverse holo. TCGplayer NM $275-300 (2026-03/04) and $289.99-300 (wk of 12-03); eBay raw 2026-11-13..12-05 scattered $99-500 (low has no condition). pokeinvest raw median $250 (53 sales/84d). PSA 9 $7,500-8,500 (10-03/08) -> $4,000-4,550 (mid-Nov) -> $2,199-2,550 (12-01/03). Ceiling excludes $2,800 outlier (09-25).",
+   "hype": "Delta-species run-up and PSA 10 speculation ($40k 10-16) unwinding",
+   "note": "2026-12-19: Reverse holo. Ceiling $610 eBay 2026-10-16; excluded $2,800 (09-25) and $999 (09-30, PSA in title). Raw solds 11-19..12-06 many LP/MP/DMG, median ~$200; pokeinvest 54-sale median $237 (12-12). TCGplayer NM $275-300 Mar-Apr 2026. PSA 9 $4,400 (11-12) -> $2,199 (12-03). DATA FLAG: app price $269.47 matches TCGplayer LP on poketrace (12-18); NM there $287.50.",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-holon-phantoms/mewtwo-reverse-holo-24",
-    "https://www.pokeinvest.io/card/holon-phantoms/mewtwo-reverse-holo-24"
+    "https://www.pokeinvest.io/card/holon-phantoms/mewtwo-reverse-holo-24",
+    "https://poketrace.com/it/cards/mewtwo-delta-species--holon-phantoms-Reverse_Holofoil"
    ],
-   "verified": "2026-12-09"
+   "verified": "2026-12-18"
   },
   "87429": {
    "name": "Mewtwo EX — Next Destinies 54/99",
@@ -1654,40 +1688,40 @@
   "88108": {
    "name": "Pikachu (Delta Species) — EX Holon Phantoms 79/110",
    "ceiling": {
-    "price": 600.0,
+    "price": 599.99,
     "date": "2026-10-15"
    },
    "longLow": {
-    "price": 101.0,
+    "price": 101.43,
     "date": "2025-11-15"
    },
    "longHigh": {
-    "price": 600.0,
+    "price": 599.99,
     "date": "2026-10-15"
    },
    "sold": {
-    "low": 125.0,
+    "low": 105.0,
     "high": 130.0,
-    "median": 128.0,
-    "date": "2026-12-09"
+    "median": 125.0,
+    "date": "2026-12-18"
    },
    "psa9Sold": {
     "price": 3550.0,
-    "date": "2026-12-09"
+    "date": "2026-12-18"
    },
    "pop": {
     "psa10": 7,
-    "date": "2026-12-09",
-    "total": 445
+    "date": "2026-12-19",
+    "total": 464
    },
    "reprint": "none",
-   "hype": "Fall-2026 run-up in low-pop EX delta reverse holos; graded prices spiking then deflating",
-   "note": "Reverse holo. Clean NM solds $125-130 (eBay 2026-11-10, 11-16; pokeinvest wk of 12-03); LP+ $215-275 (11-25); pokeinvest raw median $142 (41 sales/84d). Ceiling excludes a $1,500 outlier (10-21). TCGplayer NM $140-170 2025-12..2026-01. PSA 10 2x $20,101 (2026-07/08) suspicious.",
+   "hype": "Fall-2026 delta-species/Holon run-up fading; 30th-anniversary Pikachu attention",
+   "note": "2026-12-19: Reverse holo. Ceiling $599.99 (2026-09-27, 2026-10-13); excluded $1,500 outlier (10-21). New raw ~$105 (~12-08) and ~$80 (late Nov) show softening; 39-sale raw median $145. PSA 9 $3,375 (11-19), $3,550 (11-22); last PSA 10 $20,101 (2026-08-09). No 2025 data before Sep ($104.75).",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-holon-phantoms/pikachu-reverse-holo-79",
     "https://www.pokeinvest.io/card/holon-phantoms/pikachu-reverse-holo-79"
    ],
-   "verified": "2026-12-09"
+   "verified": "2026-12-18"
   },
   "90148": {
    "name": "Umbreon (60) — Dark Explorers 60/108",
@@ -1758,6 +1792,46 @@
     "https://cardcodex.com/pokemon/xy/flashfire/m-charizard-ex-107-106-rare-secret/?variant=holofoil"
    ],
    "verified": "2026-12-17"
+  },
+  "94167": {
+   "name": "Gengar EX — XY - Phantom Forces 34/119",
+   "longLow": {
+    "price": 46.28,
+    "date": "2025-12-15"
+   },
+   "longHigh": {
+    "price": 95.24,
+    "date": "2026-11-15"
+   },
+   "sold": {
+    "low": 72.0,
+    "high": 95.24,
+    "median": 76.48,
+    "date": "2026-12-18"
+   },
+   "psa10Sold": {
+    "low": 678.0,
+    "high": 699.0,
+    "date": "2026-12-18"
+   },
+   "psa9Sold": {
+    "price": 204.0,
+    "date": "2026-12-18"
+   },
+   "pop": {
+    "psa10": 5171,
+    "date": "2026-12-19",
+    "total": 12461
+   },
+   "reprint": "none",
+   "hype": "Gengar hype cycle (+~70% raw in a year); Gengar in Ascended Heroes; single-character collecting",
+   "note": "2026-12-19: Regular holo 34/119. TCGplayer NM solds 11-15..12-09 (6) $72-95.24 med $76.48; eBay 12-12..12-18 mixed condition $20.85-92 med $54. Low = Dec-25 eBay 14-sale average (SportsCardInvestor); $67 avg Mar-26. PSA 10 cooling ~-10%. Same art only on 2016 jumbo and Japanese versions. Ceiling not found.",
+   "sources": [
+    "https://pricecharting.com/game/pokemon-phantom-forces/gengar-ex-34",
+    "https://www.pokeinvest.io/card/phantom-forces/gengar-ex-34",
+    "https://bulbapedia.bulbagarden.net/wiki/Gengar-EX_(Phantom_Forces_34)"
+   ],
+   "verified": "2026-12-18"
   }
  }
 }
