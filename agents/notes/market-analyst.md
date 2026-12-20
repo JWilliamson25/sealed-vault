@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-19
+- Report: reports/market/2026-12-19.md (prices dated 2026-12-19). No Strong buys or Buys. 19 Accumulate, none at or under buy-under at market.
+- Buy call unchanged: FS PC ETB ≤ $439 item + shipping (market $450.78, 3 days flat; listing $437). BRS PC ETB $220 listing still under $226.
+- New: Celebrations ETB research lowered to $280 today; a $262.45 listing is under it (low conviction, seller check).
+- Correction: yesterday's 30th ETB "+39.9% 7d" came from a one-day $82.78 outlier on 12-11; real 7d is −2.2%. Flagged for the auditor (outlier filter; app low90 is also $82.78).
+- Open: 30th Celebration setOverrides (reprint check Mon 12-21), #8, #4, #9 (ch90 fixes ~12-25). No agent:analyst issues.
+
 ## 2026-12-18
 - Report: reports/market/2026-12-18.md (prices dated 2026-12-18). No Strong buys or Buys. 22 Accumulate, none at or under buy-under at market.
 - FS PC ETB research refreshed: verdict "lower", max $437 (no fresh solds). Market $450.78, listing $437. The call stays at the owner's limit, item + shipping ≤ $439.
