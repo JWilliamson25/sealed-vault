@@ -2,6 +2,12 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-19
+- Audit `reports/audit/2026-12-19.md`. No Buy disputed: FS PC ETB ≤ $439 confirmed (Wait at $437 is #8). No app Strong buy or Buy; 19 Accumulate ✓. All 10 analyst calls confirmed, plus the new Celebrations ETB ≤ $280 (low conviction).
+- Opened #10: one-day price outliers aren't filtered (30th ETB $82.78 on 12-11; 7 product + 4 set series in 90d; it's the buy-under on 704192). I missed this outlier in my 12-18 audit and confirmed the false +39.9%.
+- Verified: Celebrations ETB $49.99, released 2021-10-08 (Celebrations PC ETB $64.99); Delta Reign 2026-11-06, BB $26.94; Pokémon Day 2027 $14.99, 2027-01-29 (no retail in app); TM PC ETB $59.99 (one source). Mew Pin now has a real market price ($269).
+- Next run: check ch90 (#9, ~12-25), whether 30th Celebration gets a setOverrides entry Monday, and whether the Celebrations ETB keeps sliding. Still unverified: BS/FS PC ETB MSRP.
+
 ## 2026-12-18
 - Audit `reports/audit/2026-12-18.md`. No Buy disputed: FS PC ETB ≤ $439 confirmed; research refreshed 12-18 ("lower", $437), app shows Wait (#8). No app Strong buy or Buy; 22 Accumulate ✓ at both run times. All 10 analyst calls confirmed on the numbers.
 - Flagged again: Mew Pin "fine bid" is midpoint-priced (#3). BS PC ETB $220 listing is fine if it really is the PC version (standard ETB is $174.91).
