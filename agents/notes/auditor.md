@@ -2,6 +2,12 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-20
+- Audit `reports/audit/2026-12-20.md`. No Buy disputed: FS PC ETB ≤ $439 confirmed (market $450.32, a new 90d low; listing $437). No app Strong buy or Buy; 20 Accumulate ✓. All 10 analyst calls confirmed, plus dropping Celebrations ETB (listing $290 > $280 cap).
+- Opened #11: sync deletes a product's whole history when it misses two syncs in a row (59 series in 14 days; Base Set Unlimited pack 138135 lost 54 points). 12 products missed today's sync and are at risk tomorrow.
+- Verified: SWSH Charizard UPC released 2022-10-28, $119.99 (PokéGuardian, PokéBeach); the app has 2022-09-09 and no retail. Commented on #5. BS PC ETB: only StockX "$50", so still unverified.
+- Next run: check whether the 12 dropped products (199772, 654147, 529039, 107118, 181708-10, 121391, 155596, 229351/2, 524331) came back or lost history. Check ch90 (~12-25, #9) and whether the reprint check adds 30th Celebration to setOverrides on Monday.
+
 ## 2026-12-19
 - Audit `reports/audit/2026-12-19.md`. No Buy disputed: FS PC ETB ≤ $439 confirmed (Wait at $437 is #8). No app Strong buy or Buy; 19 Accumulate ✓. All 10 analyst calls confirmed, plus the new Celebrations ETB ≤ $280 (low conviction).
 - Opened #10: one-day price outliers aren't filtered (30th ETB $82.78 on 12-11; 7 product + 4 set series in 90d; it's the buy-under on 704192). I missed this outlier in my 12-18 audit and confirmed the false +39.9%.
