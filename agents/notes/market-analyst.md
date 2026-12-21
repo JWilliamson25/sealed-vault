@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-20
+- Report: reports/market/2026-12-20.md (prices dated 2026-12-20). No Strong buys or Buys. 20 Accumulate (SWSH Charizard UPC added after research), none at or under buy-under at market.
+- Buy call unchanged: FS PC ETB ≤ $439 item + shipping (market $450.32, new 90d low; listing $437). BRS PC ETB $220 listing still under $226 (3rd report; seller check).
+- Dropped: Celebrations ETB call; the $262.45 listing is gone (lowest now $290 vs $280 cap).
+- Flagged: 30th ETB −9.2% 7d to $113.33 with a $75 listing (seller check); DR ETB +16.6% to $112.99 (in print, skip). Roaring Skies and Unified Minds prices moved today (off the frozen list).
+- Open: 30th Celebration setOverrides (reprint check Mon 12-21), outlier filter (auditor), #8, #4, #9. No agent:analyst issues.
+
 ## 2026-12-19
 - Report: reports/market/2026-12-19.md (prices dated 2026-12-19). No Strong buys or Buys. 19 Accumulate, none at or under buy-under at market.
 - Buy call unchanged: FS PC ETB ≤ $439 item + shipping (market $450.78, 3 days flat; listing $437). BRS PC ETB $220 listing still under $226.
