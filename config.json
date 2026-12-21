@@ -279,82 +279,82 @@
     "_comment": "Print status per set, by TCGplayer group name (or id). printStatus: \"in_print\" keeps a set in its print-run phase however old it is, so targets stay tied to retail; \"out_of_print\" = confirmed (its era has ended); \"likely_out_of_print\" = inferred (no reprint news, rotated, old stock only) and earns part of the out-of-print bonus. TPCi never announces when printing stops. Leave a set out when unsure: an unverified second-year set gets no Strong buy and no buy above 2x retail. Re-check every few months.",
     "SV: Prismatic Evolutions": {
       "printStatus": "in_print",
-      "verified": "2026-12-14",
-      "note": "Best Buy ETB invite sale Dec 11 2026 (restockd Dec 10); Walmart Collectibles Draw ETB 69 Oct 28 2026 (tcgdropradar); restockd ETB restock Nov 16 2026; Walmart ETB drop Nov 12 2026; Best Buy ETB invite Nov 8 2026. Dec 9 Pokemon Center '6 packs + LEGO Eevee' bundle is a side product, not counted"
+      "verified": "2026-12-21",
+      "note": "Barnes & Noble ETBs reported in store Dec 16 2026 (TCGTracker via cardwire, shopper reports); Best Buy ETB invite sale Dec 11 2026 and Oct 30-Nov 1 2026 at 49.99 (tcgdropradar); Walmart Collectibles Draw ETB 69 Oct 28 2026; Walmart ETB drop Nov 12 2026; TCGinvest (Dec 13) reprint 'Yes', last seen Nov 2026. Dec 9 Pokemon Center LEGO Eevee bundle is a side product"
     },
     "SV10: Destined Rivals": {
       "printStatus": "in_print",
-      "verified": "2026-12-14",
-      "note": "Target in-store 3-pack blister 14.99 Dec 11 2026 and Target 3-pack drawing Dec 9 2026 (restockd); Walmart 12-ct 3-pack blister bundle 105 Nov 30, Dec 2, Dec 6, Dec 8 2026 (restockd, cardwire); Walmart 3-pack 2-pack 39.97 drawing Nov 18 2026; Best Buy ETB ~Sep 26 2026; Target booster box Aug 2026. Blisters only since Sep - no MSRP ETB/bundle restock in ~2.5 months; downgrade if blister drops stop by Feb 2027"
+      "verified": "2026-12-21",
+      "note": "Walmart Collectibles drawing Dec 21 2026 for the regular ETB at 69.97 (cardwire Dec 18, restockd) - first ETB at Walmart retail since Sep; Walmart 12-ct 3-pack blister bundle 105 Dec 16 2026 (cardwire/TCGTracker) and Nov 30-Dec 8; Target 3-pack blister 14.99 drawing ~Dec 7 and in-store Dec 11 2026 (restockbuddy, restockd); Best Buy ETB ~Sep 26 2026. TCGinvest (Dec 13) lists reprint as 'Rumour', last seen at big US store Nov 2026. Downgrade if ETB/blister drops stop by Feb 2027"
     },
     "ME02: Phantasmal Flames": {
       "printStatus": "likely_out_of_print",
-      "verified": "2026-12-14",
-      "note": "No qualifying US MSRP restock of ETB/bundle/box/blister since ~Apr 2026; restockbuddy (Dec 2026) 0 restocks in 90 days. WATCH: Pokemon Center Dec 9 2026 queue sold PFL Booster Box + LEGO Arcanine and PFL PC ETB + accessories/skateboard bundles (restockd, parlae) - add-on bundles above MSRP, likely leftover stock, not counted yet. Not rotated (Mega Evolution era) - flip back on any MSRP restock"
+      "verified": "2026-12-21",
+      "note": "No qualifying US MSRP restock of ETB/bundle/box/blister since ~Apr 2026. restockbuddy (Dec 10 copy): 1 restock in 90 days - an ETB relisting ~Dec 7 2026 (Amazon, price not shown, likely above MSRP); all 7 products sold out. Pokemon Center Dec 9 add-on bundles (PFL box + LEGO, PC ETB + skateboard) above MSRP, not counted. Not rotated (Mega Evolution era) - flip back on any MSRP restock"
     },
     "ME: Ascended Heroes": {
       "printStatus": "in_print",
-      "verified": "2026-12-14",
-      "note": "Target ETB drawing Dec 9 2026 at 60 (cardwire, restockd) and Target online ETB drop Dec 9 2026 (trackalacker); Target 2-pack blister drop Nov 25 2026; Walmart ETB drop/draw Nov 25 2026; Target booster bundle Nov 4 2026, ETB Oct 30 2026; Costco ETB Sep 2026; tcgdropradar (Dec 11) 'currently restocking'. Dec 9-13 Costco mini tin 2-packs, Walmart Mega Tin, Target Feraligatr ex box are side products, not counted"
+      "verified": "2026-12-21",
+      "note": "Walmart drawing ETB 84.99 Dec 16 2026 (cardwire, restockd; above 54.99 MSRP); Amazon ETB live Dec 13 2026 (cardwire); Target ETB drawing and online drop Dec 9 2026; Target 2-pack blister Nov 25, Walmart ETB Nov 25, Target booster bundle Nov 4 2026; TCGinvest (Dec 13) 'In print'; tcgdropradar 'currently restocking'. Dec 16-17 Costco mini tin 2-packs, Target Mega Feraligatr box Dec 10, Walmart Mega Tin are side products, not counted"
     },
     "SV08: Surging Sparks": {
       "printStatus": "likely_out_of_print",
-      "verified": "2026-12-14",
-      "note": "restockbuddy (Dec 13 2026) booster bundle 0 restocks in 90 days, sold out at Best Buy/Target/Amazon/Walmart; no MSRP ETB/bundle/box restock Jul-Dec 2026. MIXED/WATCH: parlae saw Target 'Surging Sparks Sleeved Booster (Pikachu)' in stock Dec 13-14 2026 (no price, single pack, possibly old stock); Pokemon Center Dec 9 2026 'Surging Sparks PC ETB + Moltres skateboard' bundle (restockd says contents unclear, add-on bundle). tcgdropradar 'currently restocking' is undated. Scarlet & Violet wind-down"
+      "verified": "2026-12-21",
+      "note": "MIXED/WATCH: parlae shows Target 'Surging Sparks Sleeved Booster (Pikachu)' caught in stock Dec 13 and Dec 14 2026 and seen Dec 20 2026 (no price; single sleeved packs, possibly old stock) - would qualify if it repeats with other products; parlae: no restock in last 30 days at Walmart/Best Buy/GameStop/PC/Costco; restockbuddy (Dec 13) booster bundle 0 restocks in 90 days; TCGinvest (Dec 13) 'No news', last seen 'Not found'; no MSRP ETB/bundle/box restock Jul-Dec 2026. Pokemon Center Dec 9 PC ETB + skateboard add-on bundle not counted. Scarlet & Violet wind-down"
     },
     "SV06: Twilight Masquerade": {
       "printStatus": "likely_out_of_print",
-      "verified": "2026-12-14",
+      "verified": "2026-12-21",
       "note": "no US reprint or MSRP restock Jul-mid Nov 2026; theadventurecollectors (Nov 5) winding down, last restock May 2026; single Smyths UK ETB restock Aug 2026 (resellvault); tcgdropradar undated 'currently restocking' claim unverified"
     },
     "SV05: Temporal Forces": {
       "printStatus": "likely_out_of_print",
-      "verified": "2026-12-14",
+      "verified": "2026-12-21",
       "note": "no dated US reprint or MSRP restock Jul-mid Nov 2026; theadventurecollectors (Nov 5) winding down, last restock Jun 2026; tcgdropradar 'out of print at most retailers'; Scarlet & Violet wind-down"
     },
     "SV: Paldean Fates": {
       "printStatus": "likely_out_of_print",
-      "verified": "2026-12-14",
+      "verified": "2026-12-21",
       "note": "rotated out of Standard Apr 2026; restockbuddy (Dec 7) ETB 0 restocks in 90 days, Target/Amazon sold out; single Amazon ETB 54.99 blip Nov 17 and bundle 44.99 Nov 22 2026 (above MSRP) not enough; no Walmart/Target/PC MSRP restock Jul-Dec 7 2026; Dec 2026 Walmart Great Tusk/Iron Treads premium collection is a side product; theadventurecollectors (Dec 4) 'winding down'"
     },
     "SV03: Obsidian Flames": {
       "printStatus": "likely_out_of_print",
-      "verified": "2026-12-14",
+      "verified": "2026-12-21",
       "note": "last (small, 'final') distributor reprint Nov 2024-Mar 2025; rotated out of Standard Apr 2026; no 2026 MSRP retail restock (tcgdropradar Dec 2026 'out of print at most retailers'). Dec 9 2026 Pokemon Center queue: 'Obsidian Flames Booster + LEGO Venusaur/Charizard/Blastoise' bundle BUNDLE1248 (restockd; images show Phantasmal Flames, contents unclear) - add-on leftover-stock bundle, not a reprint"
     },
     "SV: Scarlet & Violet 151": {
       "printStatus": "likely_out_of_print",
-      "verified": "2026-12-14",
+      "verified": "2026-12-21",
       "note": "no English reprint announced and no MSRP ETB/bundle restock Jul-mid Nov 2026 (TCGinvest Sep 27; theadventurecollectors Nov 5 'probably winding down'); Oct 2026 Alakazam ex collection and Nov 8 2026 Sam's Club mini tins are side products; last PC 151 bundle drop Feb 2026. Draws reprint talk - watch it"
     },
     "SWSH: Crown Zenith": {
       "printStatus": "out_of_print",
-      "verified": "2026-12-14",
+      "verified": "2026-12-21",
       "note": "Sword & Shield era ended in 2023; no reprint (thecardshopfinder Nov 2026; TCGinvest Sep 2026: no S&S reprint since 2023); restockd Nov 15 2026 ETB blip with no retailer/price, not counted; tcgdropradar 'out of print at most retailers'"
     },
     "SWSH12: Silver Tempest": {
       "printStatus": "out_of_print",
-      "verified": "2026-12-14",
+      "verified": "2026-12-21",
       "note": "Sword & Shield era ended in 2023; no reprint (thecardshopfinder Nov 2026); last seen Target ETB restock ~Mar 2026 (old stock), nothing Jul-Nov 2026"
     },
     "SWSH11: Lost Origin": {
       "printStatus": "out_of_print",
-      "verified": "2026-12-14",
+      "verified": "2026-12-21",
       "note": "Sword & Shield era ended in 2023; no reprint; no dated 2026 retailer restock (jkindex Aug 2026 generic only)"
     },
     "Pokemon GO": {
       "printStatus": "out_of_print",
-      "verified": "2026-12-14",
+      "verified": "2026-12-21",
       "note": "Sword & Shield era ended in 2023; no reprint since"
     },
     "SWSH09: Brilliant Stars": {
       "printStatus": "out_of_print",
-      "verified": "2026-12-14",
+      "verified": "2026-12-21",
       "note": "Sword & Shield era ended in 2023; no reprint since"
     },
     "SWSH08: Fusion Strike": {
       "printStatus": "out_of_print",
-      "verified": "2026-12-14",
+      "verified": "2026-12-21",
       "note": "Sword & Shield era ended in 2023; no reprint since; no 2026 retailer restock found"
     }
   },
