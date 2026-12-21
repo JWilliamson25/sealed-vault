@@ -1293,6 +1293,30 @@
    ],
    "verified": "2026-12-08"
   },
+  "524061": {
+   "name": "Pikachu (Blue Border) — My First Battle",
+   "longLow": {
+    "price": 14.98,
+    "date": "2026-01-15"
+   },
+   "longHigh": {
+    "price": 38.92,
+    "date": "2026-11-15"
+   },
+   "psa9Sold": {
+    "price": 80.0,
+    "date": "2026-12-20"
+   },
+   "reprint": "risk",
+   "hype": "General Pikachu demand and blue-border novelty; spike Jan-Nov 2026 with no news found",
+   "note": "2026-12-21: Blue-border Pikachu (70 HP, Quick Attack/Electro Ball, Poke Ball stamp, no number) from My First Battle Pikachu deck; regular-border version is a different card (~$10-24). Low/high are tcgindex monthly values, not sales. No dated raw solds found; trackers disagree: PriceCharting $26.97 (Dec 17), pokemonpricetracker $37, pokeinvesting $20.95. PSA9 ~$79.72, PSA10 $3,150 (PriceCharting guide, thin). Pop not found. Mass-retail starter card.",
+   "sources": [
+    "https://www.pricecharting.com/console/pokemon-my-first-battle",
+    "https://tcgindex.io/pokemon/card/pokemon-my-first-battle-pikachu-blue-border-unconfirmed",
+    "https://bulbapedia.bulbagarden.net/wiki/Pikachu_(My_First_Battle)"
+   ],
+   "verified": "2026-12-20"
+  },
   "528230": {
    "name": "Umbreon (Obsidian Flames Stamped) — Miscellaneous Cards & Products 130/197",
    "dist": "mass_promo",
@@ -1306,13 +1330,23 @@
     "date": "2026-12-11"
    },
    "reprint": "same_art",
-   "hype": "Umbreon/Eeveelution demand (Prismatic Evolutions)",
-   "note": "2026-12-12: Europe store promo (Swiss shops Sep 2023; Toychamp NL/BE gift-with-purchase from 2023-10-30). No dated raw solds found. PSA9 $37@2026-08, PSA10 $79@2025-04. Sister GameStop-stamp raw ~$26 (Nov) -> ~$20 (Dec 2026). Art reprinted (stamp not).",
+   "hype": "Pokemon 30th anniversary Eevee/Umbreon focus (mostly Japanese products); nothing specific to this promo",
+   "note": "2026-12-21: Europe-exclusive store stamp. Low/high are TCGP market history (since 2025-11), not sales. No dated raw solds found; TCGP mkt $33.20 (+3.8%/30d). PSA10 last $79 (2025-04-20); PSA9 asks $39.99 (no sales). Pop not found. GameStop-stamp sister ~GBP16 (Dec 21) is a different card. Same art in base and GameStop/EB/Trick or Trade stamps.",
    "sources": [
     "https://www.pokeguardian.com/1424391_umbreon-espeon-store-promo-revealed-gamestop-best-buy-and-eb-games-exclusive-offer",
-    "https://www.pricecharting.com/game/pokemon-obsidian-flames/umbreon-reverse-holo-130"
+    "https://www.pricecharting.com/game/pokemon-obsidian-flames/umbreon-reverse-holo-130",
+    "https://thehobbybin.com/products/umbreon-obsidian-flames-stamped-130-miscellaneous-cards-products-obsidianflamesstamped",
+    "https://sportscardinvestor.com/cards/umbreon-pokemon/2023-scarlet-violet-obsidian-flames-reverse-holo-europe-exclusive-130-197/bgs-10-pristine"
    ],
-   "verified": "2026-12-11"
+   "verified": "2026-12-20",
+   "longLow": {
+    "price": 17.06,
+    "date": "2026-01-15"
+   },
+   "longHigh": {
+    "price": 39.3,
+    "date": "2026-08-15"
+   }
   },
   "565479": {
    "name": "Mew ex - 151/165 — Prize Pack Series Cards 151/165",
@@ -1329,22 +1363,24 @@
     "date": "2026-03-15"
    },
    "psa10Sold": {
-    "low": 399.0,
-    "high": 552.0,
-    "date": "2026-12-11"
+    "low": 248.0,
+    "high": 616.0,
+    "date": "2026-12-20"
    },
    "psa9Sold": {
     "price": 99.99,
-    "date": "2026-12-11"
+    "date": "2026-12-20"
    },
    "reprint": "same_art",
-   "hype": "Mew ex 151 chase/competitive; stamped Prize Pack spiked 2026-03",
-   "note": "2026-12-12: 151/165 is the Double Rare regular-art Mew ex (Prize Pack Series 5 stamp). No dated stamped solds retrieved; tcgindex NM month-ends Sep-Dec 2026 $43.18/$43.48/$41.74/$41.94. Plain 151 card ~$6 raw. Same art: plain 151, Ultra Ball League stamp.",
+   "hype": "30th Celebration set (Sep 2026) Mew cards and TCG Pocket Mew; nothing specific to this stamp",
+   "note": "2026-12-21: TCGP mkt $42.41 flat since Sep at 2y floor (thehobbybin); scrydex NM range $39.49-49.99; no dated raw solds found. PSA10 $529 (Dec 15), $616 (Dec 4), $247.55 (Nov 21); PSA9 $99.99 (Dec 2), $73.51 (Nov 15) (scrydex; stamp variant likely, not confirmed). TCGP history high $78.48 (2026-03-27). Pop not found.",
    "sources": [
     "https://tcgindex.io/pokemon/card/pokemon-prize-pack-series-cards-mew-ex-double-rare",
-    "https://rarepokemoncard.com/id/kartu/prize-pack-series-cards-mew-ex-151-165-holofoil"
+    "https://rarepokemoncard.com/id/kartu/prize-pack-series-cards-mew-ex-151-165-holofoil",
+    "https://scrydex.com/pokemon/cards/mew-ex/sv3pt5-151",
+    "https://thehobbybin.com/products/mew-ex-151-prize-pack-series-cards"
    ],
-   "verified": "2026-12-11"
+   "verified": "2026-12-20"
   },
   "593275": {
    "name": "Pikachu (Rain City Showcase) — Miscellaneous Cards & Products 062/193",
@@ -1399,6 +1435,40 @@
    "verified": "2026-12-19",
    "dist": "magazine"
   },
+  "610679": {
+   "name": "Umbreon (Master Ball Pattern) — SV: Prismatic Evolutions 059/131",
+   "longHigh": {
+    "price": 115.0,
+    "date": "2025-04-15"
+   },
+   "longLow": {
+    "price": 46.95,
+    "date": "2026-10-15"
+   },
+   "sold": {
+    "low": 48.48,
+    "high": 52.78,
+    "median": 50.3,
+    "date": "2026-12-20"
+   },
+   "psa10Sold": {
+    "low": 364.0,
+    "high": 565.0,
+    "date": "2026-12-20"
+   },
+   "psa9Sold": {
+    "price": 68.0,
+    "date": "2026-12-20"
+   },
+   "reprint": "risk",
+   "hype": "Umbreon top Eeveelution; Prismatic is 'the Umbreon set'; cooled from 2025 frenzy",
+   "note": "2026-12-21: PriceCharting Nov 23-Dec 17: 38 solds $32-80, median $53.06; TCGP NM 9 solds $48.48-52.78, median $50.30; latest $50 eBay Dec 17, $52.78 TCGP Dec 16. Flat $47-55 since Oct 9. $115 raw 2025-04-26, $85 2025-07, $66.73 2025-08 (sportscardinvestor); all-time ceiling not found. PSA10 $364-565 (Nov 27-Dec 19), $405 Dec 19. PSA9 $68 Dec 17. Pop not found. PE print waves continue.",
+   "sources": [
+    "https://pricecharting.com/game/pokemon-prismatic-evolutions/umbreon-master-ball-59",
+    "https://www.sportscardinvestor.com/cards/umbreon-pokemon/2025-scarlet-violet-prismatic-evolutions-master-ball-reverse-holo-059-131/raw-tcg-near-mint"
+   ],
+   "verified": "2026-12-20"
+  },
   "633040": {
    "name": "Team Rocket's Mewtwo ex - 240/182 — SV10: Destined Rivals 240/182",
    "sold": {
@@ -1443,6 +1513,38 @@
     "price": 100.0,
     "date": "2025-06-15"
    }
+  },
+  "676089": {
+   "name": "Pikachu ex - 277/217 — ME: Ascended Heroes 277/217",
+   "sold": {
+    "low": 182.0,
+    "high": 200.0,
+    "median": 190.0,
+    "date": "2026-12-20"
+   },
+   "psa10Sold": {
+    "low": 430.0,
+    "high": 457.0,
+    "date": "2026-12-20"
+   },
+   "psa9Sold": {
+    "price": 194.0,
+    "date": "2026-12-20"
+   },
+   "pop": {
+    "psa10": 6492,
+    "date": "2026-12-20",
+    "total": 11611
+   },
+   "reprint": "risk",
+   "hype": "Ascended Heroes chase cards falling since spring 2026 peak; attention on #276 Treekachu, not #277",
+   "note": "2026-12-21: raw solds $182.43 TCGP (~Dec 16), $190/$200 eBay (~Dec 13) (pokeinvest); dittobase avg TCGP $191, eBay $202 (Dec 19); PriceCharting $195 (Dec 20). ~$428 at Jan 2026 release, $327 TCGP Mar 2026 (Bleeding Cool); no dated ceiling sale. PSA10 median $455/28 sales, PriceCharting $430.50 (app's $608 looks stale). PSA9 median $193.75 = raw. Pop 6,492/11,611 (cardcodex, undated). Set in print.",
+   "sources": [
+    "https://www.pokeinvest.io/card/ascended-heroes/pikachu-ex-277",
+    "https://cardcodex.com/pokemon/mega-evolution/ascended-heroes/pikachu-ex-277-217-special-illustration-rare/?variant=holofoil",
+    "https://bleedingcool.com/games/pokemon-tcg-value-watch-ascended-heroes-in-march-2026"
+   ],
+   "verified": "2026-12-20"
   },
   "84192": {
    "name": "Charizard — Boundaries Crossed 20/149",
