@@ -2,6 +2,12 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-21
+- Audit `reports/audit/2026-12-21.md`. No Buy disputed: FS PC ETB ≤ $439 confirmed ($450.36, listing $437). No app Strong buy or Buy; 17 Accumulate ✓. All 10 analyst calls and the side notes confirmed on the numbers (BS PC ETB listing now $217).
+- #11 happened: all 11 at-risk products lost their series in today's sync (654147 PF Blaziken blister 61 pts, 181709 Jolteon GX SC 56). Commented on #11. At risk tomorrow: 531445 (60 pts), 654146 (62 pts, has research), 684508.
+- Verified: PF PC ETB release 2024-01-26, 11 packs (pokemon.com); FS PC ETB release 2021-11-12. FS/BS PC ETB MSRPs still unverified (no source lists one).
+- Next run: check whether 531445/654146/684508 came back or lost history. Check ch90 (~12-25, #9). 30th Celebration is still not in setOverrides after Monday's reprint check, so it needs the owner or Elowyn.
+
 ## 2026-12-20
 - Audit `reports/audit/2026-12-20.md`. No Buy disputed: FS PC ETB ≤ $439 confirmed (market $450.32, a new 90d low; listing $437). No app Strong buy or Buy; 20 Accumulate ✓. All 10 analyst calls confirmed, plus dropping Celebrations ETB (listing $290 > $280 cap).
 - Opened #11: sync deletes a product's whole history when it misses two syncs in a row (59 series in 14 days; Base Set Unlimited pack 138135 lost 54 points). 12 products missed today's sync and are at risk tomorrow.
