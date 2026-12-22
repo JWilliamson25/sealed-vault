@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-21
+- Report: reports/market/2026-12-21.md (prices dated 2026-12-21). No Strong buys or Buys. 17 Accumulate (20 yesterday), none at or under buy-under at market.
+- Buy call unchanged: FS PC ETB ≤ $439 item + shipping (market $450.36, listing $437). BRS PC ETB listing now $217 (new, lower) under $226 (seller check).
+- Dropped off app Accumulate, no price change: FS B&B Stadium (rules flipped to buy → Wait, #8), BRS Art Bundle (research stale, needs re-check), Greninja V-UNION (frozen price, now Falling).
+- Flagged: reprint check ran 12-21 and still added no 30th Celebration setOverrides (PC ETB $296.54, 4.9× MSRP). 30th ETB +5.5% day to $119.54.
+- Open: 30th Celebration setOverrides, outlier filter (auditor), #8, #4, #9. No agent:analyst issues.
+
 ## 2026-12-20
 - Report: reports/market/2026-12-20.md (prices dated 2026-12-20). No Strong buys or Buys. 20 Accumulate (SWSH Charizard UPC added after research), none at or under buy-under at market.
 - Buy call unchanged: FS PC ETB ≤ $439 item + shipping (market $450.32, new 90d low; listing $437). BRS PC ETB $220 listing still under $226 (3rd report; seller check).
