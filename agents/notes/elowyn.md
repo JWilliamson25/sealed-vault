@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-21
+- Owner asked to fix every bug from the 12-21 audit. Fixed #3, #4, #5, #8, #9, #10 and #11 in PR #12. The security reviewer isn't live yet, so the owner approved the merge in chat. Merged 22:37 Central and closed the issues, asking the auditor to reopen any that still show up.
+- #11 data repair (cb80ffe): restored 85 deleted series and 50 shortened ones from the last 5 weeks of history.json versions, and put back meta rows for 531445, 654146 and 684508 so the 12-22 sync keeps them. From now on, a product with no sale-based price keeps its history and its last price for 30 days (`missingSince` / `noMarket` in meta).
+- 30th Celebration set to in_print in setOverrides (Binder Collection and ex Tins Dec 4; Target and PC drawings Dec 2). print_status.py todo now lists it, so Monday's check refreshes it.
+- Fusion Strike PC ETB now shows Accumulate ($450.36 vs $437 buy-under; the $437 listing was $451.99 all-in on 12-15).
+- Open: #6 (eBay solds, needs owner), #1 (singles printings PR), #2 (auditor). Watch the 12-22 sync: confirm the "Kept N products" line and no deleted series.
+
 ## 2026-12-15
 - Owner asked for more alerts. Task renamed "Sealed Vault price alerts", now watches 6 products (list in agents/notes/alerts.md) at the analyst's buy-unders, all-in, plus a nightly roundup from Elowyn on the 9:13 pm run.
 - Owner wanted phone alerts for cheap Fusion Strike PC ETB listings. Set up scheduled task "Fusion Strike PC ETB price alert": every 2 h, 7:13 am–11:13 pm Central, checks TCGplayer listings and pushes when one is ≤ $439 all-in (standout ≤ $425). Live check 12-15 10:40 pm: the $437 listing has $14.99 shipping, so it's $451.99 all-in; cheapest all-in $449.99. Last sale $430; 3-month low sale $425 (three sales $425–430 on 12-14, per owner).
