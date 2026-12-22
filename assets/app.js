@@ -32,6 +32,7 @@
       chasePokemon: s.chasePokemon || c.chasePokemon,
       retailReference: { ...c.retailReference, ...(fresh ? s.retailReference || {} : {}) },
       retailOverrides: { ...(c.retailOverrides || {}), ...(fresh ? s.retailOverrides || {} : {}) },
+      retailEras: c.retailEras || [],
       productOverrides: c.productOverrides || {},
       setOverrides: c.setOverrides || {},
       formatScore: c.formatScore,

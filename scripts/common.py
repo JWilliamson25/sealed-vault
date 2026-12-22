@@ -115,6 +115,26 @@ def best_price(rows: list[dict]) -> dict | None:
     return best
 
 
+def sealed_price(rows: list[dict]) -> dict | None:
+    """Sealed price row from real sales only (#3): the highest marketPrice across sub-types.
+
+    TCGplayer leaves marketPrice empty when nothing has sold recently. The listing midpoint is not a
+    price anyone paid, so in that case there's no price today: returns {"price": None, ...} with the
+    listing figures kept for display, or None when there are no price rows at all."""
+    if not rows:
+        return None
+    best = None
+    for r in rows:
+        m = r.get("marketPrice")
+        if m is not None and (best is None or m > best["price"]):
+            best = {"price": round(float(m), 2), "market": m, "low": r.get("lowPrice"), "mid": r.get("midPrice"), "sub": r.get("subTypeName")}
+    if best:
+        return best
+    lows = [r["lowPrice"] for r in rows if r.get("lowPrice") is not None]
+    mids = [r["midPrice"] for r in rows if r.get("midPrice") is not None]
+    return {"price": None, "market": None, "low": min(lows) if lows else None, "mid": max(mids) if mids else None, "sub": None}
+
+
 # ------------------------------------------------------------------- sets ----
 
 SUBGROUP_SUFFIX = re.compile(

@@ -14,7 +14,7 @@ if (!E) { console.error("engine.js didn't expose its API"); process.exit(1); }
 const config = J("config.json", {});
 const reviews = J("data/reviews.json", { products: {} });
 const settings = {
-  chasePokemon: config.chasePokemon, retailReference: config.retailReference, retailOverrides: config.retailOverrides,
+  chasePokemon: config.chasePokemon, retailReference: config.retailReference, retailEras: config.retailEras || [], retailOverrides: config.retailOverrides,
   productOverrides: config.productOverrides, formatScore: config.formatScore, setOverrides: config.setOverrides || {},
   risk: "balanced", reviews: reviews.products || {},
 };

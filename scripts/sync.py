@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (  # noqa: E402
-    BASE, META_PATH, best_price, chase_score, classify_sealed, compact_history, day_index,
+    BASE, META_PATH, best_price, chase_score, classify_sealed, compact_history, day_index, index_to_date, sealed_price,
     http_get, is_single, load_config, load_history, parent_name, parse_ts, put_point, write_json,
 )
 from common import DATA, HISTORY_PATH  # noqa: E402
@@ -120,6 +120,7 @@ def main():
             else:
                 t = classify_sealed(p["name"])
                 if t and pgid == gid:  # sealed lives in the main group
+                    bp = sealed_price(by_pid.get(p["productId"], []))  # real sales only, no listing midpoint (#3)
                     sealed.append({
                         "id": p["productId"], "groupId": gid, "name": p["name"], "type": t,
                         "img": p.get("imageUrl"), "url": p.get("url"),
@@ -166,20 +167,44 @@ def main():
 
     # ---- history ----------------------------------------------------------------------
     history = load_history()
+    h = cfg["history"]
+    grace = h.get("missingGraceDays", 30)
     keep = set()
     for p in products_out:
         key = str(p["id"])
         put_point(history, key, today, p["price"])
         keep.add(key)
+    # Products with no sale-based price today (missing from the feed, or listed with no recent sales) keep
+    # their history and their last real price row for `grace` days after their last price (#11, #3). The sync
+    # used to keep a series only if the product was in yesterday's meta, so two misses in a row deleted it.
+    seen = {str(p["id"]) for p in products_out}
+    now_feed = {str(s["id"]): s for s in sealed}
+    carried = []
+    for op in old_meta.get("products", []):
+        key = str(op["id"])
+        pts = history["series"].get(key)
+        if key in seen or not pts or op.get("groupId") not in sets_out:
+            continue
+        last_day = max(d for d, _ in pts)
+        if today - last_day > grace:
+            continue
+        row = {k: v for k, v in op.items() if k not in ("missingSince", "noMarket")}
+        row["price"] = next(v for d, v in sorted(pts, reverse=True))  # last real price
+        feed = now_feed.get(key)
+        if feed and feed.get("price") is not None:
+            continue  # it has a real price today but fell under minSealedPrice: dropped on purpose
+        row["missingSince"] = op.get("missingSince") or index_to_date(last_day + 1).isoformat()
+        if feed:  # still listed, just nothing sold: show today's listings
+            row.update({"noMarket": True, "market": None, "low": feed.get("low"), "mid": feed.get("mid")})
+        carried.append(row)
+        keep.add(key)
+    products_out += carried
+    if carried:
+        print(f"Kept {len(carried)} products with no sale-based price today (history kept up to {grace} days)")
     for s in sets_out.values():
         key = f"set:{s['id']}"
         put_point(history, key, today, s["singlesIndex"])
         keep.add(key)
-    # keep series for products that dropped out temporarily (e.g. no sales today)
-    for key in history["series"]:
-        if key.isdigit() and any(str(p["id"]) == key for p in old_meta.get("products", [])):
-            keep.add(key)
-    h = cfg["history"]
     compact_history(history, today, h["dailyWindowDays"], h["olderBucketDays"], keep)
     history["lastDay"] = today
 
