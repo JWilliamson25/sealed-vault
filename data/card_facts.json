@@ -161,34 +161,34 @@
     "date": "2024-12-15"
    },
    "sold": {
-    "low": 46.5,
-    "high": 51.18,
-    "median": 49.98,
-    "date": "2026-12-12"
+    "low": 46.99,
+    "high": 52.17,
+    "median": 49.97,
+    "date": "2026-12-21"
    },
    "psa10Sold": {
     "low": 3800.0,
     "high": 8000.0,
-    "date": "2026-12-12"
+    "date": "2026-12-21"
    },
    "psa9Sold": {
-    "price": 499.0,
-    "date": "2026-12-12"
+    "price": 490.0,
+    "date": "2026-12-21"
    },
    "pop": {
     "psa10": 41,
-    "date": "2026-12-13",
-    "total": 802
+    "date": "2026-12-22",
+    "total": 816
    },
    "reprint": "none",
-   "hype": "Umbreon/Eeveelution demand since Prismatic Evolutions; 5.1% gem rate makes raw a grading lottery",
-   "note": "low derived from pokeprices.io +241.6%/2y; TCGP NM solds 11/1-11/23 46.50-51.18; broader raw median 32.62 (pokeinvest, 200 sales), lowest listing 28; PSA10 3,800 (May) to 8,000 (Oct 2026) verified; raw -13.7%/90d",
+   "hype": "Umbreon/Eeveelution demand",
+   "note": "2026-12-22: TCGP NM solds 12/1-12/22 $46.99-52.17 median ~$50, stable $47-52 since 11/01; broader raw medians lower ($32-38) include LP/MP. PSA9 median ~$487.50 (6 sales). 1y +74%. Ceiling not found.",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-promo/umbreon-gx-sm36",
     "https://www.pokeinvest.io/card/promo/umbreon-gx-sm36",
     "https://www.pokeprices.io/set/Promo/card/umbreon-gx-sm36"
    ],
-   "verified": "2026-12-12"
+   "verified": "2026-12-21"
   },
   "158738": {
    "name": "Umbreon - 64/116 — Deck Exclusives 064/116",
@@ -747,33 +747,43 @@
   "274470": {
    "name": "Mewtwo V (Alternate Full Art) — Pokemon GO 072/078",
    "sold": {
-    "low": 35.0,
-    "high": 70.0,
-    "median": 47.5,
-    "date": "2026-12-12"
+    "low": 44.38,
+    "high": 49.65,
+    "median": 47.25,
+    "date": "2026-12-21"
    },
    "psa10Sold": {
-    "low": 215.0,
-    "high": 300.0,
-    "date": "2026-12-12"
+    "low": 205.5,
+    "high": 289.99,
+    "date": "2026-12-21"
    },
    "psa9Sold": {
-    "price": 55.55,
-    "date": "2026-12-12"
+    "price": 57.0,
+    "date": "2026-12-21"
    },
    "pop": {
-    "psa10": 8577,
-    "date": "2026-12-13",
-    "total": 17865
+    "psa10": 8600,
+    "date": "2026-12-21",
+    "total": 17915
    },
    "reprint": "none",
-   "hype": "30th Celebration (Sep 2026) has new Mewtwo cards; no reprint of this art",
-   "note": "~40 raw solds 11/11-12/12 median ~47.5, TCGP NM 42-52; PSA10 30 sales 11/24-12/12 median ~249; PSA9 55.55-69.99 12/7-12/11; gem rate 48%",
+   "hype": "Mega Mewtwo X/Y ex in TCG Pocket (Oct 2026); Mewtwo in 30th Celebration set",
+   "note": "2026-12-22: TCGP NM solds 11/26-12/17 $44.38-49.65 median ~$47.25; 6-mo low $46.23 (11/30). Low derived from pokeprices 2y +140%. pokeprices 180d -19%, 1y +10%. Ceiling not found.",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-go/mewtwo-v-72",
-    "https://www.pokeinvest.io/card/go/mewtwo-v-72"
+    "https://www.pokeinvest.io/card/go/mewtwo-v-72",
+    "https://pokescope.app/card/pgo-72/",
+    "https://www.pokeprices.io/set/Go/card/mewtwo-v-72"
    ],
-   "verified": "2026-12-12"
+   "verified": "2026-12-21",
+   "longLow": {
+    "price": 20.0,
+    "date": "2024-12-15"
+   },
+   "longHigh": {
+    "price": 67.19,
+    "date": "2026-07-15"
+   }
   },
   "277011": {
    "name": "Mewtwo VSTAR (79) (Secret) — Pokemon GO 079/078",
@@ -1382,6 +1392,50 @@
    ],
    "verified": "2026-12-20"
   },
+  "590027": {
+   "name": "Pikachu ex - 238/191 — SV08: Surging Sparks 238/191",
+   "ceiling": {
+    "price": 487.11,
+    "date": "2024-12-15"
+   },
+   "longLow": {
+    "price": 204.1,
+    "date": "2026-11-15"
+   },
+   "longHigh": {
+    "price": 487.11,
+    "date": "2024-12-15"
+   },
+   "sold": {
+    "low": 178.0,
+    "high": 229.95,
+    "median": 207.0,
+    "date": "2026-12-21"
+   },
+   "psa10Sold": {
+    "low": 650.0,
+    "high": 725.0,
+    "date": "2026-12-21"
+   },
+   "psa9Sold": {
+    "price": 200.0,
+    "date": "2026-12-21"
+   },
+   "pop": {
+    "psa10": 11730,
+    "date": "2026-12-21",
+    "total": 33012
+   },
+   "reprint": "none",
+   "hype": "Pikachu 30th-anniversary demand; newer Ascended Heroes Pikachu SIR competes",
+   "note": "2026-12-22: ceiling is TCGP market value 12/17/24 (Bleeding Cool), not a sale. NM monthly (pokescope): Jun-26 ~$380, Aug ~$290-324, Oct ~$243-286, Nov ~$204-243, Dec ~$207-211. TCGP solds 11/24-12/18 $178-230 median ~$207. 180d -36%.",
+   "sources": [
+    "https://www.pricecharting.com/game/7800271",
+    "https://pokescope.app/card/sv8-238/",
+    "https://bleedingcool.com/games/pokemon-tcg-value-watch-surging-sparks-in-december-2024"
+   ],
+   "verified": "2026-12-21"
+  },
   "593275": {
    "name": "Pikachu (Rain City Showcase) — Miscellaneous Cards & Products 062/193",
    "dist": "event_promo",
@@ -1950,6 +2004,37 @@
     "https://www.pokeinvest.io/card/holon-phantoms/pikachu-reverse-holo-79"
    ],
    "verified": "2026-12-18"
+  },
+  "89643": {
+   "name": "Surfing Pikachu — WoTC Promo 28/53",
+   "longLow": {
+    "price": 12.0,
+    "date": "2024-12-15"
+   },
+   "sold": {
+    "low": 51.95,
+    "high": 59.98,
+    "median": 57.0,
+    "date": "2026-12-21"
+   },
+   "psa10Sold": {
+    "low": 1198.0,
+    "high": 1300.0,
+    "date": "2026-12-21"
+   },
+   "psa9Sold": {
+    "price": 175.0,
+    "date": "2026-12-21"
+   },
+   "reprint": "same_art",
+   "hype": "Pikachu / Pokemon 30th anniversary year",
+   "note": "2026-12-22: NM solds (pokeinvest TCGP) ~12/8-12/21 $51.95-59.98 median ~$57; eBay $58 12/20. Low derived from pokeprices 2y +296%. 30d -8.8%, 90d -5.9%. Same art reprinted Rising Rivals 2009 & Evolutions 2016. Pop unclear. Ceiling not found.",
+   "sources": [
+    "https://www.pokeinvest.io/card/promo/surfing-pikachu-28",
+    "https://www.pokeprices.io/set/Promo/card/surfing-pikachu-28",
+    "https://bulbapedia.bulbagarden.net/wiki/Surfing_Pikachu_(Wizards_Promo_28)"
+   ],
+   "verified": "2026-12-21"
   },
   "90148": {
    "name": "Umbreon (60) — Dark Explorers 60/108",
