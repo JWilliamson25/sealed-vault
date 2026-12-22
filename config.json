@@ -90,6 +90,62 @@
     "lot": null,
     "pack_other": null
   },
+  "retailEras": [
+    {
+      "_comment": "Standard MSRP by era, for products released before Temporal Forces (2024-03-22). Products from then on, and products with no release date, use retailReference (which also holds edits made in the app's Settings). A format missing from an era's table has no standard retail for that era: set it per product in productOverrides. Sources: SWSH booster display $143.64 (ICv2, Nov 2021); standard ETB $39.99 through Chilling Reign, $49.99 from Evolving Skies, XY/Sun & Moon $39.99 (Bill's Archive, which notes its older MSRPs are from memory). Pokemon Center ETB prices before Temporal Forces conflict between sources ($49.99 vs $59.99), so they're left out (#5)."
+    },
+    {
+      "from": "2023-03-31",
+      "until": "2024-03-22",
+      "label": "early Scarlet & Violet MSRP",
+      "prices": {
+        "booster_box": 161.64,
+        "etb": 49.99,
+        "booster_bundle": 26.94,
+        "blister3": 14.99,
+        "blister2": 9.99,
+        "mini_tin": 9.99,
+        "sleeved": 4.99,
+        "pack": 4.49
+      }
+    },
+    {
+      "from": "2021-08-27",
+      "until": "2023-03-31",
+      "label": "Sword & Shield MSRP (Evolving Skies on)",
+      "prices": {
+        "booster_box": 143.64,
+        "etb": 49.99,
+        "pack": 3.99
+      }
+    },
+    {
+      "from": "2020-02-07",
+      "until": "2021-08-27",
+      "label": "Sword & Shield MSRP (before Evolving Skies)",
+      "prices": {
+        "booster_box": 143.64,
+        "etb": 39.99,
+        "pack": 3.99
+      }
+    },
+    {
+      "from": "2014-02-05",
+      "until": "2020-02-07",
+      "label": "XY / Sun & Moon MSRP",
+      "prices": {
+        "booster_box": 143.64,
+        "etb": 39.99,
+        "pack": 3.99
+      }
+    },
+    {
+      "from": "1990-01-01",
+      "until": "2014-02-05",
+      "label": "before XY (no standard MSRP on file)",
+      "prices": {}
+    }
+  ],
   "retailOverrides": {},
   "formatScore": {
     "_comment": "0-10. How well this format has historically held and grown value as a long-term sealed hold. Cases, displays and lots use the score of what's inside.",
@@ -141,7 +197,9 @@
   },
   "history": {
     "dailyWindowDays": 120,
-    "olderBucketDays": 7
+    "olderBucketDays": 7,
+    "missingGraceDays": 30,
+    "_comment": "missingGraceDays: a product missing from TCGplayer's feed, or with no market price (no recent sales), keeps its history and its last real price in the app for this many days after its last price (#11, #3)."
   },
   "productOverrides": {
     "_comment": "Per TCGplayer product id: retail (MSRP), release (YYYY-MM-DD) and a note on where it came from. Use this for collection boxes, UPCs and anything in the Miscellaneous group.",
@@ -273,6 +331,26 @@
       "retail": 14.99,
       "release": "2025-01-17",
       "note": "Prismatic Evolutions Poster Collection. $14.99 MSRP."
+    },
+    "650799": {
+      "retail": 69.99,
+      "release": "2025-09-26",
+      "note": "Prismatic Evolutions Premium Figure Collection: released Sep 26 2025 at $69.99 (ICv2). Added for #5."
+    },
+    "247666": {
+      "retail": 59.99,
+      "release": "2021-11-26",
+      "note": "Fusion Strike Build & Battle Stadium: $59.99, tentative release Nov 26 2021 (Nintendo Wire, Oct 29 2021). Added for #5."
+    },
+    "282401": {
+      "retail": 119.99,
+      "release": "2022-10-28",
+      "note": "Sword & Shield Ultra-Premium Collection: Charizard: released Oct 28 2022 at $119.99 (PokeGuardian, PokeBeach). Added for #5."
+    },
+    "256139": {
+      "retail": 59.99,
+      "release": "2022-03-11",
+      "note": "Brilliant Stars Build & Battle Stadium: released Mar 11 2022 at $59.99 (ICv2, Nov 2021). Added for #5."
     }
   },
   "setOverrides": {

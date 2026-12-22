@@ -6,7 +6,7 @@ still being printed. Nothing in the price data can tell that, so a scheduled Cla
 searches reprint and restock news each week and records the result with this script.
 
   python scripts/print_status.py todo
-      Every tracked set old enough for print status to matter (9 months to 5 years),
+      Every tracked set old enough for print status to matter (9 months to 5 years), plus any set that already has a status
       with its current status, when it was last checked, and whether it's stale.
 
   python scripts/print_status.py set "SV10: Destined Rivals" in_print "ETB reprint on shelves; ..."
@@ -47,6 +47,7 @@ def today():
 
 def tracked_sets():
     meta = json.loads(META.read_text())
+    overridden = set(load_config().get("setOverrides", {}))
     counts = {}
     for p in meta["products"]:
         counts[p["groupId"]] = counts.get(p["groupId"], 0) + 1
@@ -56,7 +57,9 @@ def tracked_sets():
         if not rel or not counts.get(s["id"]) or CATCHALL.search(s["name"]):
             continue
         age = (today() - datetime.date.fromisoformat(rel)).days / 30.44
-        if 9 <= age < 60:
+        # Also any set that already has a status, however young: an "in_print" entry goes stale after
+        # STALE_DAYS like any other, so the weekly check has to see it to refresh it.
+        if 9 <= age < 60 or s["name"] in overridden or str(s["id"]) in overridden:
             out.append({"name": s["name"], "id": s["id"], "release": rel, "ageMonths": round(age, 1), "products": counts[s["id"]]})
     return sorted(out, key=lambda x: x["release"], reverse=True)
 

@@ -26,6 +26,11 @@
  *     (config.json → setOverrides) stay in the print-run phase; second-year sets nobody has confirmed
  *     out of print get no out-of-print bonus, no Strong buy, and no buy at all above 2× retail.
  *  G. A slow drift down is not a floor: no Strong buy while 30d and 90d are both falling.
+ *  H. One-day blips are not prices: a point that jumps 25%+ away from both neighbours (which agree
+ *     within 10%, no more than 4 days apart) is ignored (#10).
+ *  I. A frozen price is not a floor: when TCGplayer's market price hasn't moved for FROZEN_DAYS days,
+ *     nothing has sold, so there's no buy call on it (#4).
+ *  J. MSRP depends on the era: older products use config.json → retailEras by release date (#5).
  *
  * Everything here is transparent heuristics, not financial advice.
  */
@@ -41,6 +46,9 @@
   // Print status is re-checked weekly by a scheduled task (scripts/print_status.py). Past this age an
   // "out of print" call no longer earns its bonus; "in print" stays in force (the cautious direction).
   const PRINT_STALE_DAYS = 30;
+  // A market price that hasn't changed for this many days means no sales: no buy call on it (#4).
+  const FROZEN_DAYS = 10;
+  const MISSING_GRACE_NOTE = "up to 30 days"; // scripts/sync.py → config.json history.missingGraceDays
 
   const TYPE_LABEL = {
     booster_box: "Booster Box", case: "Sealed Case", display: "Display (multi-unit)", lot: "Bundle / lot",
@@ -134,23 +142,48 @@
   }
 
   /* ----------------------------------------------------------- stats ---- */
+  /** Drop one-day blips (#10): a point 25%+ below or 33%+ above the day before, while the day after is
+   *  back within 10% of the day before, both neighbours no more than 4 days away. The last point is kept. */
+  function dropBlips(pts) {
+    if (pts.length < 3) return { pts, dropped: 0 };
+    const keep = [pts[0]];
+    let dropped = 0;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const [d0, a] = pts[i - 1], [d, p] = pts[i], [d1, b] = pts[i + 1];
+      const close = d - d0 <= 4 && d1 - d <= 4 && a > 0 && Math.abs(b / a - 1) <= 0.1;
+      if (close && (p < a * 0.75 || p > a * 1.33)) { dropped++; continue; }
+      keep.push(pts[i]);
+    }
+    keep.push(pts[pts.length - 1]);
+    return { pts: keep, dropped };
+  }
+
   function seriesStats(series, lastDay) {
     if (!series || !series.length) return { n: 0, spanDays: 0 };
-    const pts = series.slice().sort((a, b) => a[0] - b[0]);
+    const cleaned = dropBlips(series.slice().sort((a, b) => a[0] - b[0]));
+    const pts = cleaned.pts;
     const end = lastDay ?? pts[pts.length - 1][0];
-    const valueAt = (day) => {
-      // last point at or before `day` (within 21 days), else null
+    const valueAt = (day, ahead = 0) => {
+      // last point at or before `day` (within 21 days); failing that, the first point up to `ahead` days after it
       let v = null;
       for (const [d, p] of pts) { if (d <= day) v = d >= day - 21 ? p : null; else break; }
+      // (only across a gap in the history: a product whose prices start after `day` can't show that change yet)
+      if (v == null && ahead > 0 && pts[0][0] < day) { const nx = pts.find(([d]) => d > day && d <= day + ahead); if (nx) v = nx[1]; }
       return v;
     };
     const cur = pts[pts.length - 1][1];
-    const ch = (days) => { const v = valueAt(end - days); return v ? (cur / v - 1) * 100 : null; };
+    // Look up to a quarter of the window (max 21 days) past the start date when no earlier point exists, so a
+    // gap in the history (sparse snapshots before mid-October) doesn't switch the 90-day checks off (#9).
+    const ch = (days) => { const v = valueAt(end - days, Math.min(21, Math.floor(days / 4))); return v ? (cur / v - 1) * 100 : null; };
+    // How long the price has sat at exactly today's value: TCGplayer's market price only moves on a sale (#4).
+    let flatFrom = pts[pts.length - 1][0];
+    for (let i = pts.length - 2; i >= 0 && pts[i][1] === cur; i--) flatFrom = pts[i][0];
     const win = (days) => pts.filter(([d]) => d >= end - days).map(([, p]) => p);
     const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
     const w90 = win(90), w180 = win(180), w365 = win(365);
     return {
       n: pts.length, spanDays: end - pts[0][0], staleDays: end - pts[pts.length - 1][0], cur,
+      flatDays: pts[pts.length - 1][0] - flatFrom, blips: cleaned.dropped,
       recentN: pts.filter(([d]) => d > end - MIN_HIST_DAYS).length,
       ch7: ch(7), ch14: ch(14), ch30: ch(30), ch90: ch(90), ch365: ch(365),
       low14: win(14).length ? Math.min(...win(14)) : null,
@@ -233,10 +266,17 @@
       const enoughHist = st.recentN >= MIN_HIST_POINTS && st.spanDays >= MIN_HIST_DAYS && st.staleDays <= 21 && st.ma90 != null && st.low90 != null;
 
       /* --- retail: per product, else a fixed-MSRP format default (never for catch-all multi-era groups' odd formats) */
-      let retail = null, retailSrc = "none";
+      let retail = null, retailSrc = "none", retailEra = null;
       if (ov.retail != null) { retail = ov.retail; retailSrc = "product"; }
       else if (settings.retailOverrides?.[p.id] != null) { retail = settings.retailOverrides[p.id]; retailSrc = "product"; }
-      else if (settings.retailReference?.[type] != null) { retail = settings.retailReference[type]; retailSrc = "format"; }
+      else {
+        // Standard MSRP for the format, from the price table of the product's era (#5). retailReference is the
+        // current era (and holds the owner's edits); retailEras covers older products by release date.
+        const rel = ov.release || set.release || null;
+        const era = rel ? (settings.retailEras || []).find((e) => rel >= e.from && (!e.until || rel < e.until)) : null;
+        const table = era ? era.prices || {} : settings.retailReference || {};
+        if (table[type] != null) { retail = table[type]; retailSrc = "format"; retailEra = era ? era.label : null; }
+      }
       const mult = retail ? price / retail : null;
 
       /* --- release & phase: from the product override, else the set (only if it's a real set) */
@@ -349,7 +389,7 @@
         { k: "history", ok: enoughHist, label: enoughHist ? `${st.recentN} daily prices in the last ${MIN_HIST_DAYS} days` : `Only ${st.recentN} daily price${st.recentN === 1 ? "" : "s"} in the last ${MIN_HIST_DAYS} days (needs ${MIN_HIST_POINTS})${st.n > st.recentN ? `, plus ${st.n - st.recentN} older snapshot${st.n - st.recentN === 1 ? "" : "s"}` : ""}` },
         { k: "print", ok: !printUnverified && !printStale, label: printStatus ? `${{ in_print: "Still being printed", out_of_print: "Out of print", likely_out_of_print: "Likely out of print (inferred)" }[printStatus]} (${printChecked ? "checked " + printChecked : "no check date"}${printStale ? ` — stale, over ${PRINT_STALE_DAYS} days old; re-check for reprints` : ""})` : printUnverified ? "Print status unverified — it may still be reprinting" : "Print status not needed at this age" },
         { k: "release", ok: phase !== "unknown", label: phase !== "unknown" ? `Release date ${release}${ov.release ? " (set for this product)" : ""}` : "Release date unknown" },
-        { k: "retail", ok: retailSrc !== "none", label: retailSrc === "product" ? `Retail ${fmt$(retail)} (set for this product)` : retailSrc === "format" ? `Retail ${fmt$(retail)} (standard ${TYPE_LABEL[type] || type} MSRP)` : "No retail price on file" },
+        { k: "retail", ok: retailSrc !== "none", label: retailSrc === "product" ? `Retail ${fmt$(retail)} (set for this product)` : retailSrc === "format" ? `Retail ${fmt$(retail)} (standard ${TYPE_LABEL[type] || type} MSRP${retailEra ? `, ${retailEra}` : ""})` : "No retail price on file" },
         { k: "chase", ok: chaseSrc === "set", label: chaseSrc === "set" ? `Chase cards from ${set.name}` : chaseSrc === "linked" ? `Chase cards borrowed from ${chaseInfo.linkedSet} (named in the product)` : chaseSrc === "name" ? `No set chase cards — scored only on ${chaseInfo.pokemon} being on the box` : "Can't tie this product to any chase cards" },
       ];
       const misses = checks.filter((c) => !c.ok).map((c) => c.k);
@@ -389,6 +429,12 @@
         if (st.low14 != null) target = Math.min(target, Math.round(st.low14 * 0.95 * 100) / 100);
         downgraded.push(`Still finding a floor (${fmtPct(ch30)} in 30 days, ${fmtPct(st.ch14)} in 14${newLow ? ", with a new low in the last two weeks" : ""}). Buy-under lowered to ${fmt$(target)}, about 5% under its latest low. It becomes a buy once the price holds for two weeks without a new low.`);
       }
+      // Frozen price (#4): no sales for FROZEN_DAYS days means today's "market price" is an old sale, not a floor.
+      const frozen = st.flatDays != null && st.flatDays >= FROZEN_DAYS;
+      if (BUYISH.includes(signal) && frozen) {
+        signal = "wait";
+        downgraded.push(`No recent sales — TCGplayer's market price has been stuck at ${fmt$(price)} for ${st.flatDays} days, so it isn't a real current price. No buy call until it trades again.`);
+      }
       // Freshness: today's prices, and this product priced in the last two days.
       const priceAgeDays = Math.floor((Date.now() - nowMs) / DAY);
       if (BUYISH.includes(signal) && (priceAgeDays > 2 || st.staleDays > 2)) {
@@ -413,7 +459,14 @@
           downgraded.push(`Research check ${rev.reviewedAt.slice(0, 10)}: ${rev.verdict === "skip" ? "skip" : "wait"} — ${rev.summary}`);
         } else {
           if (rev.maxPrice && rev.maxPrice < target) target = rev.maxPrice;
-          if (price > target * (signal === "accumulate" ? 1.12 : 1.0)) { signal = "wait"; downgraded.push(`Research check ${rev.reviewedAt.slice(0, 10)} would pay at most ${fmt$(rev.maxPrice)} — wait for that price.`); }
+          // Over the buy-under: within 12% it's an Accumulate (the same band an accumulate call gets), beyond that Wait.
+          // A Buy must never end up with a weaker label than an Accumulate at the same distance from target (#8).
+          if (price > target * 1.12) { signal = "wait"; downgraded.push(`Research check ${rev.reviewedAt.slice(0, 10)} would pay at most ${fmt$(rev.maxPrice ?? target)} — wait for that price.`); }
+          else if (price > target) {
+            const was = signal;
+            signal = "accumulate";
+            downgraded.push(`Research check ${rev.reviewedAt.slice(0, 10)}: ${rev.verdict === "lower" ? "buy" : "agrees"}, but today's ${fmt$(price)} is ${fmtPct((price / target - 1) * 100)} over the ${fmt$(target)} buy-under${was !== "accumulate" ? " — Accumulate until it's at or under that price" : ""}${p.low && p.low <= target ? `; a listing from ${fmt$(p.low)} is at or under it (check shipping and the seller)` : ""}. ${rev.summary}`);
+          }
           else {
             if (rev.verdict === "lower" && signal === "strong_buy") signal = "buy";
             downgraded.push(`Research check ${rev.reviewedAt.slice(0, 10)}: ${rev.verdict === "lower" ? `buy, but only up to ${fmt$(rev.maxPrice)}` : "agrees"} — ${rev.summary}`);
@@ -465,11 +518,13 @@
       reasons.push(...downgraded);
       if (confidence === "low" && target != null) reasons.push("Thin data so far — treat this call as provisional.");
       if (capped) reasons.push(`Buy-under capped at ${fmt$(target)}: no more than 3% over its 30-day low (${fmt$(st.low30)}).`);
+      if (st.blips) reasons.push(`Ignored ${st.blips} one-day price blip${st.blips === 1 ? "" : "s"} in its history (a single day 25%+ off both neighbours).`);
+      if (p.missingSince) reasons.push(`No TCGplayer market price since ${p.missingSince}${p.noMarket ? " (listed, but nothing has sold)" : " (dropped out of TCGplayer's feed)"} — showing the last real price; its history is kept for ${MISSING_GRACE_NOTE}.`);
       if (listedLow) reasons.push(`Listed from ${fmt$(listedLow)} on TCGplayer, well under the ${fmt$(price)} market price — check the condition and seller; the market figure may be running high.`);
 
       const pick = (re) => reasons.find((x) => re.test(x));
       const headline = (signal === "no_call" ? pick(/^No buy-under price/) : null) ||
-        pick(/^(Research check|Still finding a floor|Passes the rules|The last research check|Prices are|This product hasn't had a price)/) ||
+        pick(/^(Research check|No recent sales|Still finding a floor|Passes the rules|The last research check|Prices are|This product hasn't had a price)/) ||
         pick(/print status unverified — not a buy/) ||
         pick(/^(Up |Down |Fell |A [-+]|Chase singles|Steady climb|Drifting down)/) || pick(/retail —|release premium/) ||
         (chase < 30 && chaseSrc === "set" ? pick(/Chase score under/) : null) || reasons[1] || reasons[0];
@@ -477,7 +532,7 @@
       out.push({
         ...p, type, set, release, releaseSrc: ov.release ? "product" : release ? "set" : "none", printStatus, printNote, printChecked, printStale, printUnverified,
         ageMonths, chaseInfo, chaseSrc, headline, retail, retailSrc, mult, stats: st, phase, target, targetWhy,
-        value, lifecycle, format, momentum, chase, score, quality, signal, confidence, checks, flags, reasons, review, listedLow, ruleSignal, ruleTarget,
+        value, lifecycle, format, momentum, chase, score, quality, signal, confidence, checks, flags, reasons, review, listedLow, ruleSignal, ruleTarget, retailEra, frozen,
         gap: target != null ? (price / target - 1) * 100 : null,
       });
     }
@@ -523,5 +578,5 @@
     ].join("\n");
   }
 
-  global.Engine = { analyse, chaseScore, seriesStats, historyDays, claudePrompt, refineType, TYPE_LABEL, PHASES, SIGNALS, CONFIDENCE, MIN_HIST_DAYS, MIN_HIST_POINTS, PRINT_STALE_DAYS, dayToDate, dateToDay, fmt$, fmtPct };
+  global.Engine = { analyse, chaseScore, seriesStats, historyDays, claudePrompt, refineType, TYPE_LABEL, PHASES, SIGNALS, CONFIDENCE, MIN_HIST_DAYS, MIN_HIST_POINTS, PRINT_STALE_DAYS, FROZEN_DAYS, dayToDate, dateToDay, fmt$, fmtPct };
 })(window);

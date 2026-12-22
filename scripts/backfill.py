@@ -38,7 +38,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (  # noqa: E402
-    BASE, DATA, HISTORY_PATH, META_PATH, USER_AGENT, best_price, compact_history, day_index,
+    BASE, DATA, HISTORY_PATH, META_PATH, USER_AGENT, best_price, compact_history, day_index, sealed_price,
     load_config, load_history, write_json,
 )
 
@@ -179,8 +179,8 @@ def main():
         day = day_index(d)
         got = 0
         for pid in wanted_products:
-            bp = best_price(rows_by_pid.get(pid, []))
-            if bp:
+            bp = sealed_price(rows_by_pid.get(pid, []))  # sales only, never the listing midpoint (#3)
+            if bp and bp["price"] is not None:
                 s = history["series"].setdefault(str(pid), [])
                 if not any(p[0] == day for p in s):
                     s.append([day, bp["price"]])
