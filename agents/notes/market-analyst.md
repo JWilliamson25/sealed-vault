@@ -2,6 +2,14 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-22
+- Report: reports/market/2026-12-22.md (prices dated 2026-12-22). First run on the PR #12 engine fixes. No Strong buys or Buys. 33 Accumulate (17 yesterday), none at or under buy-under at market.
+- New buy call: ES ETB [Flareon/Jolteon/Umbreon/Leafeon] (242434) ≤ $490 all-in. The $469.99 listing is under cap (market $505.53, 90d low). Needs a seller check.
+- Corrections: the FS PC ETB $437 listing is $451.99 all-in ($14.99 shipping, per Elowyn 12-15), so it does not fit $439. The BRS PC ETB $217 listing is gone (lowest $235).
+- Confirmed fixed: 30th Celebration setOverrides, ch90, 30th ETB low90 outlier, frozen-price Accumulates.
+- New flags: the #8 fix puts 5 in-print PE/DR products on Accumulate. Phantasmal Flames `likely_out_of_print` looks premature. ES BB research is stale (app shows review).
+- Open: #2 (auditor), #6 (owner), #1. No agent:analyst issues.
+
 ## 2026-12-21
 - Report: reports/market/2026-12-21.md (prices dated 2026-12-21). No Strong buys or Buys. 17 Accumulate (20 yesterday), none at or under buy-under at market.
 - Buy call unchanged: FS PC ETB ≤ $439 item + shipping (market $450.36, listing $437). BRS PC ETB listing now $217 (new, lower) under $226 (seller check).
