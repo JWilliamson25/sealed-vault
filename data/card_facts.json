@@ -475,6 +475,37 @@
    ],
    "verified": "2026-12-10"
   },
+  "226431": {
+   "name": "Pikachu V (Full Art) — SWSH04: Vivid Voltage 170/185",
+   "sold": {
+    "low": 25.0,
+    "high": 49.0,
+    "median": 38.0,
+    "date": "2026-12-22"
+   },
+   "psa10Sold": {
+    "low": 150.0,
+    "high": 249.0,
+    "date": "2026-12-22"
+   },
+   "psa9Sold": {
+    "price": 54.0,
+    "date": "2026-12-22"
+   },
+   "pop": {
+    "psa10": 3695,
+    "date": "2026-12-23",
+    "total": 6424
+   },
+   "reprint": "none",
+   "hype": "30th anniversary year: 30th Celebration set has a Pikachu in every pack and 30 Pikachu Rares (more Pikachu supply competing)",
+   "note": "$11.55 in Dec 2023 (bleedingcool). Dec 1-20 raw solds median ~$38, TCGplayer NM median $37.28. Not in the 30th Celebration Classic Collection. Ceiling and 2-yr low/high not verified.",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-vivid-voltage/pikachu-v-170",
+    "https://scrydex.com/pokemon/cards/pikachu-v/swsh4-170"
+   ],
+   "verified": "2026-12-22"
+  },
   "232496": {
    "name": "Charizard VMAX — Shining Fates: Shiny Vault SV107/SV122",
    "sold": {
@@ -505,6 +536,46 @@
     "https://www.pokeinvest.io/card/shining-fates/charizard-vmax-sv107"
    ],
    "verified": "2026-12-08"
+  },
+  "246722": {
+   "name": "Umbreon VMAX (Secret) — SWSH07: Evolving Skies 214/203",
+   "longLow": {
+    "price": 51.01,
+    "date": "2025-02-15"
+   },
+   "longHigh": {
+    "price": 85.05,
+    "date": "2026-09-15"
+   },
+   "sold": {
+    "low": 50.0,
+    "high": 90.0,
+    "median": 70.0,
+    "date": "2026-12-22"
+   },
+   "psa10Sold": {
+    "low": 158.0,
+    "high": 275.0,
+    "date": "2026-12-22"
+   },
+   "psa9Sold": {
+    "price": 74.0,
+    "date": "2026-12-22"
+   },
+   "pop": {
+    "psa10": 4390,
+    "date": "2026-12-23",
+    "total": 6002
+   },
+   "reprint": "none",
+   "hype": "30th Celebration (Sep 2026) Espeon/Umbreon theme and Umbreon ex Battle Deck; Umbreon a top chase",
+   "note": "Flat ~$51-53 through 2025, peaked $84-85 Aug-Sep 2026, sliding since. Dec 1-21 TCGplayer NM median ~$75, eBay mostly $50-75. Gem rate ~73%. Not in 30th Celebration Classic Collection. Ceiling not verified (highest seen $100.25 single sale 2026-10).",
+   "sources": [
+    "https://www.pricecharting.com/game/2513023",
+    "https://pokescope.app/card/swsh7-214/",
+    "https://bleedingcool.com/games/pokemon-tcg-value-watch-evolving-skies-in-february-2025"
+   ],
+   "verified": "2026-12-22"
   },
   "250295": {
    "name": "Mew (Secret) — Celebrations 025/025",
@@ -788,64 +859,66 @@
   "277011": {
    "name": "Mewtwo VSTAR (79) (Secret) — Pokemon GO 079/078",
    "sold": {
-    "low": 28.07,
+    "low": 42.63,
     "high": 60.0,
-    "median": 44.0,
-    "date": "2026-12-13"
+    "median": 45.0,
+    "date": "2026-12-22"
    },
    "psa10Sold": {
-    "low": 125.55,
-    "high": 175.0,
-    "date": "2026-12-13"
+    "low": 132.5,
+    "high": 200.01,
+    "date": "2026-12-22"
    },
    "psa9Sold": {
-    "price": 75.0,
-    "date": "2026-12-13"
+    "price": 70.0,
+    "date": "2026-12-22"
    },
    "pop": {
-    "psa10": 3850,
-    "date": "2026-12-13",
-    "total": 6680
+    "psa10": 3857,
+    "date": "2026-12-23",
+    "total": 6691
    },
    "reprint": "none",
-   "hype": "Mewtwo and Mega Mewtwo X/Y in Pokemon Legends: Z-A; no English Mega Mewtwo ex card confirmed",
-   "note": "$27.35@2024-01 (bleedingcool). Raw solds 11/22-12/06 (30, excl. $16.50/$18.50 outliers); TCGplayer-only median $43.01; pokeinvest median $42.78/200 sales. Art shared with 031/086 in-set; Japanese VSTAR Universe 051 reprint only; no English reprint. All-time high and 2-yr low/high not verified.",
+   "hype": "General Mewtwo interest around the 30th anniversary; nothing card-specific",
+   "note": "2026-12-23 recheck: raw NM solds 12/12-12/22 (PriceCharting, pokeinvest) median ~$45; pokeinvest 74d median $43. Ceiling and 2-yr low/high still not verified (PriceCharting chart not readable).",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-go/mewtwo-vstar-79",
-    "https://cardcodex.com/pokemon/sword-shield/pokemon-go/mewtwo-vstar-79-78-rare-rainbow/"
+    "https://cardcodex.com/pokemon/sword-shield/pokemon-go/mewtwo-vstar-79-78-rare-rainbow/",
+    "https://www.pokeinvest.io/card/14483"
    ],
-   "verified": "2026-12-13"
+   "verified": "2026-12-22"
   },
   "277024": {
    "name": "Mewtwo VSTAR (86) (Secret) — Pokemon GO 086/078",
    "sold": {
-    "low": 24.99,
-    "high": 40.49,
+    "low": 20.8,
+    "high": 42.08,
     "median": 30.8,
-    "date": "2026-12-13"
+    "date": "2026-12-22"
    },
    "psa10Sold": {
-    "low": 127.03,
-    "high": 229.99,
-    "date": "2026-12-13"
+    "low": 127.0,
+    "high": 219.99,
+    "date": "2026-12-22"
    },
    "psa9Sold": {
-    "price": 54.99,
-    "date": "2026-12-13"
+    "price": 47.0,
+    "date": "2026-12-22"
    },
    "pop": {
-    "psa10": 3149,
-    "date": "2026-12-13",
-    "total": 5991
+    "psa10": 3164,
+    "date": "2026-12-23",
+    "total": 6014
    },
    "reprint": "none",
    "hype": "Mewtwo and Mega Mewtwo X/Y in Pokemon Legends: Z-A; no English Mega Mewtwo ex card confirmed",
-   "note": "$14.21@2024-01 (bleedingcool). tcgwatchtower $34.47 (11/04) -> $32.10 (12/04), -7%. Last week solds mostly $25-31; TCGplayer $24.99 (12/07), $28.99 (12/06). Art shared with 031/079 in-set; no English reprint. All-time high and 2-yr low/high not verified.",
+   "note": "2026-12-23 recheck: eBay raw 12/07-12/21 median $30.80, several at $20-26; TCGplayer NM 12/01-12/17 $24.99-39.80. Highest raw seen $48 (2026-10-24, not all-time). Ceiling and 2-yr range not verified.",
    "sources": [
     "https://pricecharting.com/game/pokemon-go/mewtwo-vstar-86",
-    "https://tcgwatchtower.com/pokemon/sets/sword-shield/pokemon-go/cards/mewtwo-vstar-086"
+    "https://tcgwatchtower.com/pokemon/sets/sword-shield/pokemon-go/cards/mewtwo-vstar-086",
+    "https://www.pokeinvest.io/card/14484"
    ],
-   "verified": "2026-12-13"
+   "verified": "2026-12-22"
   },
   "284258": {
    "name": "Pikachu — SWSH11: Lost Origin Trainer Gallery TG05/TG30",
