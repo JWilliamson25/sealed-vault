@@ -2,6 +2,12 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-22
+- Audit `reports/audit/2026-12-22.md`, the first run on the PR #12 fixes. No Buy disputed: ES ETB [Flareon/Jolteon/Umbreon/Leafeon] ≤ $490 all-in confirmed ($505.53, listing $469.99, research 12-18). Caveat: eBay solds were $425–470, so the listing is fair, not cheap. FS PC ETB $437 + $14.99 = $451.99 > $439 ✓. 33 Accumulate ✓. All numbers match my recompute.
+- PR #12 checks: #11 ✓ (at-risk series kept, lost ones restored), #9 ✓ (ch90 981/1486), #10 ✓ (30th ETB low90 $98.92), #4 ✓ (no Accumulate frozen ≥ 10d).
+- Opened #13 (181 carried "last real prices" are old listing midpoints), #14 (add-ons still get set release date / no MSRP; Blooming Waters is really 2025-02-07 $59.99, Arceus VSTAR PC 2022-09-30) and #15 (in-print with no retail → 90d-low target; 5 PE/DR Accumulates). Commented on #2.
+- Next run: re-check ES ETB listing and ES BB research refresh. Watch whether #13–15 get picked up. Still unverified MSRPs: ES ETB ($49.99 era rule), SS/FS/BS PC ETB.
+
 ## 2026-12-21
 - Audit `reports/audit/2026-12-21.md`. No Buy disputed: FS PC ETB ≤ $439 confirmed ($450.36, listing $437). No app Strong buy or Buy; 17 Accumulate ✓. All 10 analyst calls and the side notes confirmed on the numbers (BS PC ETB listing now $217).
 - #11 happened: all 11 at-risk products lost their series in today's sync (654147 PF Blaziken blister 61 pts, 181709 Jolteon GX SC 56). Commented on #11. At risk tomorrow: 531445 (60 pts), 654146 (62 pts, has research), 684508.
