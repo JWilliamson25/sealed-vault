@@ -475,6 +475,37 @@
    ],
    "verified": "2026-12-10"
   },
+  "223078": {
+   "name": "Charizard V (Secret) — Champion's Path 79/73",
+   "sold": {
+    "low": 155.0,
+    "high": 255.0,
+    "median": 215.0,
+    "date": "2026-12-23"
+   },
+   "psa10Sold": {
+    "low": 311.0,
+    "high": 450.0,
+    "date": "2026-12-23"
+   },
+   "psa9Sold": {
+    "price": 173.5,
+    "date": "2026-12-23"
+   },
+   "pop": {
+    "psa10": 18701,
+    "date": "2026-12-24",
+    "total": 29757
+   },
+   "reprint": "none",
+   "hype": "Same Charizard attention (Mega Charizard ex, 30th-anniversary reprints); nothing card-specific",
+   "note": "Shiny full-art secret Charizard V. Ceiling and 2-yr low/high not found; pokemonwizard shows -57.7% since release. TCGplayer NM solds 2026-12-07..12-22 tight $214-224 (one $255 12-14); eBay $35-145 outliers excluded. Non-shiny same-pose art is the SWSH050 promo; no English same-art reprint.",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-champion's-path/charizard-v-79",
+    "https://www.pokeinvest.io/card/champions-path/charizard-v-79"
+   ],
+   "verified": "2026-12-23"
+  },
   "226431": {
    "name": "Pikachu V (Full Art) — SWSH04: Vivid Voltage 170/185",
    "sold": {
@@ -715,6 +746,34 @@
     "https://www.wargamer.com/pokemon-trading-card-game/tag-team-pokemon-price-spikes"
    ],
    "verified": "2026-12-12"
+  },
+  "257770": {
+   "name": "Pikachu - 26/83 (20th Anniversary) — Miscellaneous Cards & Products 026/083",
+   "dist": "event_promo",
+   "sold": {
+    "low": 39.61,
+    "high": 100.28,
+    "median": 70.0,
+    "date": "2026-12-23"
+   },
+   "psa10Sold": {
+    "low": 1500.0,
+    "high": 4999.99,
+    "date": "2026-12-23"
+   },
+   "psa9Sold": {
+    "price": 387.63,
+    "date": "2026-12-23"
+   },
+   "reprint": "same_art",
+   "hype": "Pikachu and anniversary-stamp nostalgia",
+   "note": "GAME (UK) 2016 gift-with-purchase Generations Pikachu 26/83 with Pokemon 20th stamp (also FR/AU); distinct from Toys R Us 26/83 promo. Only 2 qualifying NM solds last 4 wks: $100.28 (2026-12-20), $39.61 (2026-12-10); earlier $72 (10-16), $79.28 (11-11); PriceCharting stamped ungraded $43.26. TCGplayer market jumped $59.96 (2026-05) -> $149.99 (2026-07) on thin trading. PSA 9 $387.63 (10-16), $331.88 (10-03); PSA 10 $1,500 (03-25), $4,999.99 (10-06). same_art = plain Generations 26/83.",
+   "sources": [
+    "https://www.nintendo-insider.com/limited-edition-pikachu-card-available-at-game/",
+    "https://www.pricecharting.com/game/pokemon-generations/pikachu-stamped-26",
+    "https://tcgindex.io/pokemon/card/pokemon-miscellaneous-cards-products-pikachu-26-83-20th-anniversary-promo"
+   ],
+   "verified": "2026-12-23"
   },
   "263872": {
    "name": "Charizard V (Full Art) — SWSH09: Brilliant Stars 153/172",
@@ -1032,6 +1091,37 @@
     "https://bleedingcool.com/games/pokemon-tcg-value-watch-lost-origin-in-january-2026"
    ],
    "verified": "2026-12-14"
+  },
+  "284283": {
+   "name": "Pikachu VMAX — SWSH11: Lost Origin Trainer Gallery TG17/TG30",
+   "sold": {
+    "low": 79.99,
+    "high": 91.0,
+    "median": 82.8,
+    "date": "2026-12-23"
+   },
+   "psa10Sold": {
+    "low": 202.76,
+    "high": 305.0,
+    "date": "2026-12-23"
+   },
+   "psa9Sold": {
+    "price": 99.5,
+    "date": "2026-12-23"
+   },
+   "pop": {
+    "psa10": 11682,
+    "date": "2026-12-23",
+    "total": 18031
+   },
+   "reprint": "none",
+   "hype": "General Pikachu demand; no card-specific catalyst found",
+   "note": "Raw NM solds 2026-12-13..12-20: 82.17, 83.53, 82.80, 79.99, 91.00; 30d held $81.72-87.93 (tcgwatchtower). PSA 10 solds 11-27..12-21 mostly $210-250; PSA 9 $99.50 12-21. Pop from cardcodex (undated), gem rate 64.8%. Ceiling and 2-yr low/high not found.",
+   "sources": [
+    "https://www.pricecharting.com/game/4080769",
+    "https://cardcodex.com/pokemon/sword-shield/lost-origin-trainer-gallery/pikachu-vmax-tg17-30-rare-holo-vmax/?variant=holofoil"
+   ],
+   "verified": "2026-12-23"
   },
   "285378": {
    "name": "Charizard VMAX - SWSH261 — SWSH: Sword & Shield Promo Cards SWSH261",
@@ -1430,6 +1520,46 @@
     "price": 39.3,
     "date": "2026-08-15"
    }
+  },
+  "535090": {
+   "name": "Charizard ex - 234/091 — SV: Paldean Fates 234/091",
+   "longLow": {
+    "price": 158.93,
+    "date": "2025-06-15"
+   },
+   "longHigh": {
+    "price": 313.69,
+    "date": "2025-10-15"
+   },
+   "sold": {
+    "low": 185.0,
+    "high": 259.0,
+    "median": 215.0,
+    "date": "2026-12-23"
+   },
+   "psa10Sold": {
+    "low": 573.0,
+    "high": 679.0,
+    "date": "2026-12-23"
+   },
+   "psa9Sold": {
+    "price": 230.0,
+    "date": "2026-12-23"
+   },
+   "pop": {
+    "psa10": 16725,
+    "date": "2026-12-23",
+    "total": 42634
+   },
+   "reprint": "none",
+   "hype": "Charizard remains the main chase: Mega Charizard ex products and 30th-anniversary Base Set Charizard reprint; nothing specific to this card",
+   "note": "Ceiling not found (only listing highs). low/high are TCGplayer market snapshots (BleedingCool value watch), not single sales. 37 raw solds 2026-12-10..12-23 on PriceCharting, median $215; eBay 12-22/12-23 $200-208. PSA 9 ~raw price; 39% gem rate.",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-paldean-fates/charizard-ex-234",
+    "https://www.pokeinvest.io/pop-report/paldean-fates",
+    "https://bleedingcool.com/games/pokemon-tcg-value-watch-paldean-fates-in-october-2025"
+   ],
+   "verified": "2026-12-23"
   },
   "565479": {
    "name": "Mew ex - 151/165 — Prize Pack Series Cards 151/165",
