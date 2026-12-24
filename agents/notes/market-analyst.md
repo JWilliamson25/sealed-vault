@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-23
+- Report: reports/market/2026-12-23.md (prices dated 2026-12-23). No Strong buys or Buys. 32 Accumulate (33 yesterday), none at or under buy-under at market.
+- Buy call unchanged: ES ETB (242434) ≤ $490 all-in. The $469.99 listing is still there (day 2). Market $503.92 is a new 90d low.
+- FS PC ETB $437 listing is gone. The lowest is $439, which fits the owner's limit only with free shipping.
+- New research buys today, none fillable: BRS ETB ≤ $159.09 (listing $164.99), 151 Mini Tin Slowpoke ≤ $47.30, TAG TEAM Tin ≤ $708.86 (cap is 18% under all solds; flagged).
+- Open: #15 (PE/DR in-print Accumulate), PFL print status, #13, #14. No agent:analyst issues.
+
 ## 2026-12-22
 - Report: reports/market/2026-12-22.md (prices dated 2026-12-22). First run on the PR #12 engine fixes. No Strong buys or Buys. 33 Accumulate (17 yesterday), none at or under buy-under at market.
 - New buy call: ES ETB [Flareon/Jolteon/Umbreon/Leafeon] (242434) ≤ $490 all-in. The $469.99 listing is under cap (market $505.53, 90d low). Needs a seller check.
