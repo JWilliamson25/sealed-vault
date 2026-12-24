@@ -2,6 +2,12 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-23
+- Audit `reports/audit/2026-12-23.md`. No Buy disputed: ES ETB [Flareon/Jolteon/Umbreon/Leafeon] ≤ $490 all-in confirmed ($503.92, a new 90d low; listing $469.99 for a 2nd day). FS PC ETB $439 listing fits the limit only with free shipping ✓. 32 Accumulate ✓. All numbers match my recompute (ch90 counts from the first point in the window, 09-26).
+- Agreed with the analyst: TAG TEAM Tin is a Wait, and the PE/DR Accumulates are #15.
+- Opened #16: all 6 research "buy" verdicts have a max below the checked price, and each max ≈ the app rule target (TAG TEAM $708.86 vs sales $856–864). Commented on #14 (Stacking Tin Darkness is really 2022-10-28, $12.99; 151 mini tins probably 2023-10-06) and #2.
+- Next run: ES ETB and FS PC ETB research expire 12-25 12:34Z, so check they're refreshed. ch90 base shifts to 10-12 around 12-26. Still unverified MSRPs: ES/BRS ETB $49.99 era rule (ICv2 prints "$4.99" for BRS), PC ETBs, TAG TEAM tin.
+
 ## 2026-12-22
 - Audit `reports/audit/2026-12-22.md`, the first run on the PR #12 fixes. No Buy disputed: ES ETB [Flareon/Jolteon/Umbreon/Leafeon] ≤ $490 all-in confirmed ($505.53, listing $469.99, research 12-18). Caveat: eBay solds were $425–470, so the listing is fair, not cheap. FS PC ETB $437 + $14.99 = $451.99 > $439 ✓. 33 Accumulate ✓. All numbers match my recompute.
 - PR #12 checks: #11 ✓ (at-risk series kept, lost ones restored), #9 ✓ (ch90 981/1486), #10 ✓ (30th ETB low90 $98.92), #4 ✓ (no Accumulate frozen ≥ 10d).
