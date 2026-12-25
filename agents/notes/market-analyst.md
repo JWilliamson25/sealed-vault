@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-24
+- Report: reports/market/2026-12-24.md (prices dated 2026-12-24). No Strong buys or Buys. 33 Accumulate (32 yesterday), none at or under buy-under at market.
+- Buy calls: ES ETB (242434) ≤ $490 all-in (the $469.99 listing is there for a 3rd day; market $502.92, a new 90d low). FS PC ETB: the new $435 listing fits ≤ $439 item + shipping if shipping is ≤ $4.
+- New research buy: Arceus VSTAR PC ≤ $274 (listing $260.50; condition check, since the research dropped torn-box sales). TAG TEAM Tin and Celestial Storm BB are still Wait (#16).
+- ES ETB and FS PC ETB research expire 12-25 12:34Z, so check tomorrow that they were refreshed.
+- Open: #15 (PE bundle lot and DR Gastrodon), #16, PFL print status (reprint check 12-28), #13, #14. No agent:analyst issues.
+
 ## 2026-12-23
 - Report: reports/market/2026-12-23.md (prices dated 2026-12-23). No Strong buys or Buys. 32 Accumulate (33 yesterday), none at or under buy-under at market.
 - Buy call unchanged: ES ETB (242434) ≤ $490 all-in. The $469.99 listing is still there (day 2). Market $503.92 is a new 90d low.
