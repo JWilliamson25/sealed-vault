@@ -2130,25 +2130,27 @@
   "88089": {
    "name": "Pikachu - DP16 — Diamond and Pearl Promos DP16",
    "sold": {
-    "low": 94.0,
-    "high": 350.0,
-    "median": 175.0,
-    "date": "2026-12-15"
+    "low": 96.69,
+    "high": 286.36,
+    "median": 143.79,
+    "date": "2026-12-24"
    },
    "pop": {
     "psa10": 0,
-    "date": "2026-12-16",
-    "total": 232
+    "date": "2026-12-25",
+    "total": 238
    },
    "reprint": "none",
-   "hype": "Pokemon 30th anniversary (2026) driving vintage/anniversary Pikachu demand; no PSA 10 exists (condition scarcity).",
-   "note": "2026-12-16 check: unstamped DP16 holo (Secret Wonders deck pack 2007; not the snowflake-stamped Countdown Calendar version). eBay raw solds 2026-11-18..12-07: 5 sales $94.46-350, median $175, conditions mostly unlisted (incl. played/LP). pokeinvest 88-day median $153 (86 sales). No PSA 10 or PSA 9 sales (pop 0 PSA 10 / 5 PSA 9 of ~232). Raw ~10x in 2 yrs per pokeprices % changes (not dated sales). Ceiling and 2-yr low/high not found with dates; PriceCharting not reachable this run.",
+   "hype": "Pokemon TCG 30th anniversary (2026) and Pokemon Day 2027 Pikachu promo collection keep Pikachu in focus; nothing DP16-specific.",
+   "note": "2026-12-25 check: unstamped DP16 holo. pokeinvest raw sales ~12-04..12-20: 10 sales $96.69-286.36, median ~$143.79 (TCGplayer LP $120/$124.69/$200, MP $155.99/$170.99; eBay unlabeled $96.69-286.36); no sale labeled NM. Scrydex 12-25 lists $119.93 as the LP price, so app NM market is likely an LP figure (pikawiz NM $242 undated). PSA pop 0 PSA 10 / 5 PSA 9 of 238 (scrydex) / 244 (pokeinvest); no PSA 9/10 sales; graded data mixed with Snowflake copies. Ceiling and 2-yr low/high still not found with dates.",
    "sources": [
     "https://www.pokeprices.io/set/Promo/card/pikachu-dp16",
     "https://www.pokeinvest.io/card/promo/pikachu-dp16",
-    "https://scrydex.com/pokemon/cards/pikachu/dpp-DP16"
+    "https://scrydex.com/pokemon/cards/pikachu/dpp-DP16",
+    "https://www.pokeinvest.io/card/43287",
+    "https://www.pikawiz.com/card/diamondpearlpromo/pikachu/DP16"
    ],
-   "verified": "2026-12-15"
+   "verified": "2026-12-24"
   },
   "88093": {
    "name": "Pikachu — Supreme Victors 120",
