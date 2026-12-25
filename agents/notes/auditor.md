@@ -2,6 +2,11 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-24
+- Audit `reports/audit/2026-12-24.md`. No Buy disputed. ES ETB [Flareon/Jolteon/Umbreon/Leafeon] ≤ $490 confirmed ($502.92, new 90d low, $469.99 listing on day 3). FS PC ETB ≤ $439 item + shipping confirmed ($450.68; the $435 listing fits only if shipping ≤ $4). 33 Accumulate ✓, and all numbers match my recompute.
+- #16 explained: the research text now says "max capped at app buy-under" (6 of 20 today; PF PC ETB $520 → $501, Burning Shadows $355 → $337). That makes 7 of 7 `buy` verdicts below price, including the new Arceus VSTAR PC. Commented on #16, #2 and #14 (Arceus VSTAR PC really 2022-09-30, Amazon exclusive, no MSRP). No new issues.
+- Next run: check that the ES ETB and FS PC ETB research got refreshed (it expires 12-25 12:34Z). Watch for ch90 base jumps around 12-26 (first point moves to 10-12). Still unverified MSRPs: SWSH ETBs (only a "from memory" tracker), PC ETBs, TAG TEAM tin, Arceus VSTAR PC.
+
 ## 2026-12-23
 - Audit `reports/audit/2026-12-23.md`. No Buy disputed: ES ETB [Flareon/Jolteon/Umbreon/Leafeon] ≤ $490 all-in confirmed ($503.92, a new 90d low; listing $469.99 for a 2nd day). FS PC ETB $439 listing fits the limit only with free shipping ✓. 32 Accumulate ✓. All numbers match my recompute (ch90 counts from the first point in the window, 09-26).
 - Agreed with the analyst: TAG TEAM Tin is a Wait, and the PE/DR Accumulates are #15.
