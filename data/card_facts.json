@@ -321,30 +321,45 @@
     "low": 79.0,
     "high": 98.99,
     "median": 93.86,
-    "date": "2026-12-16"
+    "date": "2026-12-25"
    },
    "psa10Sold": {
-    "low": 396.99,
-    "high": 649.0,
-    "date": "2026-12-16"
+    "low": 397.0,
+    "high": 530.0,
+    "date": "2026-12-25"
    },
    "psa9Sold": {
-    "price": 122.5,
-    "date": "2026-12-16"
+    "price": 125.99,
+    "date": "2026-12-25"
    },
    "pop": {
-    "psa10": 2964,
-    "date": "2026-12-08",
-    "total": 6896
+    "psa10": 2999,
+    "date": "2026-12-26",
+    "total": 7002
    },
    "reprint": "none",
-   "hype": "Umbreon demand strong since Prismatic Evolutions; Darkrai interest up with a 'Pitch Black' release (2026)",
-   "note": "Raw NM: 10 TCGplayer sales 2026-11-18..12-16 $79-98.99, median $93.86; eBay NM titles $65-125. PSA10 slid from ~$580-699 (late Oct) to $397-649 (11-21..12-15); PSA9 $122.50 (12-14). Same Arita art only in Japanese TAG TEAM GX Starter Set (2019), not English. Ceiling/2-yr range not found; highest TCGplayer NM seen $109.93 (2026-10).",
+   "hype": "Umbreon perennial chase; Mega Darkrai ex headlined Pitch Black (2026-07-17), matching the Jun-Aug 2026 raw peak",
+   "note": "2026-12-26: tcgindex 2026 month-end NM Jan $62.60 -> Jul $109.65 -> Dec $93.91 (only 2026 data, so ceiling/low are 2026-only; 2024 PSA10 ~$63 per pikawiz suggests lower before). Dec raw sales 12-19 $97.69, 12-22 $94.08, 12-23 $82.99; PC ungraded $83.42. PSA10 slid $592-680 (late Oct) to $397-530 (Dec, 12-24 $449.99); PSA9 $124.99/$125.99 12-25.",
    "sources": [
     "https://www.pricecharting.com/game/963691",
-    "https://www.pokeinvest.io/card/51673"
+    "https://www.pokeinvest.io/card/51673",
+    "https://www.pricecharting.com/game/pokemon-unified-minds/umbreon-&-darkrai-gx-125",
+    "https://tcgindex.io/pokemon/card/pokemon-sm-unified-minds-umbreon-darkrai-gx-ultra-rare",
+    "https://www.pokeinvest.io/pop-report/unified-minds"
    ],
-   "verified": "2026-12-16"
+   "verified": "2026-12-25",
+   "ceiling": {
+    "price": 110.28,
+    "date": "2026-08-15"
+   },
+   "longLow": {
+    "price": 61.79,
+    "date": "2026-02-15"
+   },
+   "longHigh": {
+    "price": 110.28,
+    "date": "2026-08-15"
+   }
   },
   "197806": {
    "name": "Mewtwo GX — Hidden Fates: Shiny Vault SV59/SV94",
@@ -2156,21 +2171,35 @@
    "name": "Pikachu — Supreme Victors 120",
    "psa9Sold": {
     "price": 89.04,
-    "date": "2026-12-16"
+    "date": "2026-12-25"
    },
    "pop": {
     "psa10": 0,
-    "date": "2026-09-30",
-    "total": 58
+    "date": "2026-12-26",
+    "total": 80
    },
    "reprint": "none",
-   "hype": "Pokemon 30th anniversary (2026); 30th Celebration set (2026-09-16) puts a Pikachu rare in every pack",
-   "note": "PSA9 $89.04 sold 2026-07-12. Sources conflict: PriceCharting eBay 'ungraded' sales scattered $5-200 (condition unverified; 2026-11-20..11-28 $77-126) vs TCGplayer NM $37.05 sliding -38%/90d; no TCGplayer NM sales visible after 2026-04 ($56.37). Ceiling and 2-year low/high not found. Thin, illiquid. 30th Celebration Classic Collection list not confirmed to exclude this art.",
+   "hype": "Pikachu demand around the 30th anniversary; 2026 trend of buying reverse holos to grade",
+   "note": "2026-12-26: recent raw eBay sales 11-28..12-17 $39.99-99.99 (pokeinvest median $68.50) are LP/HP/mixed condition, not verified NM, so not recorded as sold; no TCGplayer NM sale since 2026-04-30 ($56.37); ceiling/high = two eBay 'NM' sales $200 (2026-10-05, 10-24); 2-yr low $35 reverse-holo sale 2026-08-24 (cardgrader), NM-tagged low $49.95 2025-11-18. Pop 80 graded, 0 PSA 10, 11 PSA 9.",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-supreme-victors/pikachu-reverse-holo-120",
-    "https://www.pokeinvest.io/card/supreme-victors/pikachu-reverse-holo-120"
+    "https://www.pokeinvest.io/card/supreme-victors/pikachu-reverse-holo-120",
+    "https://www.pokeinvest.io/pop-report/supreme-victors",
+    "https://cardgrader.ai/pokemon/card/supreme-victors/120"
    ],
-   "verified": "2026-12-16"
+   "verified": "2026-12-25",
+   "ceiling": {
+    "price": 200.0,
+    "date": "2026-10-15"
+   },
+   "longLow": {
+    "price": 35.0,
+    "date": "2026-08-15"
+   },
+   "longHigh": {
+    "price": 200.0,
+    "date": "2026-10-15"
+   }
   },
   "88108": {
    "name": "Pikachu (Delta Species) — EX Holon Phantoms 79/110",
