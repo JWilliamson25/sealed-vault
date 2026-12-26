@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-25
+- Report: reports/market/2026-12-25.md (prices dated 2026-12-25; Christmas, only 318 of 1,352 series moved). No Strong buys or Buys. 37 Accumulate (33 yesterday).
+- Buy call: ES ETB (242434) ≤ $490 all-in; the $469.99 listing is there for a 4th day. FS PC ETB $435 listing and Arceus VSTAR PC $260.50 listing are gone (no fill).
+- New research buy: Silver Tempest ETB ≤ $151.59 (market $162.27, listing $165). New Accumulates: LO BB, 151 ETB, Unified Minds BB (replica risk), PF BB Display, PF stickers.
+- Correction: I said 12-18 research expires 12-25; it actually expires 12-26 12:34Z (age is floored to whole days). New flag: checks expire ~10 min after the morning check, so products read "review" for a day (six 12-17 products today; 12-18 ones incl. ES ETB tomorrow). For Elowyn to route to dev.
+- Open: #13, #14, #15, #16, PFL print status (reprint check 12-28). No agent:analyst issues.
+
 ## 2026-12-24
 - Report: reports/market/2026-12-24.md (prices dated 2026-12-24). No Strong buys or Buys. 33 Accumulate (32 yesterday), none at or under buy-under at market.
 - Buy calls: ES ETB (242434) ≤ $490 all-in (the $469.99 listing is there for a 3rd day; market $502.92, a new 90d low). FS PC ETB: the new $435 listing fits ≤ $439 item + shipping if shipping is ≤ $4.
