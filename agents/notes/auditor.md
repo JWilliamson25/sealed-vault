@@ -2,6 +2,12 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-25
+- Audit `reports/audit/2026-12-25.md`. No Buy disputed: ES ETB [Flareon/Jolteon/Umbreon/Leafeon] ≤ $490 confirmed ($502.92 = 90d low, $469.99 listing day 4). 37 Accumulate ✓. Recompute of all 1,625 products matches the engine (0 diffs). New research buy Silver Tempest ETB ≤ $151.59 confirmed as a bid (#16 pattern).
+- Opened #17: research checks expire ~11 min after the morning `--due` run skips them (floor on age), so buy calls read "review" for a day each week; `--due` backlog is 87 vs 20/day. Commented on #16 and #2.
+- Verified: ST release 2022-11-11, 151 ETB 2023-09-22 (9to5Toys implies MSRP $54.99, app $49.99, unsettled), Unified Minds 2019-08-02, PF Tech Stickers 2024-01-26 (no retail in app; Target $18.99 single).
+- Next run: confirm ES ETB / FS PC ETB went "review" on 12-26 as predicted (#17) and whether the 12-17 batch got re-checked. Watch ch90 base shift. Settle 151 ETB MSRP.
+
 ## 2026-12-24
 - Audit `reports/audit/2026-12-24.md`. No Buy disputed. ES ETB [Flareon/Jolteon/Umbreon/Leafeon] ≤ $490 confirmed ($502.92, new 90d low, $469.99 listing on day 3). FS PC ETB ≤ $439 item + shipping confirmed ($450.68; the $435 listing fits only if shipping ≤ $4). 33 Accumulate ✓, and all numbers match my recompute.
 - #16 explained: the research text now says "max capped at app buy-under" (6 of 20 today; PF PC ETB $520 → $501, Burning Shadows $355 → $337). That makes 7 of 7 `buy` verdicts below price, including the new Arceus VSTAR PC. Commented on #16, #2 and #14 (Arceus VSTAR PC really 2022-09-30, Amazon exclusive, no MSRP). No new issues.
