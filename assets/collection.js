@@ -24,7 +24,7 @@
   const LSK = { conf: "sv.collection.conf", cache: "sv.collection.cache" };
   const DEFAULT_REPO = "JWilliamson25/sealed-vault-collection";
   const API = "https://api.github.com";
-  const IMG = (id) => `https://tcgplayer-cdn.tcgplayer.com/product/${id}_200w.jpg`;
+  const IMG = (id) => `https://tcgplayer-cdn.tcgplayer.com/product/${encodeURIComponent(id)}_200w.jpg`;
   const TESSERACT = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt$ = (v) => E.fmt$(v);

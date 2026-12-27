@@ -47,7 +47,14 @@ def fetch(path: str, text: bool = False):
 def results(resp) -> list:
     if not resp or not resp.get("success", True):
         return []
-    return resp.get("results") or []
+    rows = resp.get("results") or []
+    # Ids end up in the web page, so only whole numbers get in (#21).
+    good = [r for r in rows if all(type(r[k]) is int for k in ("productId", "groupId") if k in r)]
+    if len(good) < len(rows):
+        print(f"Skipped {len(rows) - len(good)} rows with an id that isn't a whole number")
+        if not good:  # the feed itself changed: stop before good data is overwritten
+            raise RuntimeError("Every row in a price feed response had an invalid id")
+    return good
 
 
 def main():
