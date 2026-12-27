@@ -120,7 +120,7 @@
   function slab(r) {
     const holo = r.signal === "strong_buy";
     const pts = seriesPts(r.id, 180);
-    return `<button class="slab" data-open="${r.id}">
+    return `<button class="slab" data-open="${esc(r.id)}">
       <div class="slab-label${holo ? " holo" : ""}">
         <span class="slab-set">${esc(r.set.name)}</span>
         <span class="slab-name">${esc(r.name)}</span>
@@ -181,14 +181,14 @@
 
 
   /* ----------------------------------------------------------- singles --- */
-  const openAttr = (r) => (r.kind === "single" ? `data-open-single="${r.id}"` : `data-open="${r.id}"`);
+  const openAttr = (r) => (r.kind === "single" ? `data-open-single="${esc(r.id)}"` : `data-open="${esc(r.id)}"`);
   const cardImg = (r, big) => (r.img ? `<img src="${esc(big ? r.img.replace(/_200w(\.\w+)$/, "_in_1000x1000$1") : r.img)}" alt="${esc(r.name)}" loading="lazy">` : `<div class="noimg">${esc(r.name)}</div>`);
   const sPts = (id, days) => seriesPts(id, days, state.singlesHistory);
   const whole$ = (v) => "$" + Math.round(v).toLocaleString();
 
   function cardSlab(r) {
     const holo = r.signal === "strong_buy";
-    return `<button class="slab card-slab" data-open-single="${r.id}">
+    return `<button class="slab card-slab" data-open-single="${esc(r.id)}">
       <div class="slab-label${holo ? " holo" : ""}">
         <span class="slab-set">${esc(r.tierLabel)}</span>
         <span class="slab-name">${esc(r.name)}</span>
@@ -315,7 +315,7 @@
           <table class="pillars"><tbody>${Object.entries(S.PILLARS).map(([k, p]) => `<tr><th scope="row">${esc(p.label)} <span class="muted small">${Math.round(p.w * 100)}% · ${esc(p.what)}</span></th><td class="num">${r.pillars[k]}</td><td class="bar-cell"><span class="pbar"><i style="width:${r.pillars[k]}%"></i></span></td></tr>`).join("")}
             <tr class="total"><th scope="row">Score</th><td class="num">${r.score}</td><td></td></tr></tbody></table>
           <ul class="checks" style="margin-top:12px">${r.checks.map((c) => `<li><span aria-hidden="true">${c.ok ? "✓" : "✗"}</span><span class="sr-only">${c.ok ? "Checked:" : "Missing:"}</span> ${esc(c.label)}</li>`).join("")}</ul>
-          ${r.checks.some((c) => !c.ok && ["range", "sold", "pop", "reprint", "psa9"].includes(c.k)) ? `<p class="small muted" style="margin:10px 0 0">Researched facts live in <code>data/card_facts.json</code> (card id <code>${r.id}</code>). Record them with <code>python scripts/card_facts.py set ${r.id} low=PRICE@DATE high=PRICE@DATE sold=LO-HI …</code> — Ask Claude lists them at the end of its answer.</p>` : ""}
+          ${r.checks.some((c) => !c.ok && ["range", "sold", "pop", "reprint", "psa9"].includes(c.k)) ? `<p class="small muted" style="margin:10px 0 0">Researched facts live in <code>data/card_facts.json</code> (card id <code>${esc(r.id)}</code>). Record them with <code>python scripts/card_facts.py set ${esc(r.id)} low=PRICE@DATE high=PRICE@DATE sold=LO-HI …</code> — Ask Claude lists them at the end of its answer.</p>` : ""}
         </div>
         <div class="card"><h3>Numbers</h3><div class="kv">
           <div>Raw market<strong>${fmt$(r.price)}</strong></div><div>TCGplayer low<strong>${fmt$(r.low)}</strong></div>
@@ -329,7 +329,7 @@
         </div></div>
         ${peers.length > 1 ? `<div class="card"><h3>Similar cards you're tracking</h3>
           <p class="small muted" style="margin:0 0 8px">${esc(r.pokemon)} · ${esc(r.tierLabel)} · ${esc(r.eraLabel)}${r.fair ? `. Like-for-like median: ${fmt$(r.fair.value)}` : ""}</p>
-          <table class="peers"><tbody>${peers.map((x) => `<tr class="${x.id === r.id ? "me" : ""}" data-open-single="${x.id}"><td>${esc(x.name)} <span class="muted small">${esc(x.setName)}</span></td><td class="num">${fmt$(x.price)}</td><td>${sigPill(x.signal)}</td></tr>`).join("")}</tbody></table>
+          <table class="peers"><tbody>${peers.map((x) => `<tr class="${x.id === r.id ? "me" : ""}" data-open-single="${esc(x.id)}"><td>${esc(x.name)} <span class="muted small">${esc(x.setName)}</span></td><td class="num">${fmt$(x.price)}</td><td>${sigPill(x.signal)}</td></tr>`).join("")}</tbody></table>
         </div>` : ""}
         <div class="card"><h3>Your collection</h3>
           ${(() => { const own = (C.S.col?.items || []).filter((x) => String(x.id) === String(r.id)); return own.length ? `<p class="small" style="margin:0 0 8px">You have ${own.reduce((a, x) => a + x.qty, 0)} (${own.map((x) => `${x.qty}${x.grade ? " " + esc(x.grade) : C.condOf(x) ? " " + esc(C.condOf(x)) : ""}${x.cost != null ? " @ " + fmt$(x.cost) : ""}`).join(", ")}). Edit them on the <a href="#collection">Collection</a> tab.</p>` : ""; })()}
@@ -405,12 +405,12 @@
   function drawTable() {
     const rows = filtered(); const f = state.filters;
     const head = COLS.map((c) => `<th class="${c.num ? "num" : ""}" ${f.sort === c.k ? `aria-sort="${f.dir > 0 ? "ascending" : "descending"}"` : ""}><button data-sort="${c.k}">${c.label}</button></th>`).join("");
-    const body = rows.map((r) => `<tr data-open="${r.id}">
+    const body = rows.map((r) => `<tr data-open="${esc(r.id)}">
         <td><div class="pname">${esc(r.name)}</div><div class="pset">${esc(r.set.name)} · ${esc(E.TYPE_LABEL[r.type])}</div></td>
         <td class="num">${fmt$(r.price)}</td><td class="num">${fmt$(r.target)}</td><td class="num">${pct(r.gap)}</td>
         <td class="num">${pct(r.stats.ch30)}</td><td class="num">${pct(r.stats.ch365)}</td><td class="num">${r.mult ? r.mult.toFixed(2) + "×" : "—"}</td>
         <td>${sigPill(r.signal)}<div>${confPill(r)}</div></td><td class="num">${r.score}<span class="score-bar"><span style="width:${r.score}%"></span></span></td></tr>`).join("");
-    const list = rows.map((r) => `<div class="list-item" data-open="${r.id}" role="button" tabindex="0">
+    const list = rows.map((r) => `<div class="list-item" data-open="${esc(r.id)}" role="button" tabindex="0">
         <div><div class="pname">${esc(r.name)}</div><div class="pset">${esc(r.set.name)}</div></div>
         <div style="text-align:right"><strong class="price">${fmt$(r.price)}</strong><div class="small muted">under ${fmt$(r.target)}</div></div>
         <div>${sigPill(r.signal)} ${confPill(r)}</div><div class="small" style="text-align:right">30d ${pct(r.stats.ch30)}</div></div>`).join("");
@@ -431,7 +431,7 @@
       <p class="lede">Sets where a card from your chase list sells for at least $${state.config.tracking.minChaseCardPrice}. Chase score blends the strongest chase card, how many big hits there are, and the depth of the top 10 singles.</p>
       <div class="table-wrap" style="margin-top:16px"><table>
         <thead><tr><th>Set</th><th>Released</th><th>Phase</th><th class="num">Chase score</th><th>Top chase cards</th><th class="num">Chase singles 90d</th><th>Best sealed call</th></tr></thead>
-        <tbody>${list.map((s) => { const b = best(s); return `<tr ${b ? `data-open="${b.id}"` : ""}>
+        <tbody>${list.map((s) => { const b = best(s); return `<tr ${b ? `data-open="${esc(b.id)}"` : ""}>
           <td class="pname">${esc(s.name)}${s.kind === "catchall" ? '<div class="small muted">Catch-all group, not a set — products are scored one by one</div>' : ""}</td><td style="white-space:nowrap">${esc(s.release || "—")}</td><td>${s.kind === "catchall" ? '<span class="muted">—</span>' : esc(E.PHASES[s.phase].label)}</td>
           <td class="num">${s.kind === "catchall" ? '<span class="muted">—</span>' : `${s.chase.score.toFixed(0)} <span class="muted small">${s.chase.tier}</span>`}</td>
           <td class="small">${s.kind === "catchall" ? '<span class="muted">Not one set\'s cards</span>' : s.chase.iconic.slice(0, 3).map((c) => `${esc(c.name)} <span class="muted">${fmt$(c.price)}</span>`).join("<br>") || '<span class="muted">none from your list</span>'}</td>
@@ -609,7 +609,7 @@
 
   function resultList(list) {
     if (!list.length) return `<p class="muted small">No matches. Try fewer words, or the card number like <code>TG06</code> or <code>4/102</code>.</p>`;
-    return `<div class="pick-list">${list.map((it) => `<button class="pick" data-pick="${it.lang}:${it.id}">
+    return `<div class="pick-list">${list.map((it) => `<button class="pick" data-pick="${esc(it.lang)}:${esc(it.id)}">
       <img src="${C.IMG(it.id)}" alt="" loading="lazy"><span class="pick-text"><span class="pname">${langBadge(it.lang)}${esc(it.name)}</span>
       <span class="pset">${esc(it.set)}${it.number ? ` · ${esc(it.number)}` : ""}${it.kind === "p" ? " · Sealed" : ""}</span></span>
       <span class="price">${it.best != null ? fmt$(it.best) : "—"}</span></button>`).join("")}</div>`;
@@ -892,7 +892,7 @@
           <div class="legend"><span>Market price</span><span class="l-target">Buy under</span>${r.retail ? '<span class="l-retail">Retail</span>' : ""}</div>
         </div>
         <div class="card"><h3>Data checks</h3><ul class="checks">${r.checks.map((c) => `<li class="${c.ok ? "ok" : "miss"}"><span aria-hidden="true">${c.ok ? "✓" : "✕"}</span> ${esc(c.label)}</li>`).join("")}</ul>
-          ${r.checks.some((c) => !c.ok && (c.k === "retail" || c.k === "release")) ? `<p class="small muted" style="margin:10px 0 0">Know the MSRP or release date? Add it under <code>productOverrides</code> in config.json with id <code>${r.id}</code>.</p>` : ""}
+          ${r.checks.some((c) => !c.ok && (c.k === "retail" || c.k === "release")) ? `<p class="small muted" style="margin:10px 0 0">Know the MSRP or release date? Add it under <code>productOverrides</code> in config.json with id <code>${esc(r.id)}</code>.</p>` : ""}
         </div>
         <div class="card"><h3>Why</h3><ul class="reasons">${r.reasons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
           ${r.benchmark ? `<p class="small muted" style="margin:12px 0 0">For a 4+ year view: ${esc(E.TYPE_LABEL[r.type])}s from other ${r.chaseInfo.tier.toLowerCase()}-chase sets that are 4–6 years old now trade at a median ${r.benchmark.median.toFixed(1)}× retail (${r.benchmark.n} products). Past sets aren't a promise.</p>` : ""}

@@ -302,7 +302,7 @@
       ${r.sealed.length ? (() => {
         const sorted = r.sealed.slice().sort((a, b) => SIG_ORDER.indexOf(a.signal) - SIG_ORDER.indexOf(b.signal) || b.score - a.score);
         const tbl = (list) => `<div class="table-wrap"><table><thead><tr><th>Product</th><th class="num">Market</th><th class="num">Buy under</th><th>Call</th></tr></thead><tbody>
-          ${list.map((p) => `<tr data-open="${p.id}" class="clickrow"><td class="pname">${esc(p.name)}</td><td class="num">${money(p.price)}</td><td class="num">${money(p.target)}</td><td>${ctx.sigPill(p.signal)}<div class="small muted">score ${p.score}</div></td></tr>`).join("")}</tbody></table></div>`;
+          ${list.map((p) => `<tr data-open="${esc(p.id)}" class="clickrow"><td class="pname">${esc(p.name)}</td><td class="num">${money(p.price)}</td><td class="num">${money(p.target)}</td><td>${ctx.sigPill(p.signal)}<div class="small muted">score ${p.score}</div></td></tr>`).join("")}</tbody></table></div>`;
         return tbl(sorted.slice(0, 8)) + (sorted.length > 8 ? `<details style="margin-top:8px"><summary class="small">All ${sorted.length} sealed products</summary>${tbl(sorted.slice(8))}</details>` : "");
       })() : `<p class="small muted">No sealed products from this set are tracked (the sealed side follows sets with a card from your chase list).</p>`}
       <h2 style="margin-top:20px">Top 10 cards</h2>
