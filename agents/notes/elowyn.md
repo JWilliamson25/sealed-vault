@@ -3,7 +3,8 @@
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
 ## 2026-12-27
-- Owner asked for a tracker of sealed price vs set value, to find sets whose sealed is cheap for their cards. Built it myself (developer isn't live) on dev/sealed-vs-set-value. Waiting for the owner's OK to merge, since the security reviewer isn't live either.
+- Owner asked for a tracker of sealed price vs set value, to find sets whose sealed is cheap for their cards. Built it myself (developer isn't live) on dev/sealed-vs-set-value. Merged as PR #19 (9c3fd88) after the owner asked for a security review; it found 2 unescaped values, fixed and re-approved.
+- Open: #21 (unescaped product ids on Picks and All sealed, already on main), #20 (Evolutions page lists Prismatic Evolutions sealed). Check the first sync after the merge prints the "Sealed vs set value" line.
 - Owner's examples, 12-26/27 data: Chilling Reign confirmed cheap (cards $2,674, box $478 vs about $640 expected). 151 confirmed pricey, but its set value is not low: $2,424, among the highest in Scarlet & Violet.
 - Back-test over about 1, 3 and 5 months (33 tracked sets): cheap sets rose 1 to 2.5 points more than the rest, rank correlation about 0. Treat it as a shortlist, not a buy signal.
 
