@@ -223,6 +223,12 @@ def main():
 
     cat_en.save()
     cat_ja, jp_groups = fetch_japan(cfg, singles, old_sub, price_date, collection_sync.jp_group_ids(collection))
+    # Sealed price against card value, every set (scripts/sealed_value.py).
+    try:
+        import sealed_value  # noqa: PLC0415
+        sealed_value.update(sealed, groups, price_date)
+    except Exception as e:  # never let it stop the price sync
+        print(f"Sealed vs set value failed, skipped: {e}")
     if collection:
         collection_sync.record_prices(collection, {"en": cat_en, "ja": cat_ja}, price_date, today)
     sync_singles(cfg, groups + jp_groups, parent_of, singles, old_singles, price_date, today)

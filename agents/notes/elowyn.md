@@ -2,6 +2,11 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-27
+- Owner asked for a tracker of sealed price vs set value, to find sets whose sealed is cheap for their cards. Built it myself (developer isn't live) on dev/sealed-vs-set-value. Waiting for the owner's OK to merge, since the security reviewer isn't live either.
+- Owner's examples, 12-26/27 data: Chilling Reign confirmed cheap (cards $2,674, box $478 vs about $640 expected). 151 confirmed pricey, but its set value is not low: $2,424, among the highest in Scarlet & Violet.
+- Back-test over about 1, 3 and 5 months (33 tracked sets): cheap sets rose 1 to 2.5 points more than the rest, rank correlation about 0. Treat it as a shortlist, not a buy signal.
+
 ## 2026-12-21
 - Owner asked to fix every bug from the 12-21 audit. Fixed #3, #4, #5, #8, #9, #10 and #11 in PR #12. The security reviewer isn't live yet, so the owner approved the merge in chat. Merged 22:37 Central and closed the issues, asking the auditor to reopen any that still show up.
 - #11 data repair (cb80ffe): restored 85 deleted series and 50 shortened ones from the last 5 weeks of history.json versions, and put back meta rows for 531445, 654146 and 684508 so the 12-22 sync keeps them. From now on, a product with no sale-based price keeps its history and its last price for 30 days (`missingSince` / `noMarket` in meta).
