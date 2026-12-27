@@ -655,6 +655,39 @@
    ],
    "verified": "2026-12-16"
   },
+  "250320": {
+   "name": "Charizard — Celebrations: Classic Collection 4/102",
+   "dist": "reprint",
+   "sold": {
+    "low": 91.01,
+    "high": 179.0,
+    "median": 112.74,
+    "date": "2026-12-26"
+   },
+   "psa10Sold": {
+    "low": 355.0,
+    "high": 550.0,
+    "date": "2026-12-26"
+   },
+   "psa9Sold": {
+    "price": 146.51,
+    "date": "2026-12-26"
+   },
+   "pop": {
+    "psa10": 36988,
+    "date": "2026-12-11",
+    "total": 63095
+   },
+   "reprint": "same_art",
+   "hype": "30th anniversary; 30th Celebration (2026-09-16) reprinted Base Set Charizard art again, pulling attention to the image",
+   "note": "2026-12-27: 18 raw solds 12-17..12-26 $91-179 median ~$113, TCGplayer NM $104.50-108 (PriceCharting); raw $146-180 Sep-Oct 2026 -> ~$105-113 Dec; same Arita art in 30th Celebration Classic Collection (in print); ceiling and 2-yr low/high not found",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-celebrations/charizard-4",
+    "https://cardcodex.com/pokemon/sword-shield/celebrations-classic-collection/charizard-4-102-classic-collection/?variant=holofoil",
+    "https://www.si.com/collectibles/the-pokemon-30th-celebration-reprints-vs-the-ogs-part-1"
+   ],
+   "verified": "2026-12-26"
+  },
   "253147": {
    "name": "Mew V (Alternate Full Art) — SWSH08: Fusion Strike 251/264",
    "longHigh": {
@@ -793,35 +826,35 @@
   "263872": {
    "name": "Charizard V (Full Art) — SWSH09: Brilliant Stars 153/172",
    "sold": {
-    "low": 22.49,
-    "high": 45.23,
-    "median": 30.3,
-    "date": "2026-12-17"
+    "low": 19.95,
+    "high": 35.5,
+    "median": 28.48,
+    "date": "2026-12-26"
    },
    "psa10Sold": {
-    "low": 164.0,
-    "high": 250.0,
-    "date": "2026-12-17"
+    "low": 145.76,
+    "high": 240.0,
+    "date": "2026-12-26"
    },
    "psa9Sold": {
     "price": 50.0,
-    "date": "2026-12-17"
+    "date": "2026-12-26"
    },
    "pop": {
-    "psa10": 4405,
-    "date": "2026-12-17",
-    "total": 8174
+    "psa10": 4413,
+    "date": "2026-12-27",
+    "total": 8196
    },
    "reprint": "none",
-   "hype": "General Charizard demand; 30th Celebration Base Charizard and Mega Charizard ex cards compete for buyers; nothing card-specific",
-   "note": "2026-12-18: ~40 raw solds 11-21..12-17 (PriceCharting), most $27-32; mkt slid $40.71 (Jun) -> $30.61 (Nov) -> $31.65 (Dec), flat since Oct; PSA10 cooling ~$250 -> ~$180; 2-yr low/high and ceiling not found; not in 30th Classic Collection",
+   "hype": "General Charizard attention from the 30th anniversary (30th Celebration, 2026-09-16); nothing card-specific",
+   "note": "2026-12-27: 10 raw solds 12-17..12-24 $19.95-35.50 median $28.48 (PriceCharting); pokeinvest 65d raw median $30; PSA10 slid $250-290 (Oct) -> $146-240 (Dec); PSA9 $50 (12-24); ceiling and 2-yr low/high still not found",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-brilliant-stars/charizard-v-153",
     "https://www.pokeinvest.io/card/5970",
     "https://www.pricecharting.com/nl/game/pokemon-brilliant-stars/charizard-v-153",
     "https://pokescope.app/card/swsh9-153/"
    ],
-   "verified": "2026-12-17"
+   "verified": "2026-12-26"
   },
   "263873": {
    "name": "Charizard V (Alternate Full Art) — SWSH09: Brilliant Stars 154/172",
