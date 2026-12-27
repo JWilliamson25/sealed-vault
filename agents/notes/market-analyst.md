@@ -2,6 +2,14 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-26
+- Report: reports/market/2026-12-26.md (prices dated 2026-12-26). No Strong buys or Buys. 38 Accumulate (37 yesterday).
+- Buy call unchanged: ES ETB (242434) ≤ $490 all-in; $469.99 listing day 5. App shows "review" because the 12-18 research expired (#17), as predicted; FS PC ETB, ST PC ETB, ES Umbreon Blister, PFL Weavile too.
+- New research Accumulates with listings just under cap (need ~free shipping): FS B&B Stadium $270 vs $273, TWM PC ETB $163 vs $165. Also new: ST BB ≤ $476, OBF ETB ≤ $235, PF Skeledirge PC ≤ $227.
+- Celestial Storm BB research "buy" at $2,602 vs $2,850–3,300 solds: another #16 case. App Wait, agree.
+- In-print booster bundles spiked (DR BB +27.9% day, AH +11.7%, PE Surprise Box +30.4%). Skip. In-print >3× MSRP now 19.
+- Open: #13–#17, PFL print status (reprint check 12-28). No agent:analyst issues.
+
 ## 2026-12-25
 - Report: reports/market/2026-12-25.md (prices dated 2026-12-25; Christmas, only 318 of 1,352 series moved). No Strong buys or Buys. 37 Accumulate (33 yesterday).
 - Buy call: ES ETB (242434) ≤ $490 all-in; the $469.99 listing is there for a 4th day. FS PC ETB $435 listing and Arceus VSTAR PC $260.50 listing are gone (no fill).
