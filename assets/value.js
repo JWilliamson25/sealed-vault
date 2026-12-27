@@ -114,7 +114,7 @@
       <p class="small muted">${esc(r.series)} · cards worth ${money(r.value)}${r.top90 != null ? ` · top 10 ${pct(r.top90)} in 90 days` : ""}</p>
       <table><thead><tr><th>Sealed</th><th class="num">Now</th><th class="num">Expected</th><th class="num">Gap</th></tr></thead><tbody>${priceList(r, esc)}</tbody></table>
       ${warn.length ? `<ul class="small vwarn">${warn.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
-      <p class="small vsig">${sig.length ? `Buy-under calls: ${sig.map((p) => `<a href="#p/${p.id}">${esc(FORMAT[r.products.find((x) => x.id === p.id).type])}</a> ${ctx.sigPill(p.signal)}`).join(" ")}` : "No buy-under calls: the app's price targets only cover sets with one of your chase Pokémon."}</p></article>`;
+      <p class="small vsig">${sig.length ? `Buy-under calls: ${sig.map((p) => `<a href="#p/${encodeURIComponent(p.id)}">${esc(FORMAT[r.products.find((x) => x.id === p.id).type])}</a> ${ctx.sigPill(p.signal)}`).join(" ")}` : "No buy-under calls: the app's price targets only cover sets with one of your chase Pokémon."}</p></article>`;
   }
 
   async function render(main, ctx) {
@@ -141,7 +141,7 @@
         <div class="table-wrap" style="margin-top:16px"><table><thead><tr><th>Set</th><th class="num">Card value</th><th class="num">Sealed vs expected</th><th>Last 30 days</th><th class="num">Top 10, 90d</th><th>Read</th></tr></thead><tbody id="vrows"></tbody></table></div></section>
       <details class="small muted" style="margin-top:20px"><summary>How this works</summary>
         <p>A set worth twice as much doesn't have boxes that cost twice as much, so a plain price-to-value ratio would call every valuable set cheap. Instead, each era gets a curve per format: how sealed prices rise with card value. A set's gap is how far its sealed sits from that curve, using the middle result across its formats, and it's never compared with itself. Special sets like 151, which have no booster box, are compared with other special sets.</p>
-        <p>Card value is one near-mint copy of every card, including galleries and vaults pulled from the same packs. It doesn't know pull rates, so a set can be worth a lot and still be bad to open. Sets under two years old count as still printing unless marked otherwise in config.json. Eras with fewer than ${d.rules.minPeers} comparable sets, and XY and older, where too few boxes sell, aren't judged. Heuristics, not financial advice.</p></details>`;
+        <p>Card value is one near-mint copy of every card, including galleries and vaults pulled from the same packs. It doesn't know pull rates, so a set can be worth a lot and still be bad to open. Sets under two years old count as still printing unless marked otherwise in config.json. Eras with fewer than ${esc(d.rules.minPeers)} comparable sets, and XY and older, where too few boxes sell, aren't judged. Heuristics, not financial advice.</p></details>`;
     const draw = () => {
       const sets = d.sets.filter((r) => r.series === F.era);
       const fmts = Object.keys(FORMAT).filter((f) => sets.filter((r) => r.expected[f]).length >= 3);
