@@ -2,6 +2,12 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-26
+- Audit `reports/audit/2026-12-26.md`. No Buy disputed: ES ETB [Flareon/Jolteon/Umbreon/Leafeon] ≤ $490 confirmed ($502.92 = 90d low, $469.99 listing on day 5). 38 Accumulate ✓. Recompute of all 1,486 products matches the engine (0 diffs). Celestial Storm Wait ✓ (research `buy` $2,602 ≈ rule target, #16).
+- #17 happened as predicted: the 12-18 five went to "review". ES ETB is #1 and FS PC ETB #9 in tomorrow's `--due` queue (80 long). No new issues. Commented on #17, #16 and #2.
+- Verified: 151 ETB $49.99 (Best Buy, tcgdropradar), which settles yesterday's question. OF ETB $49.99, 2023-08-11 (Target); ICv2's $59.99 is the 11-pack PC version. TWM release 2024-05-24 ✓, but the PC ETB $59.99 is unconfirmed. Celestial Storm 2018-08-03 ✓.
+- Next run: confirm the 12-27 check refreshed ES ETB and FS PC ETB. Check whether the 12-28 reprint check re-verifies PFL. Still unverified MSRPs: SWSH ETBs, the PC ETBs, TAG TEAM tin, Arceus VSTAR PC.
+
 ## 2026-12-25
 - Audit `reports/audit/2026-12-25.md`. No Buy disputed: ES ETB [Flareon/Jolteon/Umbreon/Leafeon] ≤ $490 confirmed ($502.92 = 90d low, $469.99 listing day 4). 37 Accumulate ✓. Recompute of all 1,625 products matches the engine (0 diffs). New research buy Silver Tempest ETB ≤ $151.59 confirmed as a bid (#16 pattern).
 - Opened #17: research checks expire ~11 min after the morning `--due` run skips them (floor on age), so buy calls read "review" for a day each week; `--due` backlog is 87 vs 20/day. Commented on #16 and #2.
