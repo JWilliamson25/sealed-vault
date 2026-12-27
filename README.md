@@ -85,6 +85,8 @@ Today's desk lists a sealed product under **Buy now** only after three checks:
 
 ## Sets (card values and sealed)
 
+The **Sealed vs set value** tab compares what each set's sealed product costs with what its cards are worth, against the other sets of its era (`scripts/sealed_value.py`, run by the daily price sync, no extra requests or credits). It covers every Sun & Moon to Mega Evolution set, including ones without a chase Pokémon. Thresholds can be changed under a `sealedValue` block in `config.json`; the defaults are in the script.
+
 The **Sets** tab (eras → sets → set page, with each set's sealed products alongside) prices every English set every day (`scripts/set_index.py`, workflow **Set values**, Scrydex raw near-mint, about 250–300 credits a day):
 
 - **Top 10** — the set's ten most valuable cards today (the chase basket investors buy and sealed prices follow) — and **whole set**, every card at its main printing (1st Edition and Shadowless are left out as separate markets).
