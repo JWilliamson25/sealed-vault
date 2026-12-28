@@ -88,6 +88,43 @@ def summarise(rows: list[dict], product: str, market: float | None) -> dict:
     }
 
 
+def shape(key: str, path: str, params: dict | None = None) -> dict:
+    """What a request returns, without the data itself: field names, row count and the newest sale date."""
+    try:
+        r = get(key, path, params)
+    except ApiError as e:
+        return {"error": str(e)}
+    d = r.get("data", r)
+    rows = d if isinstance(d, list) else []
+    return {"topFields": sorted(r), "dataType": type(d).__name__, "rows": len(rows),
+            "rowFields": sorted(rows[0]) if rows and isinstance(rows[0], dict) else sorted(d) if isinstance(d, dict) else [],
+            "newestSale": max((str(x.get("sold_at") or "")[:10] for x in rows if isinstance(x, dict)), default=None)}
+
+
+def diagnose(key: str) -> dict:
+    """The first run found every product but no sales. Is that the request, or have they no sealed sales?
+    Same calls with other time windows, more products, and a card that sells daily as a control (~250 credits)."""
+    out = {}
+    card = 246723  # Umbreon VMAX alternate art, TCGplayer id
+    hits = get(key, "/v1/cards", {"tcg_player_id": card, "per_page": 3}).get("data") or []
+    out["control: card found"] = len(hits)
+    if hits:
+        out["control: card sales, 90 days"] = shape(key, f"/v1/cards/{int(hits[0]['id'])}/listings/ebay", {"period": "90d", "limit": 20})
+    for pid in (242436, 242434, 503313, 283389):
+        hits = get(key, "/v1/sealed", {"tcg_player_id": pid, "per_page": 3}).get("data") or []
+        for h in hits[:1]:
+            base = f"/v1/sealed/{int(h['id'])}"
+            for label, q in (("no window", {"limit": 20}), ("365 days", {"period": "365d", "limit": 20}), ("bare 90", {"period": "90", "limit": 20})):
+                out[f"{pid}: sales, {label}"] = shape(key, base + "/listings/ebay", q)
+            out[f"{pid}: product"] = shape(key, base)
+    found = 0
+    popular = get(key, "/v1/sealed", {"name": "elite trainer box", "language": "en", "per_page": 20}).get("data") or []
+    for h in popular:
+        found += shape(key, f"/v1/sealed/{int(h['id'])}/listings/ebay", {"limit": 1}).get("rows", 0) > 0
+    out["other Elite Trainer Boxes with any sale"] = f"{found} of {len(popular)}"
+    return out
+
+
 def main():
     key = (os.environ.get("PKMNPRICES_API_KEY") or "").strip()
     if not key:
@@ -126,6 +163,12 @@ def main():
             row["error"] = str(e)
         out["products"][str(pid)] = row
         print(json.dumps(row))
+    if not any(r.get("salesFound") for r in out["products"].values()):
+        try:
+            out["diagnosis"] = diagnose(key)
+        except ApiError as e:
+            out["diagnosis"] = {"error": str(e)}
+        print(json.dumps(out["diagnosis"], indent=1))
     write_json(OUT, out, compact=False)
 
 
