@@ -664,3 +664,16 @@ tbody tr:hover { background: color-mix(in srgb, var(--slab) 6%, var(--surface));
 .vspark line { stroke: var(--ink-3); stroke-dasharray: 2 3; }
 .vspark polyline { fill: none; stroke: var(--series); stroke-width: 2; }
 .vwhy { max-width: 46ch; white-space: normal; }
+
+/* ---- picks: what changed ---- */
+.chg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 14px; }
+.chg-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-slab); padding: 12px 6px 6px; min-width: 0; }
+.chg-box h3 { margin: 0 8px 6px; font-size: .9375rem; }
+.chg-box ul { list-style: none; margin: 0; padding: 0; }
+.chg { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; padding: 7px 8px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.chg:hover { background: var(--surface-2); }
+.chg .thumb { width: 36px; height: 36px; object-fit: contain; font-size: .5rem; overflow: hidden; }
+.chg-name { font-size: .875rem; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
+.chg-val { text-align: right; font-size: .875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.chg small { display: block; font-weight: 500; font-size: .75rem; color: var(--ink-3); }
+.new-tag { display: inline-block; padding: 0 7px; border-radius: 999px; background: var(--good-bg); color: var(--good); font-weight: 700; font-size: .75rem; }

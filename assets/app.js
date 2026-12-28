@@ -6,7 +6,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt$ = E.fmt$, fmtPct = E.fmtPct;
-  const LS = { settings: "sv.settings", watch: "sv.watch", hold: "sv.holdings" };
+  const LS = { settings: "sv.settings", watch: "sv.watch", hold: "sv.holdings", seen: "sv.seenCalls" };
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
@@ -117,12 +117,82 @@
   }
 
   /* ------------------------------------------------------------- picks --- */
+  const CALLS_SHOWN = ["strong_buy", "buy", "accumulate", "review"];
+  const TIERS = { strong_buy: "Buy", buy: "Buy", accumulate: "Accumulate", review: "In review" };
+
+  /** Calls that changed since your last visit on an earlier day of prices. The comparison stays put while you
+   *  browse the same day's prices, and nothing is marked on a first visit. */
+  function sinceLastVisit(rows) {
+    if (state.since) return state.since;
+    const calls = {};
+    for (const r of rows) if (CALLS_SHOWN.includes(r.signal)) calls[r.id] = TIERS[r.signal];
+    const saved = store.get(LS.seen, null);
+    const ok = (x) => x && typeof x === "object" && typeof x.date === "string" && x.calls && typeof x.calls === "object";
+    const day = state.meta.priceDate;
+    const last = ok(saved?.now) ? saved.now : null;
+    const base = !last ? null : last.date === day ? (ok(saved.before) ? saved.before : null) : last;
+    store.set(LS.seen, { now: { date: day, calls }, before: base });
+    const entered = new Map(), left = [];
+    if (base) {
+      for (const [id, t] of Object.entries(calls)) if (base.calls[id] !== t) entered.set(id, base.calls[id] || null);
+      for (const id of Object.keys(base.calls)) { const r = state.byId.get(id); if (r && !calls[id]) left.push(r); }
+    }
+    return (state.since = { date: base?.date || null, entered, left });
+  }
+
+  /** What moved in the latest prices: real, traded products only. */
+  function whatChanged(rows) {
+    const last = state.history.lastDay;
+    const live = rows.filter((r) => !r.missingSince && !r.presale && r.price >= 20 && r.chase >= 30 && r.stats.staleDays === 0 && r.stats.recentN >= 14).map((r) => {
+      const pts = state.history.series[String(r.id)] || [];
+      const prev = pts.length > 1 && pts[pts.length - 1][0] === last && pts[pts.length - 2][0] >= last - 2 ? pts[pts.length - 2][1] : null;
+      const before = pts.filter(([d]) => d < last && d >= last - 90).map(([, v]) => v);
+      return { r, prev, d1: prev ? (r.price / prev - 1) * 100 : null, low: before.length >= 30 && r.price < Math.min(...before) };
+    });
+    // A one-day jump of 25%+ is more often a single odd sale than a move, so it waits for a second day.
+    const sane = live.filter((x) => x.d1 == null || Math.abs(x.d1) < 25);
+    const top = (list, by, n = 4) => list.slice().sort((a, b) => by(b) - by(a)).slice(0, n);
+    return {
+      crossed: top(sane.filter((x) => x.prev && x.r.target != null && ["strong_buy", "buy", "accumulate", "review"].includes(x.r.signal) && x.prev > x.r.target && x.r.price <= x.r.target), (x) => x.r.score),
+      day: top(sane.filter((x) => x.d1 != null && Math.abs(x.d1) >= 2), (x) => Math.abs(x.d1)),
+      week: top(sane.filter((x) => x.r.stats.ch7 != null && Math.abs(x.r.stats.ch7) >= 4), (x) => Math.abs(x.r.stats.ch7)),
+      lows: top(sane.filter((x) => x.low), (x) => x.r.score),
+    };
+  }
+  function changedSection(rows, since) {
+    const c = whatChanged(rows);
+    const item = (r, v) => `<li><button class="chg" data-open="${esc(r.id)}">${thumb(r)}<span class="chg-name">${esc(r.name)}<small>${esc(r.set.name)}</small></span><span class="chg-val">${v}<small>${fmt$(r.price)}</small></span></button></li>`;
+    const box = (title, list, val) => (list.length ? `<div class="chg-box"><h3>${title}</h3><ul>${list.map((x) => item(x.r, val(x))).join("")}</ul></div>` : "");
+    const fresh = [...since.entered].map(([id, was]) => ({ r: state.byId.get(id), was })).filter((x) => x.r).sort((a, b) => E.SIGNALS[a.r.signal].rank - E.SIGNALS[b.r.signal].rank || b.r.score - a.r.score);
+    const left = since.left.slice().sort((a, b) => b.score - a.score);
+    const day = new Date(state.meta.priceDate + "T00:00:00Z").toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" });
+    const boxes = [
+      box("New calls since your last visit", fresh.slice(0, 4), (x) => sigPill(x.r.signal)),
+      box("No longer a call", left.slice(0, 4).map((r) => ({ r })), (x) => sigPill(x.r.signal)),
+      box("Reached your buy-under", c.crossed, (x) => `under ${fmt$(x.r.target)}`),
+      box("Biggest moves today", c.day, (x) => pct(x.d1)),
+      box("Biggest moves this week", c.week, (x) => pct(x.r.stats.ch7)),
+      box("New 90-day lows", c.lows, (x) => `90d ${pct(x.r.stats.ch90)}`),
+    ].join("");
+    return `<section class="section"><div class="section-head"><h2>What changed</h2><span class="muted small">Prices of ${esc(day)}, for products from sets with chase cards you follow. A move isn't a buy call.</span></div>${boxes ? `<div class="chg-grid">${boxes}</div>` : `<p class="muted">Nothing worth noting moved in the latest prices.</p>`}</section>`;
+  }
+
+  /** Closest to the buy-under first, score breaking near-ties, and one per set in the first `n`. */
+  function variedPicks(list, n) {
+    const over = (r) => (r.target ? Math.max(0, r.price / r.target - 1) * 100 : 99);
+    const sorted = list.slice().sort((a, b) => (over(a) - a.score / 10) - (over(b) - b.score / 10));
+    const sets = new Set(), first = [];
+    for (const r of sorted) if (first.length < n && !sets.has(r.set.id)) { sets.add(r.set.id); first.push(r); }
+    return [...first, ...sorted.filter((r) => !first.includes(r))];
+  }
+
   function slab(r) {
+    const isNew = state.since?.entered.has(String(r.id));
     const holo = r.signal === "strong_buy";
     const pts = seriesPts(r.id, 180);
     return `<button class="slab" data-open="${esc(r.id)}">
       <div class="slab-label${holo ? " holo" : ""}">
-        <span class="slab-set">${esc(r.set.name)}</span>
+        <span class="slab-set">${isNew ? `<span class="new-tag">New</span> ` : ""}${esc(r.set.name)}</span>
         <span class="slab-name">${esc(r.name)}</span>
         <span class="grade g-${r.signal}"><b>${E.SIGNALS[r.signal].label}</b><span>score ${r.score}</span></span>
       </div>
@@ -140,7 +210,8 @@
   function renderPicks() {
     const rows = state.rows.slice();
     const buys = rows.filter((r) => ["strong_buy", "buy"].includes(r.signal)).sort((a, b) => E.SIGNALS[a.signal].rank - E.SIGNALS[b.signal].rank || b.score - a.score);
-    const acc = rows.filter((r) => r.signal === "accumulate").sort((a, b) => b.score - a.score).slice(0, 6);
+    const since = sinceLastVisit(rows);
+    const accAll = variedPicks(rows.filter((r) => r.signal === "accumulate"), 6), acc = accAll.slice(0, 6);
     const hot = rows.filter((r) => r.signal === "overheated" || r.signal === "falling").sort((a, b) => b.score - a.score);
     const pending = rows.filter((r) => r.signal === "review").sort((a, b) => E.SIGNALS[a.ruleSignal].rank - E.SIGNALS[b.ruleSignal].rank || b.score - a.score);
     const vetoed = rows.filter((r) => r.review?.fresh && ["strong_buy", "buy", "accumulate"].includes(r.ruleSignal) && !["strong_buy", "buy", "accumulate"].includes(r.signal));
@@ -153,16 +224,19 @@
       <p class="lede">Sealed products from sets carried by ${esc(settings().chasePokemon.slice(0, 4).map((c) => c.name).join(", "))} and the rest of your chase list, scored for a 4+ year hold. “Buy under” is the price I'd be happy paying today.</p>
       <p class="small muted">Nothing is listed as a buy until it passes three checks: today's prices (no more than 2 days old) with the buy-under capped near its 30-day low; a floor check (no new lows for two weeks); and a research check of recent sold prices and restock/reprint news, done daily by Claude and good for 7 days. ${lastCheck ? `Last research check: ${lastCheck.toLocaleDateString(undefined, { month: "short", day: "numeric" })} — ${Object.keys(state.reviews.products || {}).length} products reviewed${vetoed.length ? `, ${vetoed.length} turned down` : ""}.` : "No research checks have run yet."}</p>
       <div class="controls"><button class="btn" id="brief">Ask Claude about today's picks</button></div>
+      ${changedSection(rows, since)}
       ${near.length ? `<section class="section"><div class="section-head"><h2>Your watchlist hit its targets</h2></div><div class="slabs">${near.map(slab).join("")}</div></section>` : ""}
       <section class="section">
         <div class="section-head"><h2>Buy now</h2><span class="muted small">${buys.length} products at or under target</span></div>
         ${buys.length ? `<div class="slabs">${buys.map(slab).join("")}</div>` : `<div class="empty">${pending.length ? `Nothing has passed all three checks yet — ${pending.length} products pass the price rules and are waiting on the research check below.` : `Nothing is a buy today${noCall ? ` — and ${noCall} products don't have enough data for a call yet` : ""}. That's normal — patience is most of this game.`}</div>`}
       </section>
       ${pending.length ? `<section class="section"><div class="section-head"><h2>Waiting on the research check</h2><span class="muted small">${pending.length} pass the price rules — not a buy until Claude checks recent sales and restock news (about 20 a day, best first)</span></div><div class="slabs">${pending.slice(0, 8).map(slab).join("")}</div>${pending.length > 8 ? `<p class="small muted">…and ${pending.length - 8} more in the queue. All sealed → filter “In review” to see them.</p>` : ""}</section>` : ""}
-      ${acc.length ? `<section class="section"><div class="section-head"><h2>Worth accumulating slowly</h2><span class="muted small">Strong sets a little above target — buy a piece, not the position</span></div><div class="slabs">${acc.map(slab).join("")}</div></section>` : ""}
+      ${acc.length ? `<section class="section"><div class="section-head"><h2>Worth accumulating slowly</h2><span class="muted small">Closest to their buy-under first, one per set — buy a piece, not the position</span></div><div class="slabs" id="acc">${acc.map(slab).join("")}</div>${accAll.length > acc.length ? `<p><button class="btn" id="acc-all">Show all ${accAll.length}</button></p>` : ""}</section>` : ""}
       ${singlesTeaser()}
       ${hot.length ? `<section class="section"><div class="section-head"><h2>Hold off</h2><span class="muted small">Spiking or still sliding — wait for these to settle</span></div><div class="slabs">${hot.map(slab).join("")}</div></section>` : ""}`;
     $("#brief").onclick = () => askClaude(deskBrief(buys, acc, hot));
+    const more = $("#acc-all");
+    if (more) more.onclick = () => { $("#acc").innerHTML = accAll.map(slab).join(""); more.parentElement.remove(); };
   }
 
   function deskBrief(buys, acc, hot) {
