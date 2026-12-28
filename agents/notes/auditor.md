@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-27
+- Audit `reports/audit/2026-12-27.md`. No Buy disputed: ES ETB [Flareon/Jolteon/Umbreon/Leafeon] ≤ $490 confirmed ($501.56, new 90d low; $469.99 listing day 6; research refreshed but no sold newer than 12-23). 41 Accumulate ✓. Recompute of all 1,484 products matches the engine (0 diffs). FS PC ETB cap $430 = min(research, rule) ✓.
+- Minor analyst slips: ES ETB 90d −12.1% (not −11.8%); FS ETB target is 5% under its 30d low (not 3% over); "308 of 1,623" mixes bases (308/1,484, 376/1,623).
+- #17 moved to the 12-19 batch (ES ETB Set of 2, Celebrations ETB); they're #2 and #10 in the 76-long queue. Commented on #17 and #2. No new issues.
+- New data problem, not filed: SWSH ETB $49.99 era rule is contested. Target's ST ETB listing shows $39.99 (street date 2022-11-09), Zulu's ES ETB $39.99; Bill's Archive $49.99 is "from memory". Affects 9 ETBs' multiples only, no targets.
+- Next run: check that the 12-28 reprint check settles PFL print status (research says in print) and that the 12-19 pair is refreshed. Find an archived 2021–22 source for SWSH ETB MSRP.
+
 ## 2026-12-26
 - Audit `reports/audit/2026-12-26.md`. No Buy disputed: ES ETB [Flareon/Jolteon/Umbreon/Leafeon] ≤ $490 confirmed ($502.92 = 90d low, $469.99 listing on day 5). 38 Accumulate ✓. Recompute of all 1,486 products matches the engine (0 diffs). Celestial Storm Wait ✓ (research `buy` $2,602 ≈ rule target, #16).
 - #17 happened as predicted: the 12-18 five went to "review". ES ETB is #1 and FS PC ETB #9 in tomorrow's `--due` queue (80 long). No new issues. Commented on #17, #16 and #2.
