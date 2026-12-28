@@ -2,11 +2,11 @@
 
 | Agent | Charter | Runs | Picks up issues labeled |
 |---|---|---|---|
-| Elowyn, project manager | `elowyn-pm.md` | When the owner chats with her, and daily ~6:40 pm Central to review and merge | `team-meeting` |
+| Elowyn, project manager | `elowyn-pm.md` | When the owner chats with her, and to review and merge after security (daily run planned, not scheduled yet) | `team-meeting` |
 | Market analyst | `market-analyst.md` | Daily, ~8:20 pm Central | `agent:analyst` |
 | Auditor | `auditor.md` | Daily, ~9:20 pm Central | `agent:auditor` |
 | UI designer and product scout | `product-scout.md` | Mondays and Thursdays, ~11:45 am Central | `agent:scout` |
-| Developer | `developer.md` | Daily, ~12:50 pm Central | `agent:dev` + `approved` or `bug` |
+| Developer | `developer.md` | Not scheduled yet (planned: daily, ~12:50 pm Central) | `agent:dev` + `approved` or `bug` |
 | Security reviewer | `security.md` | Daily, ~5:45 pm Central | `agent:security` |
 | Research check (analyst's field work) | scheduled-task prompt | Daily, 6:23 am Central | gates buys via `data/reviews.json`, `data/card_facts.json` |
 | Reprint check (analyst's field work) | scheduled-task prompt | Mondays, 8:36 am Central | print status in `config.json` → `setOverrides` |
