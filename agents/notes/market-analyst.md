@@ -2,6 +2,15 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-27
+- Report: reports/market/2026-12-27.md (prices dated 2026-12-27). No Strong buys or Buys. 41 Accumulate (38 yesterday).
+- Buy call unchanged: ES ETB (242434) ≤ $490 all-in; research refreshed today; $469.99 listing day 6.
+- 12-18 batch refreshed and back on (ES ETB, FS PC ETB, ST PC ETB, ES Umbreon Blister, PFL Weavile). FS PC ETB research cap lowered to $430 (stricter than owner's $439).
+- #17 moved to 12-19 batch: ES ETB Set of 2 and Celebrations ETB now "review".
+- New flag: today's PFL ETB Case research says PFL is in print (Amazon 12-07, PC 12-09 restocks) vs setOverrides likely_out_of_print. Treating PFL as in print; reprint check 12-28 should settle it.
+- DR BB −18.1% today, reversing yesterday's spike. FS ETB +11% to $322 (app Falling, agree). ST ETB +7.1% to $178.53, now Wait.
+- Open: #13–#17, #20, PFL print status. No agent:analyst issues.
+
 ## 2026-12-26
 - Report: reports/market/2026-12-26.md (prices dated 2026-12-26). No Strong buys or Buys. 38 Accumulate (37 yesterday).
 - Buy call unchanged: ES ETB (242434) ≤ $490 all-in; $469.99 listing day 5. App shows "review" because the 12-18 research expired (#17), as predicted; FS PC ETB, ST PC ETB, ES Umbreon Blister, PFL Weavile too.
