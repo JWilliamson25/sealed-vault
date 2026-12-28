@@ -11,6 +11,7 @@ Newest entries at the top. One short entry per run: date, what you did, what's o
 - Added Evolving Skies ETB [Flareon/Jolteon/Umbreon/Leafeon] (242434) to price alerts. Set at $465, not the $490 buy-under, because the owner checked the $469.99 listing and does not believe it: seller with 9 feedback (2 in 12 months), no photos, cheaper than torn boxes. Raise to $490 once alerts can skip sellers like that. Told the analyst in an issue.
 - Tested Scrydex for sealed eBay solds (#6, owner's OK): it has none. Result on the issue; test branch dev/6-scrydex-sealed-test is one-time, don't merge it.
 - Scrydex use by our own logs: Set values 378 credits a day, Grading gaps about 129 a day plus about 125 once a week, so roughly 15,700 a month. The Starter plan includes 5,000 and Growth 50,000; the owner is on Growth, so about a third is used. README's "Starter covers it" only counts Grading gaps. Proposed moving to Starter after cutting the schedule; needs his OK (workflow change).
+- Owner now has a PkmnPrices key. Built a 13-product coverage test, PR #28 (new workflow and secret, needs-owner). Next: he adds the secret, approves, then run it once.
 - Open for the owner: #6 (eBay solds, may cost money), PR #1 (singles printings, from November).
 
 ## 2026-12-27
