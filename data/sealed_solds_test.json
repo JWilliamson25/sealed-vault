@@ -1,5 +1,5 @@
 {
- "ranAt": "2026-12-28T21:44:55+00:00",
+ "ranAt": "2026-12-28T21:50:56+00:00",
  "priceDate": "2026-12-28",
  "days": 90,
  "source": "Sold eBay listings via PkmnPrices; summary figures only",
@@ -173,5 +173,271 @@
    "medianVsMarketPct": null,
    "moreAvailable": false
   }
+ },
+ "diagnosis": {
+  "control: card found": 1,
+  "control: card sales, 90 days": {
+   "topFields": [
+    "data",
+    "pagination"
+   ],
+   "dataType": "list",
+   "rows": 20,
+   "rowFields": [
+    "attribution",
+    "currency",
+    "grade",
+    "grade_qualifier",
+    "grader",
+    "id",
+    "ingested_at",
+    "listing_url",
+    "price",
+    "sale_type",
+    "seller_country",
+    "sold_at",
+    "title",
+    "updated_at",
+    "variant"
+   ],
+   "newestSale": "2026-12-26"
+  },
+  "242436: sales, no window": {
+   "topFields": [
+    "data",
+    "pagination"
+   ],
+   "dataType": "list",
+   "rows": 0,
+   "rowFields": [],
+   "newestSale": null
+  },
+  "242436: sales, 365 days": {
+   "topFields": [
+    "data",
+    "pagination"
+   ],
+   "dataType": "list",
+   "rows": 0,
+   "rowFields": [],
+   "newestSale": null
+  },
+  "242436: sales, bare 90": {
+   "topFields": [
+    "data",
+    "pagination"
+   ],
+   "dataType": "list",
+   "rows": 0,
+   "rowFields": [],
+   "newestSale": null
+  },
+  "242436: product": {
+   "topFields": [
+    "barcodes",
+    "cardmarket_available_items",
+    "cardmarket_product_id",
+    "cardmarket_url",
+    "id",
+    "image_url",
+    "name",
+    "prices",
+    "set",
+    "tcg_player_id"
+   ],
+   "dataType": "dict",
+   "rows": 0,
+   "rowFields": [
+    "barcodes",
+    "cardmarket_available_items",
+    "cardmarket_product_id",
+    "cardmarket_url",
+    "id",
+    "image_url",
+    "name",
+    "prices",
+    "set",
+    "tcg_player_id"
+   ],
+   "newestSale": null
+  },
+  "242434: sales, no window": {
+   "topFields": [
+    "data",
+    "pagination"
+   ],
+   "dataType": "list",
+   "rows": 0,
+   "rowFields": [],
+   "newestSale": null
+  },
+  "242434: sales, 365 days": {
+   "topFields": [
+    "data",
+    "pagination"
+   ],
+   "dataType": "list",
+   "rows": 0,
+   "rowFields": [],
+   "newestSale": null
+  },
+  "242434: sales, bare 90": {
+   "topFields": [
+    "data",
+    "pagination"
+   ],
+   "dataType": "list",
+   "rows": 0,
+   "rowFields": [],
+   "newestSale": null
+  },
+  "242434: product": {
+   "topFields": [
+    "barcodes",
+    "cardmarket_available_items",
+    "cardmarket_product_id",
+    "cardmarket_url",
+    "id",
+    "image_url",
+    "name",
+    "prices",
+    "set",
+    "tcg_player_id"
+   ],
+   "dataType": "dict",
+   "rows": 0,
+   "rowFields": [
+    "barcodes",
+    "cardmarket_available_items",
+    "cardmarket_product_id",
+    "cardmarket_url",
+    "id",
+    "image_url",
+    "name",
+    "prices",
+    "set",
+    "tcg_player_id"
+   ],
+   "newestSale": null
+  },
+  "503313: sales, no window": {
+   "topFields": [
+    "data",
+    "pagination"
+   ],
+   "dataType": "list",
+   "rows": 0,
+   "rowFields": [],
+   "newestSale": null
+  },
+  "503313: sales, 365 days": {
+   "topFields": [
+    "data",
+    "pagination"
+   ],
+   "dataType": "list",
+   "rows": 0,
+   "rowFields": [],
+   "newestSale": null
+  },
+  "503313: sales, bare 90": {
+   "topFields": [
+    "data",
+    "pagination"
+   ],
+   "dataType": "list",
+   "rows": 0,
+   "rowFields": [],
+   "newestSale": null
+  },
+  "503313: product": {
+   "topFields": [
+    "barcodes",
+    "cardmarket_available_items",
+    "cardmarket_product_id",
+    "cardmarket_url",
+    "id",
+    "image_url",
+    "name",
+    "prices",
+    "set",
+    "tcg_player_id"
+   ],
+   "dataType": "dict",
+   "rows": 0,
+   "rowFields": [
+    "barcodes",
+    "cardmarket_available_items",
+    "cardmarket_product_id",
+    "cardmarket_url",
+    "id",
+    "image_url",
+    "name",
+    "prices",
+    "set",
+    "tcg_player_id"
+   ],
+   "newestSale": null
+  },
+  "283389: sales, no window": {
+   "topFields": [
+    "data",
+    "pagination"
+   ],
+   "dataType": "list",
+   "rows": 0,
+   "rowFields": [],
+   "newestSale": null
+  },
+  "283389: sales, 365 days": {
+   "topFields": [
+    "data",
+    "pagination"
+   ],
+   "dataType": "list",
+   "rows": 0,
+   "rowFields": [],
+   "newestSale": null
+  },
+  "283389: sales, bare 90": {
+   "topFields": [
+    "data",
+    "pagination"
+   ],
+   "dataType": "list",
+   "rows": 0,
+   "rowFields": [],
+   "newestSale": null
+  },
+  "283389: product": {
+   "topFields": [
+    "barcodes",
+    "cardmarket_available_items",
+    "cardmarket_product_id",
+    "cardmarket_url",
+    "id",
+    "image_url",
+    "name",
+    "prices",
+    "set",
+    "tcg_player_id"
+   ],
+   "dataType": "dict",
+   "rows": 0,
+   "rowFields": [
+    "barcodes",
+    "cardmarket_available_items",
+    "cardmarket_product_id",
+    "cardmarket_url",
+    "id",
+    "image_url",
+    "name",
+    "prices",
+    "set",
+    "tcg_player_id"
+   ],
+   "newestSale": null
+  },
+  "other Elite Trainer Boxes with any sale": "6 of 20"
  }
 }
