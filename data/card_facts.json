@@ -887,6 +887,46 @@
    ],
    "verified": "2026-12-08"
   },
+  "264206": {
+   "name": "Umbreon VMAX — SWSH09: Brilliant Stars Trainer Gallery TG23/TG30",
+   "longLow": {
+    "price": 76.12,
+    "date": "2026-01-31"
+   },
+   "longHigh": {
+    "price": 125.44,
+    "date": "2026-07-11"
+   },
+   "sold": {
+    "low": 65.99,
+    "high": 95.0,
+    "median": 80.0,
+    "date": "2026-12-27"
+   },
+   "psa10Sold": {
+    "low": 139.5,
+    "high": 267.74,
+    "date": "2026-12-27"
+   },
+   "psa9Sold": {
+    "price": 105.0,
+    "date": "2026-12-27"
+   },
+   "pop": {
+    "psa10": 14588,
+    "date": "2026-12-26",
+    "total": 20770
+   },
+   "reprint": "none",
+   "hype": "Moonbreon spillover; Umbreon in 30th-anniversary products (JP Espeon & Umbreon deck Sep-26)",
+   "note": "2026-12-28: Ceiling not found (PokemonWizard undated $999 range likely outlier). Low/high are market prices (Bleeding Cool 01-31, pokescope 07-11). Market slid $122 Jul -> $81.68 Dec avg. 18 NM raw solds 12-05..12-27 $66-95 med ~$80. PSA 10 mostly $190-225 (12-14..12-27); PSA 9 ~$105 (12-22). Huge pop, ~70% gem rate.",
+   "sources": [
+    "https://pricecharting.com/game/pokemon-brilliant-stars/umbreon-vmax-tg23",
+    "https://pokescope.app/card/swsh9tg-TG23/",
+    "https://www.pokeinvest.io/card/brilliant-stars/umbreon-vmax-tg23"
+   ],
+   "verified": "2026-12-27"
+  },
   "264207": {
    "name": "Umbreon V — SWSH09: Brilliant Stars Trainer Gallery TG22/TG30",
    "longHigh": {
@@ -1929,29 +1969,31 @@
     "date": "2026-10-15"
    },
    "sold": {
-    "low": 140.0,
-    "high": 180.0,
-    "median": 159.0,
-    "date": "2026-12-18"
+    "low": 135.0,
+    "high": 160.0,
+    "median": 150.0,
+    "date": "2026-12-27"
    },
    "psa9Sold": {
-    "price": 300.0,
-    "date": "2026-12-18"
+    "price": 239.51,
+    "date": "2026-12-27"
    },
    "pop": {
-    "psa10": 347,
-    "date": "2026-12-09"
+    "psa10": 358,
+    "date": "2026-12-27",
+    "total": 1470
    },
    "reprint": "none",
    "hype": "Mew in focus from 30th Celebration (Sep-26) and WotC nostalgia",
-   "note": "2026-12-19: Non-holo 2002 league promo. Ceiling $250 (2026-10-04, pokescope); excluded $299.95 (10-09, 'PSA worthy'). Low/high are pokescope market (Jun-Dec 2026 only). 12 raw solds 11-20..12-13 $140-180 med $159; latest $150 (12-13). PSA 9 $239.51-405 (11-30..12-14). PSA 10 $240 Jul-25 -> ~$2.2k (12-07). Pop total not reliable (pikawiz garbled).",
+   "note": "2026-12-28: 7 NM raw solds 12-13..12-24 $135-160 med $150 (3 TCGplayer NM at $149-150); prior window med $159 - drifting down. PSA 9 $239.51 (12-14); PSA 10 latest $2,233.82 Goldin (12-07). Pop 358 PSA 10/1,470 total (pokeinvest 12-27). 30th Celebration Mews are different art.",
    "sources": [
     "https://www.pricecharting.com/game/2386848",
     "https://www.pokemonwizard.com/cards/87397/mew-47",
     "https://pokescope.app/card/basep-47/",
-    "https://www.pikawiz.com/card/wotcpromo/mew/47"
+    "https://www.pikawiz.com/card/wotcpromo/mew/47",
+    "https://www.pokeinvest.io/pop-report/promos/wizards-era"
    ],
-   "verified": "2026-12-18",
+   "verified": "2026-12-27",
    "ceiling": {
     "price": 250.0,
     "date": "2026-10-15"
@@ -1963,7 +2005,7 @@
    "psa10Sold": {
     "low": 1675.0,
     "high": 3629.88,
-    "date": "2026-12-18"
+    "date": "2026-12-27"
    }
   },
   "87401": {
@@ -2249,28 +2291,28 @@
     "date": "2026-10-15"
    },
    "sold": {
-    "low": 105.0,
-    "high": 130.0,
+    "low": 80.47,
+    "high": 165.92,
     "median": 125.0,
-    "date": "2026-12-18"
+    "date": "2026-12-27"
    },
    "psa9Sold": {
-    "price": 3550.0,
-    "date": "2026-12-18"
+    "price": 2201.0,
+    "date": "2026-12-27"
    },
    "pop": {
     "psa10": 7,
-    "date": "2026-12-19",
-    "total": 464
+    "date": "2026-12-13",
+    "total": 445
    },
    "reprint": "none",
    "hype": "Fall-2026 delta-species/Holon run-up fading; 30th-anniversary Pikachu attention",
-   "note": "2026-12-19: Reverse holo. Ceiling $599.99 (2026-09-27, 2026-10-13); excluded $1,500 outlier (10-21). New raw ~$105 (~12-08) and ~$80 (late Nov) show softening; 39-sale raw median $145. PSA 9 $3,375 (11-19), $3,550 (11-22); last PSA 10 $20,101 (2026-08-09). No 2025 data before Sep ($104.75).",
+   "note": "2026-12-28: Raw solds thin: 6 sales ~11-29..12-16 $80-166 med ~$125; only new one $124.50 (12-16). PSA 9 $2,201 (12-20), down from $3,550 (11-22). Oct raw prints $649-1,500 likely graded/misfiled - ceiling unreliable. Pop 7/445 (pokeinvest 12-13).",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-holon-phantoms/pikachu-reverse-holo-79",
     "https://www.pokeinvest.io/card/holon-phantoms/pikachu-reverse-holo-79"
    ],
-   "verified": "2026-12-18"
+   "verified": "2026-12-27"
   },
   "89643": {
    "name": "Surfing Pikachu — WoTC Promo 28/53",
