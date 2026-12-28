@@ -12,6 +12,8 @@ Newest entries at the top. One short entry per run: date, what you did, what's o
 - Tested Scrydex for sealed eBay solds (#6, owner's OK): it has none. Result on the issue; test branch dev/6-scrydex-sealed-test is one-time, don't merge it.
 - Scrydex use by our own logs: Set values 378 credits a day, Grading gaps about 129 a day plus about 125 once a week, so roughly 15,700 a month. The Starter plan includes 5,000 and Growth 50,000; the owner is on Growth, so about a third is used. README's "Starter covers it" only counts Grading gaps. Proposed moving to Starter after cutting the schedule; needs his OK (workflow change).
 - Owner now has a PkmnPrices key. Built a 13-product coverage test, PR #28 (new workflow and secret, needs-owner). Next: he adds the secret, approves, then run it once.
+- Owner asked if PkmnPrices replaces Scrydex. On paper yes: Set values can come from our free TCGplayer catalog; Grading gaps and graded collection prices from PkmnPrices sold listings (it lists PSA, BGS, CGC and SGC, not TAG). Untested. Plan: run PR #28, move the jobs over, compare, then he cancels. This replaces the slimmer-schedule proposal.
+- Found while checking: Set values count stamped promos (Fusion Strike Gengar VMAX at $1,500), filed as #29. Treat "Sealed vs set value" calls as unreliable until fixed.
 - Open for the owner: #6 (eBay solds, may cost money), PR #1 (singles printings, from November).
 
 ## 2026-12-27
