@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Save exactly what Scrydex returns for a few known cards (about 6 credits), to diagnose missing data.
+"""One-time question for Scrydex: does it have sold (eBay) listings for sealed products? (#6)
 
-The Grading gaps and Set values runs of Dec 2026 got raw prices from Scrydex's bulk endpoints but no
-graded prices and no trends, although the Oct 2026 singles import got PSA 10 prices from the same search.
-This asks for cards that had a PSA 10 price in October three ways (search, expansion card list, single
-card) plus one card's sold listings, and writes the raw responses to data/scrydex_probe.json.
+Its docs only list /cards/<id>/listings. This asks for three sealed products we track in the ways that could
+work, plus one card as a control, and saves a short summary of each answer to data/scrydex_probe.json. The repo
+is public, so only counts, field names and up to 3 dated prices are saved: no titles, links or account details.
+About 10 credits, 15 at most.
 
   python scripts/scrydex_probe.py
 """
@@ -21,51 +21,57 @@ from common import DATA, write_json  # noqa: E402
 from scrydex_import import Api  # noqa: E402
 
 OUT = DATA / "scrydex_probe.json"
+MAX_CREDITS = 15
+PRODUCTS = (242436, 242434, 247673)  # Evolving Skies Booster Box, Evolving Skies ETB, Fusion Strike PC ETB
+CONTROL_CARD = "swsh7-215"           # Umbreon VMAX: card listings are known to work
+SAFE = ("source", "price", "currency", "sold_at", "variant", "condition")
 
 
-def trim(card: dict) -> dict:
-    """Keep what matters for prices; drop attacks, rules and the like."""
-    keep = ("id", "name", "number", "printed_number", "rarity", "language_code")
-    out = {k: card.get(k) for k in keep}
-    out["expansion"] = {k: (card.get("expansion") or {}).get(k) for k in ("id", "name", "language_code")}
-    out["variants"] = [{k: v.get(k) for k in v if k != "images"} for v in card.get("variants") or []]
-    return out
+def summary(resp) -> dict:
+    if resp is None:
+        return {"result": "404 not found"}
+    data = resp.get("data")
+    if isinstance(data, list):
+        rows = [r for r in data if isinstance(r, dict)]
+        return {"result": "list", "count": len(rows), "total": resp.get("total_count", resp.get("totalCount")),
+                "fields": sorted({k for r in rows for k in r}), "sample": [{k: r.get(k) for k in SAFE} for r in rows[:3]]}
+    if isinstance(data, dict):
+        found = {k: len(data[k]) for k in data if "listing" in k.lower() and isinstance(data[k], list)}
+        return {"result": "object", "name": data.get("name"), "fields": sorted(data), "listings": found}
+    return {"result": "empty"}
 
 
 def main():
     key, team = os.environ.get("SCRYDEX_API_KEY"), os.environ.get("SCRYDEX_TEAM_ID")
     if not key or not team:
         sys.exit("SCRYDEX_API_KEY and SCRYDEX_TEAM_ID aren't set.")
-    api = Api(key, team, 40)
-    report = json.loads((DATA / "scrydex_singles_report.json").read_text())
-    known = [m for m in report["matched"] if m.get("psa10") and m.get("scrydexId")][:2]
-    out = {"ranAt": datetime.now(timezone.utc).isoformat(), "known": known, "calls": []}
+    api = Api(key, team, MAX_CREDITS)
+    matched = {m["tcgplayerId"]: m for m in json.loads((DATA / "scrydex_report.json").read_text())["matched"]}
+    out = {"ranAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "question": "sold listings for sealed products (#6)", "calls": []}
 
-    def call(label, path, params):
+    def call(label: str, path: str, params: dict):
+        row = {"label": label, "path": path, "params": params}
         try:
-            r = api.get(path, params) or {}
-            data = r.get("data")
-            if isinstance(data, list):
-                data = [trim(c) if isinstance(c, dict) and "variants" in c else c for c in data[:3]]
-            elif isinstance(data, dict) and "variants" in data:
-                data = trim(data)
-            out["calls"].append({"label": label, "path": path, "params": params,
-                                 "top_keys": sorted(k for k in r if k != "data"), "data": data})
-        except Exception as e:  # keep going; the error itself is the finding
-            out["calls"].append({"label": label, "path": path, "params": params, "error": str(e)[:500]})
+            row.update(summary(api.get(path, params)))
+        except (Exception, SystemExit) as e:  # a refusal is a finding too; keep only its first line
+            row["error"] = (str(e).splitlines() or [type(e).__name__])[0][:200]
+        out["calls"].append(row)
+        print(json.dumps(row))
 
-    first = known[0] if known else {"scrydexId": "swsh7-215", "scrydex": "Umbreon VMAX"}
-    sid, exp = first["scrydexId"], first["scrydexId"].rsplit("-", 1)[0]
-    call("search, include=prices", "/pokemon/v1/cards", {"q": f'id:"{sid}"', "include": "prices", "page_size": 3})
-    call("search by name, include=prices", "/pokemon/v1/cards", {"q": f'name:"{first["scrydex"]}"', "include": "prices", "page_size": 3})
-    call("expansion card list, include=prices", f"/pokemon/v1/expansions/{exp}/cards", {"include": "prices", "page_size": 3})
-    for m in known:
-        call(f"single card {m['scrydexId']}, include=prices", f"/pokemon/v1/cards/{m['scrydexId']}", {"include": "prices"})
-    call("single card, include=pop_reports", f"/pokemon/v1/cards/{sid}", {"include": "pop_reports"})
-    call("sold listings, 180 days", f"/pokemon/v1/cards/{sid}/listings", {"days": 180, "page_size": 5})
+    recent = {"days": 90, "page_size": 5}
+    call("control: card sold listings", f"/pokemon/v1/cards/{CONTROL_CARD}/listings", recent)
+    for pid in PRODUCTS:
+        m = matched.get(pid)
+        if not m:
+            out["calls"].append({"label": f"{pid}: no Scrydex match on file"})
+            continue
+        sid, name = m["scrydexId"], m["tcgplayer"]
+        call(f"{name}: sealed listings", f"/pokemon/v1/sealed/{sid}/listings", recent)
+        call(f"{name}: card listings with the sealed id", f"/pokemon/v1/cards/{sid}/listings", recent)
+        call(f"{name}: include=listings", f"/pokemon/v1/sealed/{sid}", {"include": "listings"})
     out["creditsUsed"] = api.used
     write_json(OUT, out)
-    print(f"Saved {len(out['calls'])} responses to {OUT.name}. Credits used: {api.used}.")
+    print(f"Credits used: {api.used}")
 
 
 if __name__ == "__main__":
