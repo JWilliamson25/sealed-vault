@@ -20,6 +20,12 @@ const rows = ctx.Singles.analyse({ singles, history: J("data/singles_history.jso
   sealedHistory: J("data/history.json", { series: {} }), settings, facts: J("data/card_facts.json", { cards: {} }) });
 const one = process.argv[2];
 const BUY = ["strong_buy", "buy", "accumulate", "verify"];
+// Due: no fresh check, or one that runs out before tomorrow's run (#17). The app drops a check once it is
+// REVIEW_DAYS + 1 days old, so a check already REVIEW_DAYS old can't wait for the next daily run.
+const ageDays = (r) => (Date.now() - Date.parse(r.review.reviewedAt)) / 86400000;
+const expiring = (r) => !!r.review?.fresh && ageDays(r) >= ctx.Engine.REVIEW_DAYS;
+const atRisk = (r) => expiring(r) && ["strong_buy", "buy", "accumulate"].includes(r.signal); // shown as a call today: check these first
+const isDue = (r) => !r.review?.fresh || expiring(r);
 const slim = (r) => ({ id: r.id, name: r.name, group: r.group || r.setName, number: r.number, tier: r.tierLabel, price: r.price, target: r.target,
   signal: r.signal, score: r.score, pillars: r.pillars, longKnown: r.longKnown, factsVerified: r.facts?.verified || null, missing: r.missing,
   rulesSay: r.ruleSignal, rulesTarget: r.ruleTarget, lowestListing: r.low ?? null, lang: r.lang, sub: r.sub,
@@ -29,7 +35,7 @@ const slim = (r) => ({ id: r.id, name: r.name, group: r.group || r.setName, numb
 const b = settings.singles;
 const inBudget = (r) => r.price >= b.budgetMin && r.price <= b.budgetMax;
 const out = one === "--due"
-  ? rows.filter((r) => BUY.includes(r.ruleSignal) && !r.review?.fresh && inBudget(r)).sort((x, y) => ctx.Engine.SIGNALS[x.ruleSignal].rank - ctx.Engine.SIGNALS[y.ruleSignal].rank || y.score - x.score).map(slim)
+  ? rows.filter((r) => BUY.includes(r.ruleSignal) && isDue(r) && inBudget(r)).sort((x, y) => atRisk(y) - atRisk(x) || ctx.Engine.SIGNALS[x.ruleSignal].rank - ctx.Engine.SIGNALS[y.ruleSignal].rank || y.score - x.score).map(slim)
   : one === "--buys" ? rows.filter((r) => ["strong_buy", "buy", "accumulate"].includes(r.signal)).map(slim)
   : one ? rows.filter((r) => String(r.id) === one).map(slim) : rows.map(slim);
 process.stdout.write(JSON.stringify(out, null, one && !one.startsWith("--") ? 1 : 0) + "\n");

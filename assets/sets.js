@@ -201,8 +201,11 @@
   function sealedFor(r, sealedRows) {
     const want = norm(r.name);
     if (!want) return [];
-    const same = (n) => { const x = norm(n); return x === want || (want.length >= 3 && (x.endsWith(" " + want) || x === want)); };
-    return (sealedRows || []).filter((p) => p.set && p.set.kind !== "catchall" && same(p.set.name));
+    const rows = (sealedRows || []).filter((p) => p.set && p.set.kind !== "catchall");
+    // "XY - Evolutions" names its series with a dash. Exact names win; the ends-with match is only a fallback,
+    // or XY Evolutions also picks up Prismatic Evolutions (#20).
+    const exact = rows.filter((p) => [p.set.name, String(p.set.name).replace(/^[a-z0-9&]{1,8}\s+-\s+/i, "")].some((n) => norm(n) === want));
+    return exact.length || want.length < 3 ? exact : rows.filter((p) => norm(p.set.name).endsWith(" " + want));
   }
   const SIG_ORDER = ["strong_buy", "buy", "verify", "accumulate", "wait", "overheated", "falling", "pass", "no_call"];
   const bestSealed = (list) => list.slice().sort((a, b) => SIG_ORDER.indexOf(a.signal) - SIG_ORDER.indexOf(b.signal) || b.score - a.score)[0];

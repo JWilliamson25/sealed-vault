@@ -522,6 +522,7 @@
       const rvAge = rv?.reviewedAt ? Math.floor((Date.now() - Date.parse(rv.reviewedAt)) / 86400000) : null;
       const rvFresh = !!rv && rvAge != null && rvAge <= 7 && (!rv.priceAtReview || Math.abs(price / rv.priceAtReview - 1) <= 0.07);
       const review = rv ? { ...rv, ageDays: rvAge, fresh: rvFresh } : null;
+      const upTo = !!rv && !!rv.maxPrice && (rv.verdict === "lower" || (rv.verdict === "buy" && rv.priceAtReview > rv.maxPrice)); // #16
       if (BUY.includes(signal)) {
         if (!rvFresh) {
           guard.push(rv ? `The last research check (${rv.reviewedAt.slice(0, 10)}) is ${rvAge > 7 ? "too old" : "from a different price"} — waiting on a fresh one.` : "Passes the price rules; waiting on the daily research check (its long-run price range, recent sold prices, PSA data and reprint news) before it's called a buy.");
@@ -535,8 +536,8 @@
           if (price > target * (signal === "accumulate" ? 1.08 : 1)) { signal = "wait"; guard.push(`Research check ${rv.reviewedAt.slice(0, 10)} would pay at most ${E.fmt$(rv.maxPrice)} — wait for that price.`); }
           else {
             if (signal === "verify") signal = "buy"; // the check looked up what "Check first" asked for
-            if (rv.verdict === "lower" && signal === "strong_buy") signal = "buy";
-            guard.push(`Research check ${rv.reviewedAt.slice(0, 10)}: ${rv.verdict === "lower" ? `buy, but only up to ${E.fmt$(rv.maxPrice)}` : "agrees"} — ${rv.summary}`);
+            if (upTo && signal === "strong_buy") signal = "buy";
+            guard.push(`Research check ${rv.reviewedAt.slice(0, 10)}: ${upTo ? `buy, but only up to ${E.fmt$(rv.maxPrice)}` : "agrees"} — ${rv.summary}`);
           }
         }
       }

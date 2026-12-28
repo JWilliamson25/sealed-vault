@@ -5,7 +5,7 @@ The app lists a sealed product as a buy only when the price rules say buy AND a 
 last 7 days agrees (and the price is still within 7% of the price checked). A check looks at recent sold
 prices (last 2-4 weeks), restocks, reprints and other news, and records a verdict:
 
-  buy    agree at today's price (maxPrice = the most worth paying)
+  buy    agree at today's price (maxPrice = the most worth paying, at or above the price checked)
   lower  buy only at or under maxPrice (lower than the app's buy-under)
   wait   not yet (still falling, restock coming, sold prices lower than market...); maxPrice = where it would be a buy
   skip   not a good hold at any sensible price
@@ -72,6 +72,9 @@ def main(argv: list[str]):
         sys.exit("price=… (today's market price that was checked) is required; max=… must be a number")
     if verdict in ("buy", "lower") and mx is None:
         sys.exit("verdict buy/lower needs max=…")
+    if verdict == "buy" and mx < price:
+        verdict = "lower"  # "buy" means at today's price; a cap under it is "buy only up to max" (#16)
+        print(f"max ${mx:,.2f} is under today's ${price:,.2f}: recorded as lower, not buy")
     summary = (fields.get("summary") or "").strip()
     if len(summary) < 20:
         sys.exit("summary=… must say what the check found (sold prices with dates, restock/reprint news)")

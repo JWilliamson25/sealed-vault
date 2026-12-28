@@ -20,6 +20,12 @@ const settings = {
 };
 const rows = E.analyse({ meta: J("data/meta.json", {}), history: J("data/history.json", { series: {} }), settings });
 const BUY = ["strong_buy", "buy", "accumulate"];
+// Due: no fresh check, or one that runs out before tomorrow's run (#17). The app drops a check once it is
+// REVIEW_DAYS + 1 days old, so a check already REVIEW_DAYS old can't wait for the next daily run.
+const ageDays = (r) => (Date.now() - Date.parse(r.review.reviewedAt)) / 86400000;
+const expiring = (r) => !!r.review?.fresh && ageDays(r) >= E.REVIEW_DAYS;
+const atRisk = (r) => expiring(r) && ["strong_buy", "buy", "accumulate"].includes(r.signal); // shown as a call today: check these first
+const isDue = (r) => !r.review?.fresh || expiring(r);
 const slim = (r) => ({
   id: r.id, name: r.name, set: r.set?.name, type: r.type, url: r.url,
   price: r.price, lowestListing: r.low ?? null, retail: r.retail, release: r.release, printStatus: r.printStatus,
@@ -30,8 +36,8 @@ const slim = (r) => ({
 });
 const arg = process.argv[2];
 let out;
-if (arg === "--due") out = rows.filter((r) => BUY.includes(r.ruleSignal) && !r.review?.fresh)
-  .sort((a, b) => E.SIGNALS[a.ruleSignal].rank - E.SIGNALS[b.ruleSignal].rank || b.score - a.score).map(slim);
+if (arg === "--due") out = rows.filter((r) => BUY.includes(r.ruleSignal) && isDue(r))
+  .sort((a, b) => atRisk(b) - atRisk(a) || E.SIGNALS[a.ruleSignal].rank - E.SIGNALS[b.ruleSignal].rank || b.score - a.score).map(slim);
 else if (arg === "--buys") out = rows.filter((r) => BUY.includes(r.signal)).map(slim);
 else if (arg) out = rows.filter((r) => String(r.id) === arg).map((r) => ({ ...slim(r), reasons: r.reasons }));
 else out = rows.map(slim);

@@ -443,11 +443,18 @@
       }
       // Listings: the cheapest copy listed well under "market" means the market figure may be running high.
       const listedLow = p.low && p.low > 0 && p.low < price * 0.85 ? p.low : null;
+      // In print with no retail on file (#15): its target is only a 90-day low, and supply is still landing, so there
+      // is no paying over it. The 12% Accumulate band is for products with a retail price or out of print.
+      const noBand = printStatus === "in_print" && !retail;
+      const overNoBand = () => BUYISH.includes(signal) && noBand && target != null && price > target;
+      const noBandNote = () => `Still in print with no retail price on file — only worth it at or under ${fmt$(target)}, not a little over.`;
       // Third check: the daily research review (recent sold prices, restock and reprint news), data/reviews.json.
       const rev = (settings.reviews || {})[String(p.id)];
       const revAge = rev?.reviewedAt ? Math.floor((Date.now() - Date.parse(rev.reviewedAt)) / DAY) : null;
       const revFresh = rev && revAge != null && revAge <= REVIEW_DAYS && (!rev.priceAtReview || Math.abs(price / rev.priceAtReview - 1) <= 0.07);
       const review = rev ? { ...rev, ageDays: revAge, fresh: !!revFresh } : null;
+      // A "buy" capped under the price it was checked at is really "buy only up to that cap" (#16).
+      const upTo = !!rev && !!rev.maxPrice && (rev.verdict === "lower" || (rev.verdict === "buy" && rev.priceAtReview > rev.maxPrice));
       const ruleSignal = signal, ruleTarget = target; // what the rules say before the research check
       if (BUYISH.includes(signal)) {
         if (!revFresh) {
@@ -462,14 +469,15 @@
           // Over the buy-under: within 12% it's an Accumulate (the same band an accumulate call gets), beyond that Wait.
           // A Buy must never end up with a weaker label than an Accumulate at the same distance from target (#8).
           if (price > target * 1.12) { signal = "wait"; downgraded.push(`Research check ${rev.reviewedAt.slice(0, 10)} would pay at most ${fmt$(rev.maxPrice ?? target)} — wait for that price.`); }
+          else if (overNoBand()) { signal = "wait"; downgraded.push(`Research check ${rev.reviewedAt.slice(0, 10)}: ${noBandNote()} ${rev.summary}`); }
           else if (price > target) {
             const was = signal;
             signal = "accumulate";
-            downgraded.push(`Research check ${rev.reviewedAt.slice(0, 10)}: ${rev.verdict === "lower" ? "buy" : "agrees"}, but today's ${fmt$(price)} is ${fmtPct((price / target - 1) * 100)} over the ${fmt$(target)} buy-under${was !== "accumulate" ? " — Accumulate until it's at or under that price" : ""}${p.low && p.low <= target ? `; a listing from ${fmt$(p.low)} is at or under it (check shipping and the seller)` : ""}. ${rev.summary}`);
+            downgraded.push(`Research check ${rev.reviewedAt.slice(0, 10)}: ${upTo ? `buy only up to ${fmt$(rev.maxPrice)}` : "agrees"}, but today's ${fmt$(price)} is ${fmtPct((price / target - 1) * 100)} over the ${fmt$(target)} buy-under${was !== "accumulate" ? " — Accumulate until it's at or under that price" : ""}${p.low && p.low <= target ? `; a listing from ${fmt$(p.low)} is at or under it, but it is an unverified asking price: check the seller, photos and shipping` : ""}. ${rev.summary}`);
           }
           else {
-            if (rev.verdict === "lower" && signal === "strong_buy") signal = "buy";
-            downgraded.push(`Research check ${rev.reviewedAt.slice(0, 10)}: ${rev.verdict === "lower" ? `buy, but only up to ${fmt$(rev.maxPrice)}` : "agrees"} — ${rev.summary}`);
+            if (upTo && signal === "strong_buy") signal = "buy";
+            downgraded.push(`Research check ${rev.reviewedAt.slice(0, 10)}: ${upTo ? `buy, but only up to ${fmt$(rev.maxPrice)}` : "agrees"} — ${rev.summary}`);
           }
         }
       }
@@ -490,7 +498,7 @@
         reasons.push(`Filed in TCGplayer's “${set.name}” group, which isn't a set, and the name doesn't point to one — there are no chase cards to judge it by.`);
       }
       if (phase === "unknown") reasons.push("Release date unknown — add it in config.json → productOverrides to get a life-cycle read.");
-      else if (printStatus === "in_print" && phaseFor(ageMonths) !== phase) reasons.push(`${Math.max(0, ageMonths).toFixed(0)} months old but still being reprinted${printNote ? ` (${printNote})` : ""} — treated as in its print run, so the target stays tied to retail.`);
+      else if (printStatus === "in_print" && phaseFor(ageMonths) !== phase) reasons.push(`${Math.max(0, ageMonths).toFixed(0)} months old but still being reprinted${printNote ? ` (${printNote})` : ""} — treated as in its print run, ${retail ? "so the target stays tied to retail" : "and with no retail price on file the target is its 90-day low"}.`);
       else if (printStatus === "in_print") reasons.push(`${PHASES[phase].label} (${Math.max(0, ageMonths).toFixed(0)} mo old) and reprints are actively landing${printNote ? ` (${printNote})` : ""} — expect supply to keep a lid on prices.`);
       else if (printUnverified) reasons.push(`Second year (${Math.max(0, ageMonths).toFixed(0)} mo old): sealed usually starts climbing once printing stops, but nothing confirms printing has stopped for this set. Reprints in year two are common.`);
       else reasons.push(`${PHASES[phase].label} (${Math.max(0, ageMonths).toFixed(0)} mo old): ${PHASES[phase].blurb}${oop ? ` ${printStatus === "out_of_print" ? "Confirmed out of print" : "Likely out of print"}${printNote ? ` (${printNote})` : ""}.` : ""}`);
@@ -519,7 +527,7 @@
       if (confidence === "low" && target != null) reasons.push("Thin data so far — treat this call as provisional.");
       if (capped) reasons.push(`Buy-under capped at ${fmt$(target)}: no more than 3% over its 30-day low (${fmt$(st.low30)}).`);
       if (st.blips) reasons.push(`Ignored ${st.blips} one-day price blip${st.blips === 1 ? "" : "s"} in its history (a single day 25%+ off both neighbours).`);
-      if (p.missingSince) reasons.push(`No TCGplayer market price since ${p.missingSince}${p.noMarket ? " (listed, but nothing has sold)" : " (dropped out of TCGplayer's feed)"} — showing the last real price; its history is kept for ${MISSING_GRACE_NOTE}.`);
+      if (p.missingSince) reasons.push(`No TCGplayer market price since ${p.missingSince}${p.noMarket ? " (listed, but nothing has sold)" : " (dropped out of TCGplayer's feed)"} — showing the last price on file, which may be an asking price rather than a sale; its history is kept for ${MISSING_GRACE_NOTE}.`);
       if (listedLow) reasons.push(`Listed from ${fmt$(listedLow)} on TCGplayer, well under the ${fmt$(price)} market price — check the condition and seller; the market figure may be running high.`);
 
       const pick = (re) => reasons.find((x) => re.test(x));
@@ -578,5 +586,5 @@
     ].join("\n");
   }
 
-  global.Engine = { analyse, chaseScore, seriesStats, historyDays, claudePrompt, refineType, TYPE_LABEL, PHASES, SIGNALS, CONFIDENCE, MIN_HIST_DAYS, MIN_HIST_POINTS, PRINT_STALE_DAYS, FROZEN_DAYS, dayToDate, dateToDay, fmt$, fmtPct };
+  global.Engine = { REVIEW_DAYS, analyse, chaseScore, seriesStats, historyDays, claudePrompt, refineType, TYPE_LABEL, PHASES, SIGNALS, CONFIDENCE, MIN_HIST_DAYS, MIN_HIST_POINTS, PRINT_STALE_DAYS, FROZEN_DAYS, dayToDate, dateToDay, fmt$, fmtPct };
 })(window);
