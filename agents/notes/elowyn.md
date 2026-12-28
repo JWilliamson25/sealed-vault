@@ -14,6 +14,8 @@ Newest entries at the top. One short entry per run: date, what you did, what's o
 - Owner now has a PkmnPrices key. Built a 13-product coverage test, PR #28 (new workflow and secret, needs-owner). Next: he adds the secret, approves, then run it once.
 - Owner asked if PkmnPrices replaces Scrydex. On paper yes: Set values can come from our free TCGplayer catalog; Grading gaps and graded collection prices from PkmnPrices sold listings (it lists PSA, BGS, CGC and SGC, not TAG). Untested. Plan: run PR #28, move the jobs over, compare, then he cancels. This replaces the slimmer-schedule proposal.
 - Found while checking: Set values count stamped promos (Fusion Strike Gengar VMAX at $1,500), filed as #29. Treat "Sealed vs set value" calls as unreliable until fixed.
+- PR #28 merged and run on the owner's OK, before the first security run: key and plan fine, all 13 products found, 0 sales for each. Follow-up check on dev/6-ebay-sold-diagnose waits for his OK. Don't let him cancel Scrydex on this yet.
+- Owner rule: no tournament cards in any set price (#29). Separate section for event cards and Japan-only or US-only cards approved as #30.
 - Open for the owner: #6 (eBay solds, may cost money), PR #1 (singles printings, from November).
 
 ## 2026-12-27
