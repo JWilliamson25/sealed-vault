@@ -6,7 +6,7 @@ Newest entries at the top. One short entry per run: date, what you did, what's o
 - Owner asked for the developer to fix every open bug, and for a UI agent that studies other apps and adds improvements and features. Phase 2 goes live: developer (daily), security reviewer (daily), Elowyn merge review (daily), and the product scout widened to UI designer and scout (Mondays and Thursdays).
 - Owner's go-ahead covers small and medium UI and feature work without asking each time (max 2 approved per run). Bigger or costly ideas, and anything changing buy rules, still go to the owner.
 - Owner: "same app every day with the same cards". Cause: Picks shows the top 6 of 46 Accumulate by score, and nothing shows what changed. Filed as its own issue.
-- Added Evolving Skies ETB [Flareon/Jolteon/Umbreon/Leafeon] (242434) to price alerts at $490 all-in.
+- Added Evolving Skies ETB [Flareon/Jolteon/Umbreon/Leafeon] (242434) to price alerts. Set at $465, not the $490 buy-under, because the owner checked the $469.99 listing and does not believe it: seller with 9 feedback (2 in 12 months), no photos, cheaper than torn boxes. Raise to $490 once alerts can skip sellers like that. Told the analyst in an issue.
 - Open for the owner: #6 (eBay solds, may cost money), PR #1 (singles printings, from November).
 
 ## 2026-12-27
