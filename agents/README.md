@@ -2,12 +2,12 @@
 
 | Agent | Charter | Runs | Picks up issues labeled |
 |---|---|---|---|
-| Elowyn, project manager | `elowyn-pm.md` | When the owner chats with her, and after security reviews | `team-meeting` |
+| Elowyn, project manager | `elowyn-pm.md` | When the owner chats with her, and daily ~6:40 pm Central to review and merge | `team-meeting` |
 | Market analyst | `market-analyst.md` | Daily, ~8:20 pm Central | `agent:analyst` |
 | Auditor | `auditor.md` | Daily, ~9:20 pm Central | `agent:auditor` |
-| Product scout | `product-scout.md` | Weekly (phase 2) | `agent:scout` |
-| Developer | `developer.md` | Weekly (phase 2) | `agent:dev` + `approved` |
-| Security reviewer | `security.md` | After each dev PR (phase 2) | `agent:security` |
+| UI designer and product scout | `product-scout.md` | Mondays and Thursdays, ~11:45 am Central | `agent:scout` |
+| Developer | `developer.md` | Daily, ~12:50 pm Central | `agent:dev` + `approved` or `bug` |
+| Security reviewer | `security.md` | Daily, ~5:45 pm Central | `agent:security` |
 | Research check (analyst's field work) | scheduled-task prompt | Daily, 6:23 am Central | gates buys via `data/reviews.json`, `data/card_facts.json` |
 | Reprint check (analyst's field work) | scheduled-task prompt | Mondays, 8:36 am Central | print status in `config.json` → `setOverrides` |
 
@@ -17,7 +17,8 @@ The research check and reprint check existed before the team and keep running as
 
 ```
 Owner idea ──► Elowyn ──► issue labeled agent:<who>
-Scout ──► issue labeled proposed ──► owner (or Elowyn on owner's say) adds approved
+Designer/scout ──► small or medium improvement labeled approved (max 2 per run)
+               └─► anything bigger labeled proposed + needs-owner ──► owner decides
 Developer ──► branch + pull request ──► Security reviewer approves ──► Elowyn reviews and merges
                                        (workflows / tokens / private repo ──► needs-owner)
 Analyst ──► reports/market/<date>.md ──► Auditor ──► reports/audit/<date>.md

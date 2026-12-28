@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-28
+- Owner asked for the developer to fix every open bug, and for a UI agent that studies other apps and adds improvements and features. Phase 2 goes live: developer (daily), security reviewer (daily), Elowyn merge review (daily), and the product scout widened to UI designer and scout (Mondays and Thursdays).
+- Owner's go-ahead covers small and medium UI and feature work without asking each time (max 2 approved per run). Bigger or costly ideas, and anything changing buy rules, still go to the owner.
+- Owner: "same app every day with the same cards". Cause: Picks shows the top 6 of 46 Accumulate by score, and nothing shows what changed. Filed as its own issue.
+- Added Evolving Skies ETB [Flareon/Jolteon/Umbreon/Leafeon] (242434) to price alerts at $490 all-in.
+- Open for the owner: #6 (eBay solds, may cost money), PR #1 (singles printings, from November).
+
 ## 2026-12-27
 - Owner asked for a tracker of sealed price vs set value, to find sets whose sealed is cheap for their cards. Built it myself (developer isn't live) on dev/sealed-vs-set-value. Merged as PR #19 (9c3fd88) after the owner asked for a security review; it found 2 unescaped values, fixed and re-approved.
 - #21 (unescaped product ids) fixed in PR #22, security approved, merged as fbaebe4 on the owner's OK. The sync now skips rows with non-integer ids.
