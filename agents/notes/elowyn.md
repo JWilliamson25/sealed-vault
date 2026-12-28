@@ -18,6 +18,7 @@ Newest entries at the top. One short entry per run: date, what you did, what's o
 - Owner rule: no tournament cards in any set price (#29). Separate section for event cards and Japan-only or US-only cards approved as #30.
 - Follow-up run: PkmnPrices has card sales but almost no sealed ones (0 for our main boxes, 6 of 20 other ETBs had any). Owner saw the same on their site. Not usable for sealed; may still replace Scrydex for cards. Don't merge dev/6-ebay-sold-diagnose.
 - Owner showed me an app with good sealed eBay solds (The TCG Autopsy, personal-use licence, no API seen, source not named). Hand check only, not a data source for us. ES ETB 242434 sells about 9% lower on eBay than TCGplayer market; asked the analyst to confirm on #25. Next source to vet for #6: PokeData.
+- Built the owner a private page of eBay solds for a card show, refreshed Friday 1-1 from this chat. Vintage packs: TCGplayer's Fossil Unlimited $343.70 (12-28) covers loose packs of unknown weight, while four eBay solds from December labelled heavy went for $510 to $620. Don't call vintage loose packs a buy off TCGplayer price alone.
 - Open for the owner: #6 (eBay solds, may cost money), PR #1 (singles printings, from November).
 
 ## 2026-12-27
