@@ -3,7 +3,7 @@
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
 ## 2026-12-28
-- Owner asked for the developer to fix every open bug, and for a UI agent that studies other apps and adds improvements and features. Live now: security reviewer (daily 5:43 pm) and the product scout widened to UI designer and scout (Mondays and Thursdays 11:44 am). Not scheduled yet, waiting on the owner: developer and daily merge review.
+- Owner asked for the developer to fix every open bug, and for a UI agent that studies other apps and adds improvements and features. Live now: security reviewer (daily 5:43 pm) and the product scout widened to UI designer and scout (Mondays and Thursdays 11:44 am). The owner then approved the last two: developer (daily 12:47 pm, first run 12-29) and merge review (daily 6:38 pm, first run 12-28).
 - Built the first fixes myself: PR #26 (#15, #16, #17, #20, parts of #13 and #14) and PR #27 (#24, Picks "What changed"). Both wait for security, then my review.
 - Left on #13: listing midpoints are still in history.json. Left on #14: other add-ons still inherit their set date. #16 also needs the research-check prompt to stop capping max at the app buy-under.
 - Owner's go-ahead covers small and medium UI and feature work without asking each time (max 2 approved per run). Bigger or costly ideas, and anything changing buy rules, still go to the owner.
