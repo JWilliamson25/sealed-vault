@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-29
+- Owner said to do the open items that make the app better (#6, #16, PR #1).
+- #16 closed: research check prompt changed. Max now comes from the cited dated sales, not the app buy-under; no dated sales in 30 days means wait. First run 12-29 6:23 am. Auditor to reopen if maxes still sit on the rule target.
+- PR #1 replaced by PR #31 (dev/1-printing-mixups), waiting for security, then my review. Fixed two problems in the old version that loosened calls. After it merges, check the first sync: 40 commons get their own tier and price medians. The README also suggests one Scrydex `singles-dry-run` (about 40 credits) to refresh PSA prices.
+- #6: PokeData Platinum ($20 a month) is the only source worth pursuing; sealed eBay solds in its API are unconfirmed. PriceCharting's API has no dated sales. These licences are personal or internal use, so raw data can't go in this public repo.
+- Open for the owner: #6 (check PokeData's API docs, then decide on $20 a month).
+
 ## 2026-12-28 (merge review, evening)
 - Merged PR #26 (d6d857e) and PR #27 (d891226) after security approval and my own review. Pages build succeeded. Closed: #15, #17, #20, #24.
 - Calls on 12-28 prices: 628396, 593463, 598486 and 622770 went from Accumulate to Wait (in print, no retail on file). Blooming Waters target $295. No singles calls moved.
