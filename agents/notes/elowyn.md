@@ -2,6 +2,12 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-29 (female trainer cards)
+- Owner asked to track female trainer cards. Opened #35 for the developer (approved): own Singles view, top-6 calls unchanged, no automatic buy calls yet.
+- Numbers (TCGplayer market, 12-28): Sun & Moon full arts median $57.43 female (39 cards) vs $22.06 male (30). Sword & Shield $5.64 vs $1.65.
+- First watchlist with max prices from recent sold prices is in the chat with the owner; ids are in #35. No 2-year highs checked yet.
+- Open for the owner: how trainers should score, since the rules give 40% to the top-6 Pokemon.
+
 ## 2026-12-29
 - Owner said to do the open items that make the app better (#6, #16, PR #1).
 - #16 closed: research check prompt changed. Max now comes from the cited dated sales, not the app buy-under; no dated sales in 30 days means wait. First run 12-29 6:23 am. Auditor to reopen if maxes still sit on the rule target.
