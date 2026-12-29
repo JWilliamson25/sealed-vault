@@ -7,6 +7,7 @@ Every day (workflow "Set values"), through the Scrydex API:
   3. Per set, record two numbers:
        value  the whole set: every card at its main printing's raw near-mint price
        top10  the chase basket: today's 10 most valuable cards — what investors buy, and what moves sealed
+     Only copies that come out of packs count: no tournament, staff, store or promo stamps, no jumbos (#29).
      plus breadth (share of cards worth $1+ that rose over 90 days) and the top cards.
   4. Rebuild each set's value 7, 30, 90 and 180 days ago from Scrydex's per-card price trends (same
      cards, their price then), so the tab shows changes from day one. Real daily points accumulate after.
@@ -41,6 +42,9 @@ TOP_N = 10
 TIME_LIMIT = 85 * 60  # seconds: stop and save well inside the workflow's 120-minute limit
 STARTED = __import__("time").monotonic()
 SECONDARY = re.compile(r"first ?edition|shadowless|1st", re.I)  # separate markets; the main printing is the unlimited one
+# Which Scrydex variants come out of packs (#29). It's a list of what counts, so a new stamp is left out by default.
+PACK = re.compile(r"(normal|holofoil|reverseHolofoil|unlimited\w*|firstEdition\w*|shadowless\w*|\w*ballReverseHolofoil|peelableDitto)", re.I)
+NEVER = re.compile(r"stamp|staff|jumbo|metal|league|championship|prerelease|winner", re.I)
 
 
 def now_iso() -> str:
@@ -58,10 +62,17 @@ def raw_nm(v: dict) -> dict | None:
     return None
 
 
-def main_printing(card: dict):
+def pack_variants(card: dict) -> list[dict]:
+    """The card's variants found in packs. Special finishes (cosmos, cracked ice: theme decks, blisters) count only
+    for a card with no pack variant at all, such as a promo. Stamps and jumbos never count."""
+    vs = [v for v in card.get("variants") or [] if not NEVER.search(v.get("name") or "")]
+    return [v for v in vs if PACK.fullmatch(v.get("name") or "")] or vs
+
+
+def main_printing(card: dict, variants: list[dict] | None = None):
     """(variant, raw price object) of the card's most valuable main printing."""
     best = None
-    for v in card.get("variants") or []:
+    for v in pack_variants(card) if variants is None else variants:
         p = raw_nm(v)
         if not p:
             continue
@@ -149,6 +160,25 @@ def summarize(exp: dict, cards: list[dict], chase: list[str]) -> dict | None:
         "then": then, "breadth90": round(len(up) / len(worth), 3) if worth else None, "worthN": len([r for r in rows if r["price"] >= 1]),
         "conc": round(rows[0]["price"] / value, 3) if value else None, "cards": tops,
     }
+
+
+def drop_stamped_history(hist: dict, s: dict, cards: list[dict]) -> str | None:
+    """Once per set: past points were built with stamped copies in them (#29). Where that changed today's numbers,
+    the old points are wrong too, so remove them; main() then rebuilds what it can from Scrydex's trends."""
+    done = hist.setdefault("packOnly", [])
+    if s["id"] in done:
+        return None
+    done.append(s["id"])
+    prices = sorted((float(p["market"]) for _v, p in (main_printing(c, c.get("variants") or []) for c in cards) if p), reverse=True)
+    value, top10 = sum(prices), sum(prices[:TOP_N])
+    if abs(top10 - s["top10"]) >= 0.01:
+        hist["series"].pop(s["id"], None)
+        hist["historyDone"] = [x for x in hist.get("historyDone") or [] if x != s["id"]]  # --history may fetch it again
+    elif abs(value - s["value"]) >= 0.01:  # the top 10 was right: keep it, forget only the whole-set value
+        hist["series"][s["id"]] = [[p[0], None, p[2], 2] for p in hist["series"].get(s["id"], []) if p[2] is not None]
+    else:
+        return None
+    return f"{s['name']}: value ${value:,.0f} -> ${s['value']:,.0f}, top 10 ${top10:,.0f} -> ${s['top10']:,.0f}"
 
 
 def load(path, default):
@@ -243,18 +273,24 @@ def main():
     old = load(OUT, {})
     old_sets = {s["id"]: s for s in old.get("sets", [])}
     hist = load(HIST, {"epoch": "2024-01-01", "series": {}})
-    sets, skipped = [], []
+    sets, skipped, odd = [], [], {}  # odd: variant names that are neither pack copies nor stamps, for the log
     try:
         for e in exps:
             if (e.get("total") or 0) < cfg["minCards"] and not re.search(r"promo", e.get("name") or "", re.I):
                 skipped.append(e.get("name"))
                 continue
             cards = list(pages(api, f"/pokemon/v1/expansions/{e['id']}/cards", {"include": "prices", "page_size": 100}))
+            for v in (v.get("name") or "" for c in cards for v in c.get("variants") or []):
+                if not PACK.fullmatch(v) and not NEVER.search(v):
+                    odd[v] = odd.get(v, 0) + 1
             s = summarize(e, cards, chase)
             if not s:
                 print(f"  {e.get('name')}: {len(cards)} cards, none with a raw near-mint price")
                 continue
             sets.append(s)
+            fixed = drop_stamped_history(hist, s, cards)
+            if fixed:
+                print(f"  Stamped copies taken out, history restarted. {fixed}")
             put(hist, s["id"], tday, s["value"], s["top10"])
             for d in PERIODS:  # rebuilt points, only where no real one exists yet
                 t = s["then"][f"d{d}"]
@@ -265,6 +301,8 @@ def main():
         done = {s["id"] for s in sets}
         sets += [s for sid, s in old_sets.items() if sid not in done]
 
+    if odd:
+        print("Special finishes left out, unless a card has nothing else: " + ", ".join(f"{k} ({n})" for k, n in sorted(odd.items())))
     hist["lastDay"] = tday
     imported = 0
     if args.history:
@@ -274,7 +312,7 @@ def main():
             print("Credit cap reached during the history import; re-run to continue (finished sets are skipped).")
 
     write_json(HIST, hist)
-    write_json(OUT, {"asOf": today.isoformat(), "checkedAt": now_iso(), "creditsUsed": api.used,
+    write_json(OUT, {"packOnly": all(s["id"] in hist.get("packOnly", []) for s in sets), "asOf": today.isoformat(), "checkedAt": now_iso(), "creditsUsed": api.used,
                      "historySets": len(hist.get("historyDone") or []), "skipped": skipped, "sets": sets})
     print(f"{len(sets)} sets priced; history imported for {imported} sets. Credits used: {api.used}.")
 
