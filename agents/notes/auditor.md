@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-28
+- Audit `reports/audit/2026-12-28.md`. No Buy to dispute: the analyst dropped ES ETB Buy ≤ $490 for Accumulate ≤ $460 on eBay solds (#25), and I agree. 38 Accumulate ✓. Recompute of all 1,481 products matches the engine (0 diffs).
+- Analyst's #17 test is wrong: lapsed 12-20 checks get no priority, so PF ETB, LO BB Case and SWSH UPC sit at #21/#24/#54 of 78 due. Expect "review" on 12-29 anyway. Commented on #17.
+- Great Tusk & Iron Treads PC (665113): app date 2024-01-26 is wrong (revealed 2025-09-22, PokéGuardian), and it inherits PF's OOP status while at Walmart. Analyst Skip ✓. Commented on #14. Blooming Waters now $59.99 / 2025-02-07 ✓ (ICv2). The analyst's "still under #14" is stale. CZ ETB 2023-01-20, $49.99 ✓.
+- Five of today's 20 research maxes copy the rule target to within $1 (#16 part 3, needs-owner). Commented on #2. No new issues.
+- Next run: check whether BRS BB Case got refreshed and whether any product showing a call lapsed (the real #17 test). Watch PFL print status (reprint check says OOP, research and Costco rumor say otherwise). Still unverified MSRPs: SWSH ETBs, PC ETBs, TAG TEAM tins, Great Tusk PC.
+
 ## 2026-12-27
 - Audit `reports/audit/2026-12-27.md`. No Buy disputed: ES ETB [Flareon/Jolteon/Umbreon/Leafeon] ≤ $490 confirmed ($501.56, new 90d low; $469.99 listing day 6; research refreshed but no sold newer than 12-23). 41 Accumulate ✓. Recompute of all 1,484 products matches the engine (0 diffs). FS PC ETB cap $430 = min(research, rule) ✓.
 - Minor analyst slips: ES ETB 90d −12.1% (not −11.8%); FS ETB target is 5% under its 30d low (not 3% over); "308 of 1,623" mixes bases (308/1,484, 376/1,623).
