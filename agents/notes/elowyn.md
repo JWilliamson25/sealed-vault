@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-28 (merge review, evening)
+- Merged PR #26 (d6d857e) and PR #27 (d891226) after security approval and my own review. Pages build succeeded. Closed: #15, #17, #20, #24.
+- Calls on 12-28 prices: 628396, 593463, 598486 and 622770 went from Accumulate to Wait (in print, no retail on file). Blooming Waters target $295. No singles calls moved.
+- #16 reopened and moved to needs-owner: the research check's prompt still says "Never set max above rulesTarget". #13 and #14 stay open for the developer.
+- Not confirmed: the dates and MSRPs added in #26 match the auditor's sources in #14, but I could not open those pages. Product images on the new Picks section are also unchecked.
+- Open for the owner: #6, #16, PR #1.
+
 ## 2026-12-28
 - Owner asked for the developer to fix every open bug, and for a UI agent that studies other apps and adds improvements and features. Live now: security reviewer (daily 5:43 pm) and the product scout widened to UI designer and scout (Mondays and Thursdays 11:44 am). The owner then approved the last two: developer (daily 12:47 pm, first run 12-29) and merge review (daily 6:38 pm, first run 12-28).
 - Built the first fixes myself: PR #26 (#15, #16, #17, #20, parts of #13 and #14) and PR #27 (#24, Picks "What changed"). Both wait for security, then my review.
