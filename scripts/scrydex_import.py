@@ -625,6 +625,7 @@ def singles_import(api: Api, dry_run: bool):
     sj["psa10"] = psa_now  # replace, so rejected matches don't leave stale prices
     sj["psa9"] = {str(m["id"]): {"price": m["psa9"], "date": sj["priceDate"]} for m in matched if m.get("psa9")}
     sj["psa10Date"] = sj["priceDate"]
+    sj["psaStrict"] = sj["priceDate"]  # graded prices are per printing; the app ignores older mixed PSA series
     sj["srarity"] = {str(m["id"]): m["rarity"] for m in matched if m.get("rarity")}
     write_json(SINGLES_PATH, sj)
     if dry_run:
