@@ -49,6 +49,49 @@
    "note": "Radiant Collection holo (plain, not full art). NM raw ~$10-13 in 2024; ~$20.95 early 2026 (one tracker, approximate date); peaked ~$63 during the 30th-anniversary run-up. eBay solds ran $26-60 in July 2026, mostly $30s-low $40s. PSA 10 scarce (~5% gem rate).",
    "verified": "2026-11-13"
   },
+  "113771": {
+   "name": "Pikachu (Full Art) — Generations: Radiant Collection RC29/RC32",
+   "ceiling": {
+    "price": 195.0,
+    "date": "2026-08-15"
+   },
+   "longLow": {
+    "price": 33.0,
+    "date": "2025-04-15"
+   },
+   "longHigh": {
+    "price": 195.0,
+    "date": "2026-08-15"
+   },
+   "sold": {
+    "low": 126.98,
+    "high": 161.82,
+    "date": "2026-12-28"
+   },
+   "psa10Sold": {
+    "low": 5150.0,
+    "high": 6650.0,
+    "date": "2026-12-28"
+   },
+   "psa9Sold": {
+    "price": 405.0,
+    "date": "2026-12-28"
+   },
+   "pop": {
+    "psa10": 451,
+    "date": "2026-10-26",
+    "total": 7938
+   },
+   "reprint": "none",
+   "hype": "PSA 10 boom (low gem rate) took PSA 10s from ~$800 Apr 2025 to $9-10k Aug-Sep 2026; Pikachu 30th-anniversary demand; now cooling (PSA10 $5.15-6.65k Dec)",
+   "note": "2026-12-29: sold = TCGplayer NM solds $126.98-161.82 (Dec 15-20). PriceCharting eBay raw solds Dec 10-24: 36 sales $39.90-200, median ~$88, mixed condition. Raw ~$33-36 Apr 2025 (SCI), $193-195 late Aug 2026, $128-175 Oct-Nov 2026. Pop from pikawiz snapshot 2026-10-26.",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-generations/pikachu-RC29",
+    "https://sportscardinvestor.com/cards/pikachu-pokemon/2016-generations-holo-radiant-collection-rc29/psa-9",
+    "https://www.pikawiz.com/card/generations/pikachu/RC29"
+   ],
+   "verified": "2026-12-28"
+  },
   "117267": {
    "name": "Charizard EX - XY121 — XY Promos XY121",
    "dist": "box_promo",
@@ -105,23 +148,24 @@
     "date": "2026-09-15"
    },
    "psa10Sold": {
-    "low": 7175.0,
+    "low": 7175.14,
     "high": 8600.0,
-    "date": "2026-12-19"
+    "date": "2026-12-28"
    },
    "psa9Sold": {
-    "price": 607.0,
-    "date": "2026-12-19"
+    "price": 607.43,
+    "date": "2026-12-28"
    },
    "reprint": "same_art",
    "hype": "Pokemon 30th anniversary pushing vintage Pikachu",
-   "note": "~5 raw sales a year; none since 2026-09-13 ($457). 2025-26 sales $99.78-457. Some comps may be mislisted E3 gold-stamp cards; check stamp. Base art reprinted (Base Set 2, Legendary Collection); the stamp is unique.",
+   "note": "2026-12-29: pricecharting (snapshot 2026-12-23): 24 raw sales since 2021 (~5/yr); newest $457 on 2026-09-13 (record). Raw since Dec 2024 $99.78-457, median ~$171; lows $99.78 (2026-05-24), $101.80 (2025-11-23). PSA10 $8,600 (2026-08-15), $7,175.14 (2026-08-31); PSA9 $607.43 (2026-05-15). TCGP $75 stale, cheapest listing $249.99. Watch for mislisted E3 stamps. Base art reprinted; PokeTour stamp unique.",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-base-set/pikachu-poketour-1999-58",
     "https://www.pokellector.com/30th-Celebration-Classic-Collection-Expansion",
-    "https://pokecardvalues.co.uk/cards/pikachu-58-102-non-holo-yellow-cheeks-poketour-1999-stamp-base-set-1/base1-58-2-97/"
+    "https://pokecardvalues.co.uk/cards/pikachu-58-102-non-holo-yellow-cheeks-poketour-1999-stamp-base-set-1/base1-58-2-97/",
+    "https://pricecharting.com/game/2336244"
    ],
-   "verified": "2026-12-19"
+   "verified": "2026-12-28"
   },
   "127193": {
    "name": "Umbreon GX (Secret) — SM Base Set 154/149",
@@ -264,21 +308,21 @@
    "psa10Sold": {
     "low": 960.0,
     "high": 960.0,
-    "date": "2026-12-19"
+    "date": "2026-12-28"
    },
    "psa9Sold": {
     "price": 340.0,
-    "date": "2026-12-19"
+    "date": "2026-12-28"
    },
    "reprint": "same_art",
-   "hype": "Mew mania and 30th anniversary; 30th set Mew cards released 2026-09-16",
-   "note": "Evolutions Mew 53/108 3rd Place League stamp. ~6 raw sales a year: $45-80 through 2025, $68-89 early 2026, $300 Jun, $83 Sep, $179.88 Oct 20; none in last 4 weeks. Art shared with regular Evolutions Mew 53.",
+   "hype": "Mew mania and 30th anniversary; 30th Celebration Mew cards (Sep 2026)",
+   "note": "2026-12-29: pricecharting (snapshot 2026-12-20) 16 raw sales: 2025 $44.99-79.63; 2026 $89.39 (Jan 13), $68.07 (Feb 6), $80/$72.03 (Apr), $300 (Jun 12), $83 (Sep 4), $179.88 (Oct 20); none in last 4+ weeks. PSA10 $960 (2026-04-19, only sale); PSA9 $340 (2026-10-08), $109.95 (2025-12-05). Art shared with regular Evolutions Mew 53.",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-evolutions/mew-3rd-place-league-53",
     "https://pricecharting.com/game/pokemon-evolutions/mew-3rd-place-league-53",
     "https://bulbapedia.bulbagarden.net/wiki/Mew_(Evolutions_53)"
    ],
-   "verified": "2026-12-19"
+   "verified": "2026-12-28"
   },
   "183805": {
    "name": "Pikachu & Zekrom GX (Full Art) — SM - Team Up 162/181",
@@ -1609,6 +1653,41 @@
     "date": "2026-08-15"
    }
   },
+  "534522": {
+   "name": "Pikachu - 131/091 — SV: Paldean Fates 131/091",
+   "sold": {
+    "low": 64.99,
+    "high": 75.0,
+    "median": 66.5,
+    "date": "2026-12-28"
+   },
+   "longLow": {
+    "price": 37.56,
+    "date": "2025-10-15"
+   },
+   "psa10Sold": {
+    "low": 500.0,
+    "high": 669.0,
+    "date": "2026-12-28"
+   },
+   "psa9Sold": {
+    "price": 83.0,
+    "date": "2026-12-28"
+   },
+   "pop": {
+    "psa10": 1303,
+    "date": "2026-12-27",
+    "total": 7034
+   },
+   "hype": "Shiny Pikachu stays a perennial chase; Paldean Fates PSA10s $500-900 Sep-Dec 2026",
+   "note": "2026-12-29: PriceCharting raw NM TCGP solds $73.67 (Dec 20), $66.53 (Dec 21), $69.93 (Dec 23), $65.00 (Dec 24), $66.50 (Dec 25); pokeinvest $64.99, $65.95 (Dec 27); eBay $75 (Dec 21). PSA10 Dec 1-17 $500-669; PSA9 Dec $80-95. TCGP market $39.50 (Jan 2025), $37.56 (Oct 2025, Bleeding Cool). No dated ceiling sale; reprint status not verified.",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-paldean-fates/pikachu-131",
+    "https://www.pokeinvest.io/card/40317",
+    "https://bleedingcool.com/games/pokemon-tcg-value-watch-paldean-fates-in-october-2025"
+   ],
+   "verified": "2026-12-28"
+  },
   "535090": {
    "name": "Charizard ex - 234/091 — SV: Paldean Fates 234/091",
    "longLow": {
@@ -1656,11 +1735,11 @@
     "date": "2026-03-15"
    },
    "longLow": {
-    "price": 40.49,
+    "price": 40.48,
     "date": "2026-02-15"
    },
    "longHigh": {
-    "price": 78.33,
+    "price": 78.48,
     "date": "2026-03-15"
    },
    "psa10Sold": {
@@ -1673,15 +1752,16 @@
     "date": "2026-12-20"
    },
    "reprint": "same_art",
-   "hype": "30th Celebration set (Sep 2026) Mew cards and TCG Pocket Mew; nothing specific to this stamp",
-   "note": "2026-12-21: TCGP mkt $42.41 flat since Sep at 2y floor (thehobbybin); scrydex NM range $39.49-49.99; no dated raw solds found. PSA10 $529 (Dec 15), $616 (Dec 4), $247.55 (Nov 21); PSA9 $99.99 (Dec 2), $73.51 (Nov 15) (scrydex; stamp variant likely, not confirmed). TCGP history high $78.48 (2026-03-27). Pop not found.",
+   "hype": "30th Celebration Mew cards (2026); nothing specific to the Prize Pack stamp",
+   "note": "2026-12-29: no dated raw sales of the Prize Pack stamped Mew ex 151/165 found. TCGP market $42.41 flat at tracked floor (hobbybin ATL $40.48 Feb 6 2026, ATH $78.48 Mar 27 2026). eBay asks for stamped copies AU$145-162. Plain 151/165 sold $2-9.56 raw Dec 19-25 2026 (pricecharting). Same art also as Ultra Ball League stamp.",
    "sources": [
     "https://tcgindex.io/pokemon/card/pokemon-prize-pack-series-cards-mew-ex-double-rare",
     "https://rarepokemoncard.com/id/kartu/prize-pack-series-cards-mew-ex-151-165-holofoil",
     "https://scrydex.com/pokemon/cards/mew-ex/sv3pt5-151",
-    "https://thehobbybin.com/products/mew-ex-151-prize-pack-series-cards"
+    "https://thehobbybin.com/products/mew-ex-151-prize-pack-series-cards",
+    "https://pricecharting.com/game/pokemon-scarlet-&-violet-151/mew-ex-151"
    ],
-   "verified": "2026-12-20"
+   "verified": "2026-12-28"
   },
   "590027": {
    "name": "Pikachu ex - 238/191 — SV08: Surging Sparks 238/191",
@@ -1769,16 +1849,48 @@
   "607818": {
    "name": "Mew - 8 (Glossy Finish) — WoTC Promo 8",
    "reprint": "none",
-   "hype": "Modest; 30th Celebration Mew demand does not reach this promo",
-   "note": "Glossy Mew #8 = Gotta magazine insert; no confirmed glossy sales found (only ~$50 x2 in Jul 2016 per Elite Fourum). eBay 'glossy' listings $20-150 (Dec 2026) include regular copies. Plain Mew #8 raw $5-12 (PC Dec 9-18, 2026).",
+   "hype": "Modest; 30th-anniversary Mew demand does not reach this magazine promo",
+   "note": "2026-12-29: still no dated sales of a confirmed glossy Gotta Mew #8 in the last 30 days; eBay glossy-titled items are active asks ($49.99 raw; $2,995 PSA 9; $20,000 PSA 10). Pokeinvesting $33.24 NM market with no dated sales. Undated Elite Fourum thread: one raw sold $150, PSA 10 pop 1.",
    "sources": [
     "https://www.pricecharting.com/game/643533",
     "https://www.ebay.com/itm/117419486682",
     "https://www.elitefourum.com/t/gotta-glossy-mew-8/14597",
-    "https://www.pricecharting.com/game/pokemon-promo/mew-8"
+    "https://www.pricecharting.com/game/pokemon-promo/mew-8",
+    "https://elitefourum.com/t/pop-1-glossy-gotta-mew-psa-10-value/20043",
+    "https://pokeinvesting.com/card/wotc-promo-mew-8-glossy-finish"
    ],
-   "verified": "2026-12-19",
+   "verified": "2026-12-28",
    "dist": "magazine"
+  },
+  "610534": {
+   "name": "Pikachu ex - 179/131 — SV: Prismatic Evolutions 179/131",
+   "sold": {
+    "low": 39.75,
+    "high": 44.99,
+    "median": 41.0,
+    "date": "2026-12-28"
+   },
+   "psa10Sold": {
+    "low": 295.0,
+    "high": 350.0,
+    "date": "2026-12-28"
+   },
+   "psa9Sold": {
+    "price": 66.0,
+    "date": "2026-12-28"
+   },
+   "pop": {
+    "psa10": 4829,
+    "date": "2026-12-29",
+    "total": 16958
+   },
+   "hype": "Prismatic Evolutions chase cards still falling after the 2025 frenzy; Eeveelution SIRs get the attention, not this gold Pikachu",
+   "note": "2026-12-29: pokeinvest raw NM TCGP solds $39.88/$40.97/$41.90 (Dec 28), $41.85 (Dec 29), LP $39.75 (Dec 27), eBay $44.99 (~Dec 24); 200-sale median $40.47-42.49. PSA10 median $295 (19 sales, latest Dec 26); PSA9 median $66. Raw $55, PSA10 $350 on 2025-04-22 (SCI). No dated ceiling sale found; reprint status not verified.",
+   "sources": [
+    "https://www.pokeinvest.io/card/prismatic-evolutions/pikachu-ex-179",
+    "https://sportscardinvestor.com/cards/pikachu-ex-pokemon/2025-scarlet-violet-prismatic-evolutions-hyper-rare-secret-179-131"
+   ],
+   "verified": "2026-12-28"
   },
   "610679": {
    "name": "Umbreon (Master Ball Pattern) — SV: Prismatic Evolutions 059/131",
@@ -1817,41 +1929,42 @@
   "633040": {
    "name": "Team Rocket's Mewtwo ex - 240/182 — SV10: Destined Rivals 240/182",
    "sold": {
-    "low": 38.74,
-    "high": 44.12,
-    "median": 43.55,
-    "date": "2026-12-19"
+    "low": 42.99,
+    "high": 44.99,
+    "median": 43.56,
+    "date": "2026-12-28"
    },
    "psa10Sold": {
-    "low": 150.0,
-    "high": 165.0,
-    "date": "2026-12-19"
+    "low": 141.0,
+    "high": 149.0,
+    "date": "2026-12-28"
    },
    "psa9Sold": {
-    "price": 53.0,
-    "date": "2026-12-19"
+    "price": 49.0,
+    "date": "2026-12-28"
    },
    "pop": {
     "psa10": 8025,
-    "date": "2026-12-20",
-    "total": 13160
+    "date": "2026-12-21",
+    "total": 13161
    },
    "reprint": "same_art",
-   "hype": "Mewtwo/Mew interest around TCG 30th anniversary; newer Ascended Heroes Team Rocket's Mewtwo ex 281 competes for chase demand",
-   "note": "Release-week solds $80-100 (Jun 2025), $77.94 Oct 2025, $52.64 Jan 2026, ~$43.6 Dec 2026: at its 2-year low. 61% gem rate.",
+   "hype": "Mewtwo/Mew interest around the TCG 30th anniversary; Ascended Heroes Team Rocket's Mewtwo ex 281 competes for chase demand",
+   "note": "2026-12-29: pokeinvest (Dec 28) 200 raw sales/40 days, median $43.56; NM TCGP Dec 25-27 $43.71-44.99, eBay Dec 24 $42.99. PSA10 median $141.25 (20 sales, latest Dec 25); PSA9 median $49 (-18% 90d). Release solds $70-83 (Jun 3-4 2025, SCI). Flat 14d after -15% 90d.",
    "sources": [
     "https://www.pokeinvest.io/card/destined-rivals/team-rockets-mewtwo-ex-240",
     "https://www.pricecharting.com/console/pokemon-destined-rivals?view=table",
     "https://www.sportscardinvestor.com/cards/team-rocket-s-mewtwo-ex-pokemon/2025-scarlet-violet-destined-rivals-hyper-rare-secret-240-182",
-    "https://bleedingcool.com/games/pokemon-tcg-value-watch-destined-rivals-in-october-2025"
+    "https://bleedingcool.com/games/pokemon-tcg-value-watch-destined-rivals-in-october-2025",
+    "https://www.pokeinvest.io/card/destined-rivals/team-rockets-mewtwo-ex-240-psa-10"
    ],
-   "verified": "2026-12-19",
+   "verified": "2026-12-28",
    "ceiling": {
     "price": 100.0,
     "date": "2025-06-15"
    },
    "longLow": {
-    "price": 43.55,
+    "price": 42.99,
     "date": "2026-12-15"
    },
    "longHigh": {
@@ -1863,33 +1976,34 @@
    "name": "Pikachu ex - 277/217 — ME: Ascended Heroes 277/217",
    "sold": {
     "low": 182.0,
-    "high": 200.0,
-    "median": 190.0,
-    "date": "2026-12-20"
+    "high": 202.0,
+    "median": 191.0,
+    "date": "2026-12-28"
    },
    "psa10Sold": {
-    "low": 430.0,
+    "low": 444.0,
     "high": 457.0,
-    "date": "2026-12-20"
+    "date": "2026-12-28"
    },
    "psa9Sold": {
-    "price": 194.0,
-    "date": "2026-12-20"
+    "price": 184.5,
+    "date": "2026-12-28"
    },
    "pop": {
-    "psa10": 6492,
-    "date": "2026-12-20",
-    "total": 11611
+    "psa10": 6750,
+    "date": "2026-12-28",
+    "total": 12063
    },
    "reprint": "risk",
-   "hype": "Ascended Heroes chase cards falling since spring 2026 peak; attention on #276 Treekachu, not #277",
-   "note": "2026-12-21: raw solds $182.43 TCGP (~Dec 16), $190/$200 eBay (~Dec 13) (pokeinvest); dittobase avg TCGP $191, eBay $202 (Dec 19); PriceCharting $195 (Dec 20). ~$428 at Jan 2026 release, $327 TCGP Mar 2026 (Bleeding Cool); no dated ceiling sale. PSA10 median $455/28 sales, PriceCharting $430.50 (app's $608 looks stale). PSA9 median $193.75 = raw. Pop 6,492/11,611 (cardcodex, undated). Set in print.",
+   "hype": "Ascended Heroes chase cards falling since the early-2026 release peak; AH tins added product from Aug 28 2026; attention on #276 Treekachu",
+   "note": "2026-12-29: pokeinvest (Dec 28) raw 200-sale median $191.36 (outliers $105 ~Dec 24, $480 early Dec); dittobase TCGP $191 / eBay $202 (Dec 19); $182.43 TCGP ~Dec 16. PSA10 median $444.24 (40 sales, latest Dec 24); PSA9 median $184.50 (below raw). Pop 6,750/12,063 (56%). Set in print, -36% 90d. Release-era ~$428 (Jan 2026), no dated ceiling sale.",
    "sources": [
     "https://www.pokeinvest.io/card/ascended-heroes/pikachu-ex-277",
     "https://cardcodex.com/pokemon/mega-evolution/ascended-heroes/pikachu-ex-277-217-special-illustration-rare/?variant=holofoil",
-    "https://bleedingcool.com/games/pokemon-tcg-value-watch-ascended-heroes-in-march-2026"
+    "https://bleedingcool.com/games/pokemon-tcg-value-watch-ascended-heroes-in-march-2026",
+    "https://www.dittobase.com/tcg/cards/ascended-heroes/277-pikachu-ex"
    ],
-   "verified": "2026-12-20"
+   "verified": "2026-12-28"
   },
   "84192": {
    "name": "Charizard — Boundaries Crossed 20/149",
