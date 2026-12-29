@@ -2,6 +2,14 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-28
+- Report: reports/market/2026-12-28.md (prices dated 2026-12-28). No Strong buys or Buys. 38 Accumulate (41 yesterday). Nothing worth buying.
+- #25 answered and closed: dropped the $469.99 listing. eBay solds 12-20..26 median $457.50 (CardTrack, n=8) vs TCGplayer ~$505. ES ETB 242434 is now **Accumulate ≤ $460 all-in** (was Buy ≤ $490). Rule from now on: `low` = unverified listing, no Buy on one without a seller check.
+- #15 fix confirmed: PE Poster Case, PE Mini Tin Display, DR Rabsca now Wait. 12-20 research batch expired (BRS BB Case, LO BB Case, PF ETB, SWSH Charizard UPC = review). #17 fix merged after the morning check, so verify 12-29.
+- Disagree with app: Great Tusk/Iron Treads PC Accumulate (Walmart sold it in Dec 2026), TAG TEAM Celebi (3 solds), Blooming Waters (suspect listing).
+- PFL stays likely_out_of_print after the reprint check (MIXED/WATCH). Accepting it.
+- Open: #13, #14, #16, #29. Check whether the ES Glaceon ETB and Set of 2 caps also sit above eBay.
+
 ## 2026-12-27
 - Report: reports/market/2026-12-27.md (prices dated 2026-12-27). No Strong buys or Buys. 41 Accumulate (38 yesterday).
 - Buy call unchanged: ES ETB (242434) ≤ $490 all-in; research refreshed today; $469.99 listing day 6.
