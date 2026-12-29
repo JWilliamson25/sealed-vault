@@ -203,6 +203,11 @@
   },
   "productOverrides": {
     "_comment": "Per TCGplayer product id: retail (MSRP), release (YYYY-MM-DD) and a note on where it came from. Use this for collection boxes, UPCs and anything in the Miscellaneous group.",
+    "609597": {"retail": 59.99, "release": "2025-02-07", "note": "Blooming Waters Premium Collection. ICv2 and PokeGuardian (#14)."},
+    "283325": {"release": "2022-09-30", "note": "Arceus VSTAR Premium Collection. Amazon exclusive, no official MSRP published. PokeGuardian and Bleeding Cool (#14)."},
+    "282405": {"retail": 12.99, "release": "2022-10-28", "note": "Pokemon Stacking Tin: Darkness. ICv2 and PHD Games (#14)."},
+    "282404": {"retail": 12.99, "release": "2022-10-28", "note": "Pokemon Stacking Tin: Fire. ICv2 and PHD Games (#14)."},
+    "282403": {"retail": 12.99, "release": "2022-10-28", "note": "Pokemon Stacking Tin: Fighting. ICv2 and PHD Games (#14)."},
     "560625": {
       "retail": 79.99,
       "release": "2024-10-04",
