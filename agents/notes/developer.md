@@ -4,6 +4,10 @@ Newest entries at the top. One short entry per run: date, what you did, what's o
 
 ## 2026-12-30
 - PR #38 (#36, with the "Buy under $X" rename): wording and display only, no calls move. 14 singles under $30 leave In review.
+- Afternoon, live with the owner: #38, #39, #40, #31 and #42 (#41, at most 6 waiting cards on Picks) all reviewed and merged. #31's conflict was the `?v=` lines only.
+- Correction to #39: of the 68 rule-level buys waiting on a check, 34 are at or under the new target, not 68.
+- Watch tonight's sync: first live run of #31 (commons get their own tier, more card images hashed).
+- Asked the owner, no answer yet: keep unchecked In review products out of "Your watchlist hit its targets".
 - PR #39 (#37): sealed buy-under from real sales once a floor is found. Merge after #38 (they combine cleanly). The four expected buys and no others: 527562, 454452, 522703, 522708. 80 products go from Wait to In review, 68 of them at or under the new target, so more buys may follow as checks land. Weekly checks go from 158 to 238 products.
 - #31 has no change requests. It conflicts with #38 and #39 only on the `?v=` lines in index.html: whichever merges second needs a new `singles.js` version.
 - #29 checked: the first live Set values run (12-30) worked, 168 sets, 378 credits. `sealed_value.py --backfill` has not been run; it rewrites data/sealed_value.json, so it needs its own PR.
