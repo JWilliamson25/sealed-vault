@@ -667,27 +667,31 @@
     "date": "2026-12-22"
    },
    "psa10Sold": {
-    "low": 150.0,
-    "high": 249.0,
-    "date": "2026-12-22"
+    "low": 195.0,
+    "high": 224.99,
+    "date": "2026-12-29"
    },
    "psa9Sold": {
-    "price": 54.0,
-    "date": "2026-12-22"
+    "price": 59.0,
+    "date": "2026-12-29"
    },
    "pop": {
-    "psa10": 3695,
+    "psa10": 3703,
     "date": "2026-12-23",
-    "total": 6424
+    "total": 6437
    },
    "reprint": "none",
-   "hype": "30th anniversary year: 30th Celebration set has a Pikachu in every pack and 30 Pikachu Rares (more Pikachu supply competing)",
-   "note": "$11.55 in Dec 2023 (bleedingcool). Dec 1-20 raw solds median ~$38, TCGplayer NM median $37.28. Not in the 30th Celebration Classic Collection. Ceiling and 2-yr low/high not verified.",
+   "hype": "30th anniversary year. 30th Celebration has a Pikachu in every pack and many new Pikachu cards, so more Pikachu supply is competing for demand. This card and its art are not reprinted.",
+   "note": "Scrydex dated PSA10 solds: $195.00 (12/21), $204.26 (12/24), $224.99 (12/25). PSA9: $59.00 (12/12), $59.99 (12/15). Raw: TCGplayer daily avg $36.29 (12/27), eBay NM avg $37.61 (12/23) (dittobase). Pokeinvest NM median $38.05 over 81 days. No individual dated raw solds verified.",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-vivid-voltage/pikachu-v-170",
-    "https://scrydex.com/pokemon/cards/pikachu-v/swsh4-170"
+    "https://scrydex.com/pokemon/cards/pikachu-v/swsh4-170",
+    "https://www.dittobase.com/tcg/cards/vivid-voltage/170-pikachu-v",
+    "https://www.pokeinvest.io/card/52252",
+    "https://cardcodex.com/pokemon/sword-shield/vivid-voltage/pikachu-v-170-185-rare-ultra/?variant=holofoil",
+    "https://samuraiswordtokyo.com/blogs/news/pokemon-30th-anniversary-reprints-list"
    ],
-   "verified": "2026-12-22"
+   "verified": "2026-12-29"
   },
   "232496": {
    "name": "Charizard VMAX — Shining Fates: Shiny Vault SV107/SV122",
@@ -1145,34 +1149,40 @@
   "277011": {
    "name": "Mewtwo VSTAR (79) (Secret) — Pokemon GO 079/078",
    "sold": {
-    "low": 42.63,
-    "high": 60.0,
-    "median": 45.0,
-    "date": "2026-12-22"
+    "low": 42.0,
+    "high": 54.92,
+    "median": 45.75,
+    "date": "2026-12-29"
    },
    "psa10Sold": {
-    "low": 132.5,
-    "high": 200.01,
-    "date": "2026-12-22"
+    "low": 152.5,
+    "high": 190.0,
+    "date": "2026-12-29"
    },
    "psa9Sold": {
-    "price": 70.0,
-    "date": "2026-12-22"
+    "price": 72.5,
+    "date": "2026-12-29"
    },
    "pop": {
-    "psa10": 3857,
+    "psa10": 3866,
     "date": "2026-12-23",
-    "total": 6691
+    "total": 6703
    },
    "reprint": "none",
-   "hype": "General Mewtwo interest around the 30th anniversary; nothing card-specific",
-   "note": "2026-12-23 recheck: raw NM solds 12/12-12/22 (PriceCharting, pokeinvest) median ~$45; pokeinvest 74d median $43. Ceiling and 2-yr low/high still not verified (PriceCharting chart not readable).",
+   "hype": "Mewtwo in Pokemon GO events (GO Fest 2026 Mega Mewtwo, MegaFinale 2026 Armored Mewtwo) and 30th-anniversary interest; nothing specific to this card.",
+   "note": "As of 2026-12-28 pokeinvest NM solds (TCGplayer, 12/24-12/27): 42.00, 45.58, 45.75, 45.92, 54.92. TCGplayer daily avg $45.90 (12/27), eBay NM $44.99 (12/21) per dittobase. PSA10 median $152.50 (pokeinvest, last 12/22), PSA9 $72.50. Not in 30th Celebration reprint list (updated 12/7). Sep 2022 TCGplayer $50.17.",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-go/mewtwo-vstar-79",
     "https://cardcodex.com/pokemon/sword-shield/pokemon-go/mewtwo-vstar-79-78-rare-rainbow/",
-    "https://www.pokeinvest.io/card/14483"
+    "https://www.pokeinvest.io/card/14483",
+    "https://www.pokeinvest.io/card/go/mewtwo-vstar-79",
+    "https://www.dittobase.com/tcg/cards/pokemon-go/79-mewtwo-vstar",
+    "https://cardcodex.com/pokemon/sword-shield/pokemon-go/mewtwo-vstar-79-78-rare-rainbow/?variant=holofoil",
+    "https://samuraiswordtokyo.com/blogs/news/pokemon-30th-anniversary-reprints-list",
+    "https://bleedingcool.com/games/pokemon-tcg-value-watch-pokemon-go-in-september-2022",
+    "https://www.pocketgamer.com/pokemon-go/mewtwo-mega-evolutions-go-fest-2026/"
    ],
-   "verified": "2026-12-22"
+   "verified": "2026-12-29"
   },
   "277024": {
    "name": "Mewtwo VSTAR (86) (Secret) — Pokemon GO 086/078",
