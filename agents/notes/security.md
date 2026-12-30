@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (ninth run)
+- Approved: PR #54 (#53, daily eBay sold prices) at 627614c. Nothing blocking.
+- `needs-owner` put back on: new schedule using a secret. An approval comment was posted under the owner's account and the label removed at 23:21 UTC, on this same commit, without the Claude app marker. I can't verify more than that; if it was the owner, he can remove the label again.
+- Not blocking, for Elowyn: a dropped connection crashes the nightly job and loses that night's figures (`scripts/sealed_solds.py:101`, reproduced); `days` in `sealed_solds.json` is unescaped in `assets/app.js` (reproduced, but only someone who can write to the repo could use it); a 404 replaces saved figures for 30 days.
+- The key was not sent on by a redirect and was not in the output or file for error answers that repeat it. Injected HTML in the product fields: no script ran; a control copy with one escape removed did run it.
+- Not checked: the real PokeInvest service, its terms, the workflow running on GitHub.
+
 ## 2026-12-30 (eighth run)
 - Approved: PR #51 (#6, PokeInvest sold prices trial) at 4478059. The four points from 8443722 are fixed; each was reproduced on the old commit and gone on the new one.
 - `needs-owner` stays on: new workflow and secret. An approval comment was posted on the previous commit; I can't verify who wrote it, so the owner should confirm it on this one.
