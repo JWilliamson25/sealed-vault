@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (eighth run)
+- Approved: PR #51 (#6, PokeInvest sold prices trial) at 4478059. The four points from 8443722 are fixed; each was reproduced on the old commit and gone on the new one.
+- `needs-owner` stays on: new workflow and secret. An approval comment was posted on the previous commit; I can't verify who wrote it, so the owner should confirm it on this one.
+- Not blocking: with exactly 3 sales the middle price is still one real sale's price; a JSON list as the answer crashes the run, with nothing saved and no key printed.
+- PR #50 skipped: still at 4c37bf7, already approved.
+- Not checked: the real service, PokeInvest's docs and terms, the workflow running on GitHub.
+
 ## 2026-12-30 (seventh run)
 - Approved: PR #50 (#49, Scan saves each card once) at 4c37bf7, PR #51 (#6, PokeInvest sold prices trial) at 8443722. `needs-owner` stays on #51: new workflow and secret.
 - #50: three taps during one save store one card, not two as on `main`; a failed card list can be retried. Not blocking: a save conflict followed by a failed reload can still save a card twice (reproduced, also on `main`).
