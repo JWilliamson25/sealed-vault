@@ -1,0 +1,369 @@
+{
+ "ranAt": "2026-12-30T23:14:04+00:00",
+ "priceDate": "2026-12-29",
+ "days": 90,
+ "source": "Prices by PokeInvest (https://www.pokeinvest.io); summary figures only",
+ "products": {
+  "522703": {
+   "name": "151 Mini Tin [Hitmonlee & Kadabra]",
+   "error": "not in their catalog"
+  },
+  "522708": {
+   "name": "151 Mini Tin [Slowpoke & Sandshrew]",
+   "error": "not in their catalog"
+  },
+  "454452": {
+   "name": "Pikachu VMAX Special Collection",
+   "salesFound": 9,
+   "salesUsed": 9,
+   "capped": false,
+   "ebay": {
+    "n": 0,
+    "median": null,
+    "n30": 0,
+    "median30": null,
+    "newest": null
+   },
+   "tcgplayer": {
+    "n": 9,
+    "median": 174.99,
+    "n30": 9,
+    "median30": 174.99,
+    "newest": "2026-12-24"
+   },
+   "market": 167.42,
+   "ebay30VsMarketPct": null
+  },
+  "527562": {
+   "name": "Crown Zenith Booster Bundle",
+   "salesFound": 131,
+   "salesUsed": 115,
+   "capped": false,
+   "ebay": {
+    "n": 50,
+    "median": 209.99,
+    "n30": 15,
+    "median30": 217.5,
+    "newest": "2026-12-20"
+   },
+   "tcgplayer": {
+    "n": 65,
+    "median": 218.99,
+    "n30": 35,
+    "median30": 218.64,
+    "newest": "2026-12-25"
+   },
+   "market": 217.96,
+   "ebay30VsMarketPct": -0.2
+  },
+  "100490": {
+   "name": "XY Ancient Origins Booster Pack",
+   "salesFound": 33,
+   "salesUsed": 30,
+   "capped": false,
+   "ebay": {
+    "n": 11,
+    "median": 142.87,
+    "n30": 2,
+    "median30": null,
+    "newest": "2026-12-24"
+   },
+   "tcgplayer": {
+    "n": 19,
+    "median": 189.99,
+    "n30": 8,
+    "median30": 188.97,
+    "newest": "2026-12-28"
+   },
+   "market": 174.1,
+   "ebay30VsMarketPct": null
+  },
+  "662725": {
+   "name": "Phantasmal Flames Build & Battle Box",
+   "salesFound": 54,
+   "salesUsed": 50,
+   "capped": false,
+   "ebay": {
+    "n": 8,
+    "median": 58.0,
+    "n30": 1,
+    "median30": null,
+    "newest": "2026-12-07"
+   },
+   "tcgplayer": {
+    "n": 42,
+    "median": 64.68,
+    "n30": 17,
+    "median30": 64.68,
+    "newest": "2026-12-25"
+   },
+   "market": 64.63,
+   "ebay30VsMarketPct": null
+  },
+  "503313": {
+   "name": "151 Elite Trainer Box",
+   "salesFound": 360,
+   "salesUsed": 332,
+   "capped": false,
+   "ebay": {
+    "n": 190,
+    "median": 464.6,
+    "n30": 82,
+    "median30": 450.0,
+    "newest": "2026-12-23"
+   },
+   "tcgplayer": {
+    "n": 142,
+    "median": 487.98,
+    "n30": 63,
+    "median30": 487.98,
+    "newest": "2026-12-27"
+   },
+   "market": 486.62,
+   "ebay30VsMarketPct": -7.5
+  },
+  "528039": {
+   "name": "Paldean Fates Pokemon Center Elite Trainer Box (Exclusive)",
+   "salesFound": 178,
+   "salesUsed": 156,
+   "capped": false,
+   "ebay": {
+    "n": 86,
+    "median": 525.0,
+    "n30": 25,
+    "median30": 530.0,
+    "newest": "2026-12-22"
+   },
+   "tcgplayer": {
+    "n": 70,
+    "median": 535.0,
+    "n30": 33,
+    "median30": 535.0,
+    "newest": "2026-12-26"
+   },
+   "market": 535.18,
+   "ebay30VsMarketPct": -1.0
+  },
+  "283389": {
+   "name": "Silver Tempest Booster Box",
+   "salesFound": 284,
+   "salesUsed": 258,
+   "capped": false,
+   "ebay": {
+    "n": 160,
+    "median": 490.0,
+    "n30": 59,
+    "median30": 500.0,
+    "newest": "2026-12-25"
+   },
+   "tcgplayer": {
+    "n": 98,
+    "median": 500.0,
+    "n30": 40,
+    "median30": 507.0,
+    "newest": "2026-12-28"
+   },
+   "market": 516.39,
+   "ebay30VsMarketPct": -3.2
+  },
+  "285860": {
+   "name": "Silver Tempest Pokemon Center Elite Trainer Box (Exclusive)",
+   "salesFound": 41,
+   "salesUsed": 37,
+   "capped": false,
+   "ebay": {
+    "n": 37,
+    "median": 350.0,
+    "n30": 9,
+    "median30": 350.0,
+    "newest": "2026-12-22"
+   },
+   "tcgplayer": {
+    "n": 0,
+    "median": null,
+    "n30": 0,
+    "median30": null,
+    "newest": null
+   },
+   "market": 365.38,
+   "ebay30VsMarketPct": -4.2
+  },
+  "242811": {
+   "name": "Celebrations Elite Trainer Box",
+   "salesFound": 345,
+   "salesUsed": 317,
+   "capped": false,
+   "ebay": {
+    "n": 198,
+    "median": 300.0,
+    "n30": 76,
+    "median30": 291.94,
+    "newest": "2026-12-27"
+   },
+   "tcgplayer": {
+    "n": 119,
+    "median": 300.0,
+    "n30": 67,
+    "median30": 292.0,
+    "newest": "2026-12-29"
+   },
+   "market": 304.75,
+   "ebay30VsMarketPct": -4.2
+  },
+  "247673": {
+   "name": "Fusion Strike Pokemon Center Elite Trainer Box (Exclusive)",
+   "salesFound": 154,
+   "salesUsed": 134,
+   "capped": false,
+   "ebay": {
+    "n": 90,
+    "median": 449.5,
+    "n30": 25,
+    "median30": 450.0,
+    "newest": "2026-12-25"
+   },
+   "tcgplayer": {
+    "n": 44,
+    "median": 450.25,
+    "n30": 16,
+    "median30": 440.5,
+    "newest": "2026-12-29"
+   },
+   "market": 450.24,
+   "ebay30VsMarketPct": -0.1
+  },
+  "242434": {
+   "name": "Evolving Skies Elite Trainer Box [Flareon/Jolteon/Umbreon/Leafeon]",
+   "salesFound": 61,
+   "salesUsed": 61,
+   "capped": false,
+   "ebay": {
+    "n": 12,
+    "median": 464.5,
+    "n30": 1,
+    "median30": null,
+    "newest": "2026-12-22"
+   },
+   "tcgplayer": {
+    "n": 49,
+    "median": 505.0,
+    "n30": 24,
+    "median30": 505.11,
+    "newest": "2026-12-29"
+   },
+   "market": 499.88,
+   "ebay30VsMarketPct": null
+  },
+  "242443": {
+   "name": "Evolving Skies Elite Trainer Box [Glaceon/Vaporeon/Sylveon/Espeon]",
+   "salesFound": 93,
+   "salesUsed": 92,
+   "capped": false,
+   "ebay": {
+    "n": 17,
+    "median": 449.99,
+    "n30": 2,
+    "median30": null,
+    "newest": "2026-12-06"
+   },
+   "tcgplayer": {
+    "n": 75,
+    "median": 467.4,
+    "n30": 34,
+    "median30": 470.3,
+    "newest": "2026-12-28"
+   },
+   "market": 477.79,
+   "ebay30VsMarketPct": null
+  },
+  "245376": {
+   "name": "Evolving Skies Pokemon Center Elite Trainer Box [Jolteon/Flareon/Umbreon/Leafeon] (Exclusive)",
+   "salesFound": 1,
+   "salesUsed": 1,
+   "capped": false,
+   "ebay": {
+    "n": 1,
+    "median": null,
+    "n30": 1,
+    "median30": null,
+    "newest": null
+   },
+   "tcgplayer": {
+    "n": 0,
+    "median": null,
+    "n30": 0,
+    "median30": null,
+    "newest": null
+   },
+   "market": 1109.99,
+   "ebay30VsMarketPct": null
+  },
+  "242436": {
+   "name": "Evolving Skies Booster Box",
+   "salesFound": 282,
+   "salesUsed": 216,
+   "capped": false,
+   "ebay": {
+    "n": 155,
+    "median": 2160.0,
+    "n30": 46,
+    "median30": 2200.0,
+    "newest": "2026-12-23"
+   },
+   "tcgplayer": {
+    "n": 61,
+    "median": 2250.0,
+    "n30": 25,
+    "median30": 2250.0,
+    "newest": "2026-12-28"
+   },
+   "market": 2267.08,
+   "ebay30VsMarketPct": -3.0
+  },
+  "191882": {
+   "name": "Unified Minds Booster Box",
+   "salesFound": 37,
+   "salesUsed": 26,
+   "capped": false,
+   "ebay": {
+    "n": 26,
+    "median": 3315.0,
+    "n30": 5,
+    "median30": 3643.2,
+    "newest": "2026-12-16"
+   },
+   "tcgplayer": {
+    "n": 0,
+    "median": null,
+    "n30": 0,
+    "median30": null,
+    "newest": null
+   },
+   "market": 3470.52,
+   "ebay30VsMarketPct": 5.0
+  },
+  "181698": {
+   "name": "Team Up Booster Box",
+   "salesFound": 22,
+   "salesUsed": 18,
+   "capped": false,
+   "ebay": {
+    "n": 8,
+    "median": 14983.5,
+    "n30": 2,
+    "median30": null,
+    "newest": "2026-12-20"
+   },
+   "tcgplayer": {
+    "n": 10,
+    "median": 11875.0,
+    "n30": 2,
+    "median30": null,
+    "newest": "2026-12-18"
+   },
+   "market": 11850.0,
+   "ebay30VsMarketPct": null
+  }
+ },
+ "enoughEbaySales": "9 of 18"
+}
