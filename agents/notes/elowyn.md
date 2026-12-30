@@ -2,6 +2,12 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (Scan tab, live in chat)
+- Owner asked for a DeckTradr-style scanner: near-instant, best tool for the match, all conditions, PSA, TAG and CGC down to 7. Built as PR #48 (#47), labeled needs-owner because it adds an API key (kept in his browser only).
+- Chose PokeInvest: picture match, slab labels, conditions and grades in one service, by TCGplayer id, and its docs allow browser calls with a key. Free key is 500 calls a month, 2 per new card. Its 95.6% accuracy is its own test.
+- Not tested against the real service or a real camera. First check after merging: does his phone reach it, how fast, and does a slab's grade read. If browser calls are refused, plan B is a small relay or Scrydex Vision (5 credits a scan).
+- He still has to get the key himself. Auto mode blocked starting the security review early; asked him.
+
 ## 2026-12-30 (merge review, third run)
 - Merged PR #44 (e35c1d8) and PR #45 (325eaaa) after security approval and my own review. Pages build succeeded. Closed: #35, #43. No PRs are open, and no open issue has `needs-owner`.
 - Calls on 12-29 prices: no change, sealed or singles.
