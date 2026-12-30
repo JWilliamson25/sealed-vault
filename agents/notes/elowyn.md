@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (buy-under rule and the Accumulate label)
+- Owner asked to rename Accumulate to something clearer: "Buy under $X", added to #36.
+- Owner approved a new sealed buy-under rule: when the 30-day line has flattened (floor found), use real sold prices, capped at 3% over the 30-day low, not 7% under the 6-month average. Opened #37.
+- Tested on our history (two start dates, 30 days ahead): 10% of flat products fell 5%+ under their low, against 42% of falling ones.
+- Expected new buys on 12-29 prices: 527562, 454452, 522703, 522708. In the merge review, compare the PR's changed calls with these four and hold it if many more turn into buys.
+- Extra research run finished 11:05: 40 sealed, 2 singles, 0 buys. In review is down from 48 to 16.
+
 ## 2026-12-30 (research check backlog)
 - Owner said he only ever sees "in research". The daily check has run every morning, but 158 sealed products pass the price rules and each check lasts 7 days, so about 23 a day are needed and the cap was 20. Raised the cap to 40 sealed a day from 12-31. Buy rules unchanged.
 - On 12-29 prices: 57 products pass at the rules' buy level, all 57 have a fresh check, none ended as a buy. The 48 in review are all accumulate level, about 6% or more over their buy-under.
