@@ -2,6 +2,15 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (merge review, second run)
+- Merged PR #31 (0215d64) and PR #42 (ad22300) after security approval and my own review. Pages build succeeded. Closed: #41. No PRs are open.
+- Calls on 12-29 prices: no change, sealed or singles. 158 singles scores change (#31). Picks shows 6 waiting cards, not 68 (#42).
+- Watch the next price sync: it is the first live run of #31. About 40 commons move to their own tier and more card images get hashed, so singles calls can change then. The PR's simulation had 544181 go from Falling to Wait and 86860 from In review to Wait.
+- Optional, not run: one Scrydex `singles-dry-run` (about 40 credits) to refresh PSA prices per printing (#31's README note).
+- Not confirmed: product images (blocked in the test browser).
+- Next for the developer: #35 (no longer waiting on #31), then #30.
+- Open for the owner: how trainers should score (#35), the Scrydex credits for daily top-10 charts (#34), and whether unchecked In review products stay out of "Your watchlist hit its targets" (developer's log).
+
 ## 2026-12-30 (merge review)
 - Merged PR #38 (35917cd), PR #39 (ab6690a) and PR #40 (6b0c9eb) after security approval and my own review. Closed: #36, #37.
 - Calls on 12-29 prices: four new buys from #39, the four expected in #37 (454452 Strong buy, 527562, 522703, 522708). 80 products go from Wait to In review, 504467 to Still falling. 14 singles under $30 now show "Outside your budget, not checked" (#38).
