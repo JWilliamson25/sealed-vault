@@ -239,7 +239,7 @@
     const vetoed = rows.filter((r) => r.review?.fresh && ["strong_buy", "buy", "accumulate"].includes(r.ruleSignal) && !["strong_buy", "buy", "accumulate"].includes(r.signal));
     const lastCheck = state.reviews?.ranAt ? new Date(state.reviews.ranAt) : null;
     const watched = rows.filter((r) => state.watch.has(String(r.id)));
-    const near = watched.filter((r) => r.target != null && r.price <= r.target * 1.03);
+    const near = watched.filter((r) => r.signal !== "review" && r.target != null && r.price <= r.target * 1.03);
     $("#main").innerHTML = `
       <h1>Today's desk</h1>
       <p class="lede">Sealed products from sets carried by ${esc(settings().chasePokemon.slice(0, 4).map((c) => c.name).join(", "))} and the rest of your chase list, scored for a 4+ year hold. “Buy under” is the price I'd be happy paying today.</p>
