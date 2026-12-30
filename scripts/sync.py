@@ -243,6 +243,12 @@ def main():
     if collection:
         collection_sync.record_prices(collection, {"en": cat_en, "ja": cat_ja}, price_date, today)
     sync_singles(cfg, groups + jp_groups, parent_of, singles, old_singles, price_date, today)
+    # Full art trainers: their own list, never mixed with the Pokemon singles (scripts/trainers.py).
+    try:
+        import trainers  # noqa: PLC0415
+        trainers.update(singles, groups, price_date, group_release)
+    except Exception as e:  # never let it stop the price sync
+        print(f"Trainers failed, skipped: {e}")
     # Hide Japanese promos whose artwork was also printed in English (scripts/art_check.py).
     try:
         import art_check  # noqa: PLC0415

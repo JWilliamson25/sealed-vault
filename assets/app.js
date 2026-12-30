@@ -105,11 +105,21 @@
     const [view, arg] = h.split("/");
     if (view === "p" && arg) { if (!$("#main").dataset.view) renderView("picks"); openDetail(arg); return; }
     if (view === "s" && arg) { if (!$("#main").dataset.view) renderView("singles"); openSingle(arg); return; }
+    if (view === "t" && arg) {
+      if (!$("#main").dataset.view) renderView("trainers");
+      window.Trainers.open(arg, trainerCtx(), () => {
+        const sheet = $("#sheet");
+        if (sheet.getAttribute("aria-hidden") !== "false") { sheet.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; }
+        $("#sheet-panel").scrollTop = 0; $("#sheet-panel").querySelector("[data-close]").focus();
+      });
+      return;
+    }
     closeDetail(false);
     renderView(view);
   }
+  const trainerCtx = () => ({ esc, budget: settings().singles });
   function renderView(view) {
-    const views = { picks: renderPicks, singles: renderSingles, gaps: () => window.Gaps.render($("#main"), { esc, config: state.config }), products: renderProducts, sets: () => (window.SetValues ? window.SetValues.render($("#main"), { esc, config: state.config, budget: settings().singles, askClaude, sealed: state.rows, sigPill, fallback: renderSets }) : renderSets()), value: () => window.SealedValue.render($("#main"), { esc, askClaude, sealed: state.rows, sigPill }), portfolio: renderPortfolio, collection: renderCollection, settings: renderSettings, about: renderAbout };
+    const views = { picks: renderPicks, singles: renderSingles, trainers: () => window.Trainers.render($("#main"), trainerCtx()), gaps: () => window.Gaps.render($("#main"), { esc, config: state.config }), products: renderProducts, sets: () => (window.SetValues ? window.SetValues.render($("#main"), { esc, config: state.config, budget: settings().singles, askClaude, sealed: state.rows, sigPill, fallback: renderSets }) : renderSets()), value: () => window.SealedValue.render($("#main"), { esc, askClaude, sealed: state.rows, sigPill }), portfolio: renderPortfolio, collection: renderCollection, settings: renderSettings, about: renderAbout };
     const fn = views[view] || renderPicks;
     $("#main").dataset.view = view;
     document.querySelectorAll(".tabs a").forEach((a) => { if (a.dataset.view === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -1040,6 +1050,8 @@
     if (e.target.closest("[data-close]")) { e.preventDefault(); closeDetail(); return; }
     const so = e.target.closest("[data-open-single]");
     if (so && !e.target.closest("a")) { location.hash = "#s/" + so.dataset.openSingle; return; }
+    const t = e.target.closest("[data-trainer]");
+    if (t && !e.target.closest("a")) { location.hash = "#t/" + t.dataset.trainer; return; }
     const o = e.target.closest("[data-open]");
     if (o && !e.target.closest("a")) location.hash = "#p/" + o.dataset.open;
   });

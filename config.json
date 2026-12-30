@@ -167,6 +167,48 @@
     "mini_tin": 3,
     "pack_other": 3
   },
+  "trainers": {
+    "_comment": "Full art trainer cards, shown in their own Trainers tab and never mixed with Pokemon singles (#35). Exact card names without the set number or (Full Art), sorted by hand by who is on the card. 'other' = mixed groups, unnamed trainer types and anyone not certain. A name that isn't listed isn't tracked, so add new trainers here. Same price band as singles (trackMin/trackMax).",
+    "women": [
+      "Acerola", "Acerola's Mischief", "Acerola's Premonition", "Agatha", "Amarys", "Anthea & Concordia", "Arezu", "Aroma Lady", "Bea", "Beauty",
+      "Bianca", "Bianca's Devotion", "Bonnie", "Briar", "Brigette", "Caitlin", "Canari", "Candela", "Candice", "Cara Liss", "Carmine", "Cassiopeia",
+      "Channeler", "Cheryl", "Copycat", "Cyllene", "Cynthia", "Cynthia & Caitlin", "Cynthia's Ambition", "Daisy's Help", "Dana", "Dawn", "Dendra",
+      "Diantha", "Drasna", "Elesa", "Elesa's Sparkle", "Emma", "Eri", "Erika's Hospitality", "Erika's Invitation", "Evelyn", "Fantina", "Fennel",
+      "Flannery", "Furisode Girl", "Gardenia", "Gardenia's Vigor", "Geeta", "Gloria", "Green's Exploration", "Hilda", "Honey", "Iono", "Irida",
+      "Iris", "Iris's Fighting Spirit", "Jacinthe", "Janine", "Janine's Secret Art", "Jasmine", "Jasmine's Gaze", "Kahili", "Karen's Conviction",
+      "Katy", "Klara", "Korrina", "Korrina's Focus", "Lacey", "Lady", "Lana", "Lana's Aid", "Lillie", "Lillie's Determination",
+      "Lillie's Full Force", "Lisia", "Lisia's Appeal", "Lusamine", "Mallow", "Mallow & Lana", "Marnie", "Marnie's Pride", "Mars", "Mela", "Melony",
+      "Mina", "Miriam", "Miss Fortune Sisters", "Misty's Determination", "Misty's Favor", "Misty's Vitality", "Morgan", "Nemona", "Nessa", "Nita",
+      "Oleana", "Olivia", "Opal", "Parasol Lady", "Penny", "Peonia", "Perrin", "Phoebe", "Plumeria", "Pokemon Center Lady", "Poppy",
+      "Professor Burnet", "Professor Juniper", "Professor Sada's Vitality", "Raifort", "Rika", "Rosa", "Rosa's Encouragement", "Roseanne's Backup",
+      "Roxanne", "Roxie's Performance", "Ryme", "Sabrina's Suggestion", "Schoolgirl", "Serena", "Shauna", "Shauntal", "Skyla", "Sonia",
+      "Team Rocket's Ariana", "Tulip", "Tyme", "Whitney", "Wicke", "Winona", "Zinnia", "Zinnia's Resolve", "Zinnia's Trust", "Zisu"
+    ],
+    "men": [
+      "Aarune", "Adaman", "Allister", "Archie's Ace in the Hole", "Arven", "Atticus", "Avery", "AZ", "AZ's Tranquility", "Barry", "Bede",
+      "Bill's Maintenance", "Bill's Transfer", "Blaine's Last Stand", "Blue's Tactics", "Boss's Orders", "Brandon", "Brassius", "Brawly",
+      "Brock's Grit", "Brock's Scouting", "Bruno", "Cheren", "Cheren's Care", "Chili & Cilan & Cress", "Clavell", "Clemont's Quick Wit", "Clive",
+      "Colress", "Colress's Experiment", "Colress's Tenacity", "Crasher Wake", "Crispin", "Cyrano", "Drayton", "Ethan's Adventure", "Faba",
+      "Falkner", "Ghetsis", "Giacomo", "Giovanni's Charisma", "Giovanni's Exile", "Giovanni's Scheme", "Gladion", "Gladion's Final Battle", "Gordie",
+      "Grant", "Grimsley", "Grimsley's Move", "Grusha", "Guzma", "Guzma & Hala", "Hala", "Hassel", "Hau", "Hop", "Ilima", "Ingo & Emmet", "Iscan",
+      "Jacq", "Kabu", "Kamado", "Kiawe", "Kieran", "Kofu", "Koga's Trap", "Lance", "Larry", "Larry's Skill", "Leon", "Looker", "Lt. Surge's Bargain",
+      "Lucian", "Lysandre", "Lysandre's Trump Card", "Maxie's Hidden Ball Trick", "Milo", "Molayne", "Morty", "Morty's Conviction", "N", "N's Plan",
+      "N's Resolve", "Nanu", "Norman", "Ortega", "Peony", "Philippe", "Piers", "Professor Birch's Observations", "Professor Elm's Lecture",
+      "Professor Kukui", "Professor Oak's Setup", "Professor Turo's Scenario", "Raihan", "Rapid Strike Style Mustard", "Red & Blue",
+      "Red's Challenge", "Roark", "Rose", "Saguaro", "Salvatore", "Schoolboy", "Sidney", "Siebold", "Single Strike Style Mustard", "Sophocles",
+      "Sordward & Shielbert", "Spark", "Steven", "Steven's Resolve", "Team Rocket's Archer", "Team Rocket's Giovanni", "Team Rocket's Petrel",
+      "Team Rocket's Proton", "Thorton", "Volkner", "Volo", "Wallace", "Wally", "Wally's Compassion", "Xerosic", "Xerosic's Machinations"
+    ],
+    "other": [
+      "Apricorn Maker", "Ball Guy", "Battle Reporter", "Bird Keeper", "Black Belt's Training", "Blanche", "Bug Catcher", "Cafe Master", "Caretaker",
+      "Choy", "Ciphermaniac's Codebreaking", "Coach Trainer", "Cook", "Dancer", "Delinquent", "Doctor", "Emcee's Hype", "Explorer's Guidance",
+      "Firebreather", "Fossil Researcher", "Friends in Galar", "Friends in Hisui", "Friends in Paldea", "Friends in Sinnoh", "Gwynn", "Gym Trainer",
+      "Harlequin", "Jessie & James", "Judge", "Kindler", "Naveen", "Paldean Student", "Poke Kid", "Poke Maniac", "Pokemon Breeder",
+      "Pokemon Breeder's Nurturing", "Pokemon Fan Club", "Pokemon Ranger", "Professor's Research", "Roller Skater", "Ruffian",
+      "Rust Syndicate Grunt", "Surfer", "Tarragon", "Tate & Liza", "Tate & Liza's Training", "Team Skull Grunt", "Team Star Grunt",
+      "Team Yell Grunt", "Teammates", "TV Reporter", "Ultra Recon Squad", "Underground Expedition", "Welder", "Worker"
+    ]
+  },
   "singles": {
     "_comment": "Singles of your chase Pokemon. budgetMin/budgetMax/sweetSpotMax are what the Singles tab shows by default (you can change them in Settings). trackMin/trackMax are wider so a card drifting just outside your budget keeps its price history.",
     "budgetMin": 30,
