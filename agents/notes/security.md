@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (fifth run)
+- Approved: PR #48 (#47, Scan tab) at 62185ab. The three findings from a06c372 are fixed; each test failed on the old commit and passed on the new one.
+- `needs-owner` stays on: a new API key, and scan photos go to PokeInvest. The PR reports the owner's yes, but I can't verify it, so he should confirm it himself.
+- Not blocking, for Elowyn: Add can save a card twice if the list redraws while a save is running (`assets/scan.js:228`, reproduced); after a failed catalog download, "Try again" needs a page reload (from reading the code).
+- Injected HTML in PokeInvest answers: no script ran; a control copy with one escape removed did run it.
+- Not checked: the real PokeInvest service, a real phone camera, on-device reading.
+
 ## 2026-12-30 (fourth run)
 - Changes needed: PR #48 (#47, Scan tab) at a06c372. Relabeled `agent:dev`; `needs-owner` stays on.
 - To fix, all in `assets/scan.js`: a photo the browser can't decode is uploaded to PokeInvest as the original file, location data included (line 330); the PokeInvest key follows a redirect to another host (line 46); Add marks cards as saved before the catalog loads, though nothing was saved (lines 175-180). All three reproduced.
