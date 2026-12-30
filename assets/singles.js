@@ -522,9 +522,13 @@
       const rvAge = rv?.reviewedAt ? Math.floor((Date.now() - Date.parse(rv.reviewedAt)) / 86400000) : null;
       const rvFresh = !!rv && rvAge != null && rvAge <= 7 && (!rv.priceAtReview || Math.abs(price / rv.priceAtReview - 1) <= 0.07);
       const review = rv ? { ...rv, ageDays: rvAge, fresh: rvFresh } : null;
+      const outOfBudget = price < b.budgetMin || price > b.budgetMax; // the research check only covers the budget (#36)
       const upTo = !!rv && !!rv.maxPrice && (rv.verdict === "lower" || (rv.verdict === "buy" && rv.priceAtReview > rv.maxPrice)); // #16
       if (BUY.includes(signal)) {
-        if (!rvFresh) {
+        if (!rvFresh && outOfBudget) {
+          guard.push(`Outside your ${E.fmt$(b.budgetMin)}–${E.fmt$(b.budgetMax)} budget, so the daily research check doesn't cover it. It passes the price rules, but nobody has checked recent sales or reprints: not a buy call.`);
+          signal = "unchecked";
+        } else if (!rvFresh) {
           guard.push(rv ? `The last research check (${rv.reviewedAt.slice(0, 10)}) is ${rvAge > 7 ? "too old" : "from a different price"} — waiting on a fresh one.` : "Passes the price rules; waiting on the daily research check (its long-run price range, recent sold prices, PSA data and reprint news) before it's called a buy.");
           signal = "review";
         } else if (rv.verdict === "skip" || rv.verdict === "wait") {
@@ -643,6 +647,7 @@
       const missing = checks.filter((x) => !x.ok).map((x) => x.label);
 
       const short = signal === "review" ? `Passes the price rules — waiting on the daily research check`
+        : signal === "unchecked" ? "Outside your budget, so it isn't checked"
         : review?.fresh && BUY.includes(ruleSignal) ? `Research check ${review.reviewedAt.slice(5, 10)}: ${{ buy: "agrees", lower: `buy only up to ${E.fmt$(review.maxPrice)}`, wait: "wait", skip: "skip" }[review.verdict]}`
         : flags.includes("no_floor") ? `Still finding a floor — buy under ${E.fmt$(target)} once it holds`
         : signal === "verify" ? (runup && price > runAnchor ? `Still ${pctOf(price, lo)}% over its pre-run-up ${E.fmt$(lo)} — check first` : `Looks cheap on ${Math.round(st.spanDays / 30.44)} months of data — check its long-run price first`)
@@ -688,7 +693,7 @@
       r.monIdx?.d180 != null ? `${r.pokemon}'s tracked cards: ${E.fmtPct(r.monIdx.d180)} over 6 months (median tracked card ${E.fmtPct(r.mktIdx.d180)})${r.monHot ? " — my tracker calls this a hype cycle" : ""}` : "",
       f ? `Researched facts on file (${f.verified}): ${[f.longLow && `2-yr low ${E.fmt$(f.longLow.price)} (${f.longLow.date})`, f.longHigh && `high ${E.fmt$(f.longHigh.price)} (${f.longHigh.date})`, f.sold && `sold ${E.fmt$(f.sold.low)}–${E.fmt$(f.sold.high)} (${f.sold.date})`, f.reprint && `reprint: ${f.reprint}`].filter(Boolean).join("; ")}` : "",
       `Framework (ceiling, distribution, top-6 character, Full Art/SIR, graded data): passes ${r.passes} of 5 — ${Object.entries(r.steps).map(([k, v]) => `${STEPS[k]} ${v === true ? "pass" : v === false ? "fail" : "unknown"}`).join(", ")}. Distribution: ${r.distLabel}. Ceiling: ${r.ceiling ? `${E.fmt$(r.ceiling)}${r.ceilingKnown ? "" : " (only from my short history)"}` : "unknown"}.`,
-      `My tracker says: ${E.SIGNALS[r.signal].label}${r.target != null ? `, buy under ${E.fmt$(r.target)} (${r.targetWhy})` : ""}, score ${r.score}/100 — ${Object.entries(PILLARS).map(([k, p]) => `${p.label.toLowerCase()} ${P[k]}`).join(", ")}.`,
+      `My tracker says: ${E.callLabel(r.signal, r.target)}${r.target != null ? `, buy under ${E.fmt$(r.target)} (${r.targetWhy})` : ""}, score ${r.score}/100 — ${Object.entries(PILLARS).map(([k, p]) => `${p.label.toLowerCase()} ${P[k]}`).join(", ")}.`,
       r.missing.length ? `What my tracker couldn't check: ${r.missing.join("; ")}.` : "",
       "",
       r.lang === "ja" ? "This is a Japanese card. My prices are TCGplayer (US) sales — also check what it sells for in Japan (Snkrdunk, Yuyu-tei, Mercari) and how it was distributed (Pokémon Center, campaign, tournament prize, magazine, movie)." : "",

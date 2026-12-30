@@ -27,3 +27,4 @@ Exception: a PR that changes `.github/workflows/`, how tokens or secrets are use
 5. Never buy, sell, list or message anyone. Calls are suggestions to the owner, not trades.
 6. Data first: every price call cites the numbers it used (from `data/`) and the date of those numbers. If data is missing or looks wrong, say so instead of guessing.
 7. End every run with a short entry at the top of your log.
+8. In messages to the owner, write "Buy under $X" (the item's own buy-under), never "Accumulate".

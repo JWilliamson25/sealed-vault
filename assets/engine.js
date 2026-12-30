@@ -60,7 +60,7 @@
 
   const PHASES = {
     hype:        { label: "Release hype",       lifecycle: 30, blurb: "Brand new — prices usually sag as print waves land." },
-    trough:      { label: "Print-run trough",   lifecycle: 80, blurb: "Still printing; historically the cheapest window to accumulate." },
+    trough:      { label: "Print-run trough",   lifecycle: 80, blurb: "Still printing; historically the cheapest window to buy." },
     transition:  { label: "Out-of-print climb", lifecycle: 90, blurb: "Supply is drying up — this is when sealed historically starts to climb." },
     established: { label: "Established",        lifecycle: 70, blurb: "Already appreciating; buy dips, not rips." },
     vintage:     { label: "Vintage-modern",     lifecycle: 55, blurb: "Mature; slower, steadier growth — only the strongest chase sets keep compounding." },
@@ -73,10 +73,11 @@
     buy:        { label: "Buy",        rank: 1, icon: "▲" },
     verify:     { label: "Check first", rank: 1.5, icon: "◇" }, // singles: looks like a buy, but its long-run price isn't known yet
     review:     { label: "In review", rank: 1.6, icon: "◇" }, // sealed: passes the rules, waiting on the daily research check
-    accumulate: { label: "Accumulate", rank: 2, icon: "◆" },
+    accumulate: { label: "Buy under", rank: 2, icon: "◆" }, // worth owning, but only at or under its target: callLabel() adds the price
     wait:       { label: "Wait",       rank: 3, icon: "■" },
     overheated: { label: "Overheated", rank: 4, icon: "!" },
     falling:    { label: "Still falling", rank: 4, icon: "▼" },
+    unchecked:  { label: "Outside your budget, not checked", rank: 4.5, icon: "–" }, // singles: passes the price rules, but the research check only covers the budget
     pass:       { label: "Pass",       rank: 5, icon: "–" },
     no_call:    { label: "Not enough data", rank: 6, icon: "?" },
   };
@@ -225,6 +226,11 @@
 
   const fmt$ = (v) => (v == null ? "—" : "$" + (v >= 1000 ? Math.round(v).toLocaleString() : v.toFixed(2)));
   const fmtPct = (v) => { if (v == null) return "—"; const r = Math.round(v); return r === 0 ? "0%" : (r > 0 ? "+" : "") + r + "%"; };
+
+  /** A buy-under price for a label: whole dollars from $20, cents below, always rounded down. */
+  const fmtUnder = (v) => (v >= 20 ? "$" + Math.floor(v + 1e-6).toLocaleString() : "$" + (Math.floor(v * 100 + 1e-6) / 100).toFixed(2));
+  /** The label for one item's call: "accumulate" reads "Buy under $430", with that item's own target. */
+  const callLabel = (signal, target) => (signal === "accumulate" && target != null ? `Buy under ${fmtUnder(target)}` : SIGNALS[signal].label);
 
   /* ---------------------------------------------------------- engine ---- */
   /**
@@ -480,7 +486,7 @@
           else if (price > target) {
             const was = signal;
             signal = "accumulate";
-            downgraded.push(`Research check ${rev.reviewedAt.slice(0, 10)}: ${upTo ? `buy only up to ${fmt$(rev.maxPrice)}` : "agrees"}, but today's ${fmt$(price)} is ${fmtPct((price / target - 1) * 100)} over the ${fmt$(target)} buy-under${was !== "accumulate" ? " — Accumulate until it's at or under that price" : ""}${p.low && p.low <= target ? `; a listing from ${fmt$(p.low)} is at or under it, but it is an unverified asking price: check the seller, photos and shipping` : ""}. ${rev.summary}`);
+            downgraded.push(`Research check ${rev.reviewedAt.slice(0, 10)}: ${upTo ? `buy only up to ${fmt$(rev.maxPrice)}` : "agrees"}, but today's ${fmt$(price)} is ${fmtPct((price / target - 1) * 100)} over the ${fmt$(target)} buy-under${was !== "accumulate" ? " — only worth buying at or under that price" : ""}${p.low && p.low <= target ? `; a listing from ${fmt$(p.low)} is at or under it, but it is an unverified asking price: check the seller, photos and shipping` : ""}. ${rev.summary}`);
           }
           else {
             if (upTo && signal === "strong_buy") signal = "buy";
@@ -587,12 +593,12 @@
       `Change: 30d ${fmtPct(s.ch30)}, 90d ${fmtPct(s.ch90)}, 1y ${fmtPct(s.ch365)}; 90-day low ${fmt$(s.low90)}; 1-year high ${fmt$(s.high365)} (${s.recentN} daily price${s.recentN === 1 ? "" : "s"} in the last ${MIN_HIST_DAYS} days${s.n > s.recentN ? ` plus ${s.n - s.recentN} older snapshot${s.n - s.recentN === 1 ? "" : "s"}, so the longer changes are rough` : ""})`,
       `Top chase cards${a.chaseSrc === "linked" ? ` (from ${a.chaseInfo.linkedSet})` : ""}: ${chase}`,
       `Chase singles index 90d: ${fmtPct(a.chaseSrc === "set" ? a.set.singlesStats.ch90 : null)}`,
-      `My tracker says: ${SIGNALS[a.signal].label}${a.target != null ? `, target buy ${fmt$(a.target)}` : ", no target yet"}, score ${a.score}/100 (${phaseLbl}), ${CONFIDENCE[a.confidence].label.toLowerCase()}.`,
+      `My tracker says: ${callLabel(a.signal, a.target)}${a.target != null ? `, target buy ${fmt$(a.target)}` : ", no target yet"}, score ${a.score}/100 (${phaseLbl}), ${CONFIDENCE[a.confidence].label.toLowerCase()}.`,
       `Data gaps: ${a.checks.filter((c) => !c.ok).map((c) => c.label).join("; ") || "none"}`,
       ``,
       `Questions: Is this a good entry for a 4+ year hold? Would you buy now, set a lower limit, or skip? What's the biggest risk (reprints, print volume, chase card decline)?`,
     ].join("\n");
   }
 
-  global.Engine = { REVIEW_DAYS, analyse, chaseScore, seriesStats, historyDays, claudePrompt, refineType, TYPE_LABEL, PHASES, SIGNALS, CONFIDENCE, MIN_HIST_DAYS, MIN_HIST_POINTS, PRINT_STALE_DAYS, FROZEN_DAYS, dayToDate, dateToDay, fmt$, fmtPct };
+  global.Engine = { REVIEW_DAYS, analyse, chaseScore, seriesStats, historyDays, claudePrompt, refineType, TYPE_LABEL, PHASES, SIGNALS, CONFIDENCE, MIN_HIST_DAYS, MIN_HIST_POINTS, PRINT_STALE_DAYS, FROZEN_DAYS, dayToDate, dateToDay, fmt$, fmtPct, callLabel };
 })(window);

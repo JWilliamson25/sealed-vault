@@ -245,8 +245,9 @@ tbody tr:last-child td { border-bottom: 0; }
 .foot-trend { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 
 /* ---- data confidence (added with the data-quality fix) ---- */
-.sig-no_call { background: var(--neutral-bg); color: var(--ink-3); }
-.grade.g-no_call b { color: var(--ink-3); }
+.sig-no_call, .sig-unchecked { background: var(--neutral-bg); color: var(--ink-3); }
+.grade.g-no_call b, .grade.g-unchecked b { color: var(--ink-3); }
+.grade.g-unchecked b, .sig-unchecked { white-space: normal; }
 .conf { display: inline-block; font-size: .75rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; margin-top: 3px; white-space: nowrap; }
 .conf-high { background: var(--good-bg); color: var(--good); }
 .conf-medium { background: var(--neutral-bg); color: var(--ink-2); }
@@ -505,7 +506,7 @@ h2 { font-size: 1.35rem; font-weight: 600; display: inline-flex; align-items: ce
 .slab:has(.g-review), .slab:has(.g-verify), .g-review, .g-verify { --type: var(--t-electric); }
 .slab:has(.g-overheated), .slab:has(.g-falling), .g-overheated, .g-falling { --type: var(--t-fire); }
 .slab:has(.g-pass), .g-pass { --type: var(--t-psychic); }
-.slab:has(.g-wait), .slab:has(.g-no_call), .g-wait, .g-no_call { --type: var(--t-steel); }
+.slab:has(.g-wait), .slab:has(.g-no_call), .slab:has(.g-unchecked), .g-wait, .g-no_call, .g-unchecked { --type: var(--t-steel); }
 .grade.g-strong_buy b, .grade.g-buy b, .grade.g-overheated b, .grade.g-falling b, .grade.g-pass b, .grade.g-no_call b, .grade.g-verify b {
   color: color-mix(in srgb, var(--type) 78%, var(--ink));
 }

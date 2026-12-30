@@ -42,7 +42,7 @@
   }
 
   function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2600); }
-  const sigPill = (k) => `<span class="sig sig-${k}"><i aria-hidden="true">${E.SIGNALS[k].icon}</i>${E.SIGNALS[k].label}</span>`;
+  const sigPill = (k, target) => `<span class="sig sig-${k}"><i aria-hidden="true">${E.SIGNALS[k].icon}</i>${E.callLabel(k, target)}</span>`;
   const confPill = (r) => `<span class="conf conf-${r.confidence}" title="${esc(r.checks.filter((c) => !c.ok).map((c) => c.label).join("; ") || "All data checks pass")}">${E.CONFIDENCE[r.confidence].label}</span>`;
   const pct = (v) => (v == null ? '<span class="muted">—</span>' : `<span class="${v > 0.5 ? "up" : v < -0.5 ? "down" : ""}">${fmtPct(v)}</span>`);
   const thumb = (r) => (r.img ? `<img class="thumb" src="${esc(r.img)}" alt="" loading="lazy">` : `<div class="thumb">${esc(E.TYPE_LABEL[r.type] || "")}</div>`);
@@ -118,6 +118,7 @@
 
   /* ------------------------------------------------------------- picks --- */
   const CALLS_SHOWN = ["strong_buy", "buy", "accumulate", "review"];
+  // Saved in the browser to spot calls that changed between visits, never shown: keep the names as they are.
   const TIERS = { strong_buy: "Buy", buy: "Buy", accumulate: "Accumulate", review: "In review" };
 
   /** Calls that changed since your last visit on an earlier day of prices. The comparison stays put while you
@@ -167,8 +168,8 @@
     const left = since.left.slice().sort((a, b) => b.score - a.score);
     const day = new Date(state.meta.priceDate + "T00:00:00Z").toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" });
     const boxes = [
-      box("New calls since your last visit", fresh.slice(0, 4), (x) => sigPill(x.r.signal)),
-      box("No longer a call", left.slice(0, 4).map((r) => ({ r })), (x) => sigPill(x.r.signal)),
+      box("New calls since your last visit", fresh.slice(0, 4), (x) => sigPill(x.r.signal, x.r.target)),
+      box("No longer a call", left.slice(0, 4).map((r) => ({ r })), (x) => sigPill(x.r.signal, x.r.target)),
       box("Reached your buy-under", c.crossed, (x) => `under ${fmt$(x.r.target)}`),
       box("Biggest moves today", c.day, (x) => pct(x.d1)),
       box("Biggest moves this week", c.week, (x) => pct(x.r.stats.ch7)),
@@ -194,7 +195,7 @@
       <div class="slab-label${holo ? " holo" : ""}">
         <span class="slab-set">${isNew ? `<span class="new-tag">New</span> ` : ""}${esc(r.set.name)}</span>
         <span class="slab-name">${esc(r.name)}</span>
-        <span class="grade g-${r.signal}"><b>${E.SIGNALS[r.signal].label}</b><span>score ${r.score}</span></span>
+        <span class="grade g-${r.signal}"><b>${E.callLabel(r.signal, r.target)}</b><span>score ${r.score}</span></span>
       </div>
       <div class="slab-body">${thumb(r)}
         <div class="prices">
@@ -213,11 +214,21 @@
     const since = sinceLastVisit(rows);
     const accAll = variedPicks(rows.filter((r) => r.signal === "accumulate"), 6), acc = accAll.slice(0, 6);
     const hot = rows.filter((r) => r.signal === "overheated" || r.signal === "falling").sort((a, b) => b.score - a.score);
+    const noCall = rows.filter((r) => r.signal === "no_call").length;
+    // Waiting on the research check: only those the rules call a buy at today's price get a card; the rest can't be one yet.
     const pending = rows.filter((r) => r.signal === "review").sort((a, b) => E.SIGNALS[a.ruleSignal].rank - E.SIGNALS[b.ruleSignal].rank || b.score - a.score);
+    const pendingBuys = pending.filter((r) => ["strong_buy", "buy"].includes(r.ruleSignal));
+    const checked = rows.filter((r) => r.review?.ageDays != null && r.review.ageDays <= E.REVIEW_DAYS);
+    const noneAt = checked.some((r) => r.target != null && r.price <= r.target) ? "none passed as a buy at today's price" : "none is at its buy-under price";
+    const noBuys = [
+      checked.length ? `${checked.length} product${checked.length === 1 ? " was" : "s were"} checked in the last ${E.REVIEW_DAYS} days and ${noneAt}.` : "Nothing is a buy today.",
+      pendingBuys.length ? `${pendingBuys.length} more could be, once the research check below is done.` : "",
+      acc.length ? `The closest are under <a href="#picks" data-jump="acc-head">Worth buying if you find them cheaper</a>.` : "",
+      !checked.length && noCall ? `${noCall} products don't have enough data for a call yet.` : "",
+    ].filter(Boolean).join(" ");
     const vetoed = rows.filter((r) => r.review?.fresh && ["strong_buy", "buy", "accumulate"].includes(r.ruleSignal) && !["strong_buy", "buy", "accumulate"].includes(r.signal));
     const lastCheck = state.reviews?.ranAt ? new Date(state.reviews.ranAt) : null;
     const watched = rows.filter((r) => state.watch.has(String(r.id)));
-    const noCall = rows.filter((r) => r.signal === "no_call").length;
     const near = watched.filter((r) => r.target != null && r.price <= r.target * 1.03);
     $("#main").innerHTML = `
       <h1>Today's desk</h1>
@@ -228,22 +239,26 @@
       ${near.length ? `<section class="section"><div class="section-head"><h2>Your watchlist hit its targets</h2></div><div class="slabs">${near.map(slab).join("")}</div></section>` : ""}
       <section class="section">
         <div class="section-head"><h2>Buy now</h2><span class="muted small">${buys.length} products at or under target</span></div>
-        ${buys.length ? `<div class="slabs">${buys.map(slab).join("")}</div>` : `<div class="empty">${pending.length ? `Nothing has passed all three checks yet — ${pending.length} products pass the price rules and are waiting on the research check below.` : `Nothing is a buy today${noCall ? ` — and ${noCall} products don't have enough data for a call yet` : ""}. That's normal — patience is most of this game.`}</div>`}
+        ${buys.length ? `<div class="slabs">${buys.map(slab).join("")}</div>` : `<div class="empty">${noBuys}</div>`}
       </section>
-      ${pending.length ? `<section class="section"><div class="section-head"><h2>Waiting on the research check</h2><span class="muted small">${pending.length} pass the price rules — not a buy until Claude checks recent sales and restock news (about 20 a day, best first)</span></div><div class="slabs">${pending.slice(0, 8).map(slab).join("")}</div>${pending.length > 8 ? `<p class="small muted">…and ${pending.length - 8} more in the queue. All sealed → filter “In review” to see them.</p>` : ""}</section>` : ""}
-      ${acc.length ? `<section class="section"><div class="section-head"><h2>Worth accumulating slowly</h2><span class="muted small">Closest to their buy-under first, one per set — buy a piece, not the position</span></div><div class="slabs" id="acc">${acc.map(slab).join("")}</div>${accAll.length > acc.length ? `<p><button class="btn" id="acc-all">Show all ${accAll.length}</button></p>` : ""}</section>` : ""}
+      ${acc.length ? `<section class="section"><div class="section-head"><h2 id="acc-head" tabindex="-1">Worth buying if you find them cheaper</h2><span class="muted small">Today's price is a little high. Only buy at or under the price shown.</span></div><div class="slabs" id="acc">${acc.map(slab).join("")}</div>${accAll.length > acc.length ? `<p><button class="btn" id="acc-all">Show all ${accAll.length}</button></p>` : ""}</section>` : ""}
+      ${pending.length ? `<section class="section"><div class="section-head"><h2>Waiting on the research check</h2></div>${pendingBuys.length ? `<div class="slabs">${pendingBuys.map(slab).join("")}</div>` : ""}<p class="small muted"><a href="#products" id="to-review">${pending.length} product${pending.length === 1 ? "" : "s"} in review</a>: they pass the price rules, but aren't a call until recent sales and restock news are checked (up to 40 a day, best first).</p></section>` : ""}
       ${singlesTeaser()}
       ${hot.length ? `<section class="section"><div class="section-head"><h2>Hold off</h2><span class="muted small">Spiking or still sliding — wait for these to settle</span></div><div class="slabs">${hot.map(slab).join("")}</div></section>` : ""}`;
     $("#brief").onclick = () => askClaude(deskBrief(buys, acc, hot));
+    const review = $("#to-review");
+    if (review) review.onclick = () => Object.assign(state.filters, { q: "", type: "", pokemon: "", signal: "review" });
+    const jump = $("[data-jump]");
+    if (jump) jump.onclick = (e) => { e.preventDefault(); const h = $("#" + jump.dataset.jump); h.scrollIntoView(); h.focus({ preventScroll: true }); };
     const more = $("#acc-all");
     if (more) more.onclick = () => { $("#acc").innerHTML = accAll.map(slab).join(""); more.parentElement.remove(); };
   }
 
   function deskBrief(buys, acc, hot) {
-    const line = (r) => `- ${r.name} (${r.set.name}, ${r.ageMonths != null ? Math.round(r.ageMonths) + " mo" : "release unknown"}): ${fmt$(r.price)}${r.retail ? ` (retail ${fmt$(r.retail)})` : ""}, target ${fmt$(r.target)}, 30d ${fmtPct(r.stats.ch30)}, 1y ${fmtPct(r.stats.ch365)}, ${E.SIGNALS[r.signal].label}, ${E.CONFIDENCE[r.confidence].label.toLowerCase()}`;
+    const line = (r) => `- ${r.name} (${r.set.name}, ${r.ageMonths != null ? Math.round(r.ageMonths) + " mo" : "release unknown"}): ${fmt$(r.price)}${r.retail ? ` (retail ${fmt$(r.retail)})` : ""}, target ${fmt$(r.target)}, 30d ${fmtPct(r.stats.ch30)}, 1y ${fmtPct(r.stats.ch365)}, ${E.callLabel(r.signal, r.target)}, ${E.CONFIDENCE[r.confidence].label.toLowerCase()}`;
     return [
       `Act as a veteran sealed Pokémon TCG investor. I hold sealed product 4+ years. My tracker (TCGplayer market prices, ${state.meta.priceDate}) flagged the items below. It only has ${E.historyDays(state.meta, state.history)} day(s) of price history, so check MSRPs and release dates yourself. Search the web for any recent reprint or restock news on these sets, then tell me which 3 you'd actually buy, which you'd skip, and why. Give a max price for each.`,
-      "", "Buy now:", ...buys.slice(0, 12).map(line), "", "Accumulate slowly:", ...acc.map(line), "", "Hold off:", ...hot.slice(0, 6).map(line),
+      "", "Buy now:", ...buys.slice(0, 12).map(line), "", "Worth buying if cheaper (only at or under the target):", ...acc.map(line), "", "Hold off:", ...hot.slice(0, 6).map(line),
     ].join("\n");
   }
 
@@ -266,7 +281,7 @@
       <div class="slab-label${holo ? " holo" : ""}">
         <span class="slab-set">${esc(r.tierLabel)}</span>
         <span class="slab-name">${esc(r.name)}</span>
-        <span class="grade g-${r.signal}"><b>${E.SIGNALS[r.signal].label}</b><span>score ${r.score} · ${r.passes}/5 steps</span></span>
+        <span class="grade g-${r.signal}"><b>${E.callLabel(r.signal, r.target)}</b><span>score ${r.score} · ${r.passes}/5 steps</span></span>
       </div>
       <div class="card-art">${cardImg(r)}</div>
       <div class="card-set">${r.lang === "ja" ? `<span class="lang-ja">JP</span> ` : ""}${esc(r.setName)}${r.number ? ` · ${esc(r.number)}` : ""}</div>
@@ -364,7 +379,7 @@
       </div>
       <div class="sheet-body">
         <div class="card verdict">
-          <div><span class="big grade g-${r.signal}" style="text-align:left"><b>${E.SIGNALS[r.signal].label}</b></span>
+          <div><span class="big grade g-${r.signal}" style="text-align:left"><b>${E.callLabel(r.signal, r.target)}</b></span>
           <p style="margin-top:8px">${r.target != null
             ? `Buy a raw copy under <strong>${fmt$(r.target)}</strong> — ${esc(r.targetWhy)}. Market is ${fmt$(r.price)} (${Math.abs(Math.round(r.gap)) === 0 ? "right at" : Math.abs(Math.round(r.gap)) + "% " + (r.gap > 0 ? "over" : "under")} target).`
             : `No buy-under price yet — ${esc(r.targetWhy)}. Market is ${fmt$(r.price)}.`}</p>
@@ -403,7 +418,7 @@
         </div></div>
         ${peers.length > 1 ? `<div class="card"><h3>Similar cards you're tracking</h3>
           <p class="small muted" style="margin:0 0 8px">${esc(r.pokemon)} · ${esc(r.tierLabel)} · ${esc(r.eraLabel)}${r.fair ? `. Like-for-like median: ${fmt$(r.fair.value)}` : ""}</p>
-          <table class="peers"><tbody>${peers.map((x) => `<tr class="${x.id === r.id ? "me" : ""}" data-open-single="${esc(x.id)}"><td>${esc(x.name)} <span class="muted small">${esc(x.setName)}</span></td><td class="num">${fmt$(x.price)}</td><td>${sigPill(x.signal)}</td></tr>`).join("")}</tbody></table>
+          <table class="peers"><tbody>${peers.map((x) => `<tr class="${x.id === r.id ? "me" : ""}" data-open-single="${esc(x.id)}"><td>${esc(x.name)} <span class="muted small">${esc(x.setName)}</span></td><td class="num">${fmt$(x.price)}</td><td>${sigPill(x.signal, x.target)}</td></tr>`).join("")}</tbody></table>
         </div>` : ""}
         <div class="card"><h3>Your collection</h3>
           ${(() => { const own = (C.S.col?.items || []).filter((x) => String(x.id) === String(r.id)); return own.length ? `<p class="small" style="margin:0 0 8px">You have ${own.reduce((a, x) => a + x.qty, 0)} (${own.map((x) => `${x.qty}${x.grade ? " " + esc(x.grade) : C.condOf(x) ? " " + esc(C.condOf(x)) : ""}${x.cost != null ? " @ " + fmt$(x.cost) : ""}`).join(", ")}). Edit them on the <a href="#collection">Collection</a> tab.</p>` : ""; })()}
@@ -445,7 +460,7 @@
       <div class="controls">
         <input type="search" id="q" placeholder="Search product or set" value="${esc(f.q)}" aria-label="Search">
         <select id="ftype" aria-label="Format"><option value="">All formats</option>${types.map((t) => `<option value="${t}" ${f.type === t ? "selected" : ""}>${E.TYPE_LABEL[t] || t}</option>`).join("")}</select>
-        <select id="fsig" aria-label="Signal"><option value="">All signals</option>${Object.entries(E.SIGNALS).filter(([k]) => k !== "verify").map(([k, v]) => `<option value="${k}" ${f.signal === k ? "selected" : ""}>${v.label}</option>`).join("")}</select>
+        <select id="fsig" aria-label="Signal"><option value="">All signals</option>${Object.entries(E.SIGNALS).filter(([k]) => k !== "verify" && k !== "unchecked").map(([k, v]) => `<option value="${k}" ${f.signal === k ? "selected" : ""}>${v.label}</option>`).join("")}</select>
         <select id="fmon" aria-label="Chase Pokémon"><option value="">Any chase Pokémon</option>${mons.map((m) => `<option ${f.pokemon === m ? "selected" : ""}>${esc(m)}</option>`).join("")}</select>
       </div>
       <div id="ptable"></div>`;
@@ -483,11 +498,11 @@
         <td><div class="pname">${esc(r.name)}</div><div class="pset">${esc(r.set.name)} · ${esc(E.TYPE_LABEL[r.type])}</div></td>
         <td class="num">${fmt$(r.price)}</td><td class="num">${fmt$(r.target)}</td><td class="num">${pct(r.gap)}</td>
         <td class="num">${pct(r.stats.ch30)}</td><td class="num">${pct(r.stats.ch365)}</td><td class="num">${r.mult ? r.mult.toFixed(2) + "×" : "—"}</td>
-        <td>${sigPill(r.signal)}<div>${confPill(r)}</div></td><td class="num">${r.score}<span class="score-bar"><span style="width:${r.score}%"></span></span></td></tr>`).join("");
+        <td>${sigPill(r.signal, r.target)}<div>${confPill(r)}</div></td><td class="num">${r.score}<span class="score-bar"><span style="width:${r.score}%"></span></span></td></tr>`).join("");
     const list = rows.map((r) => `<div class="list-item" data-open="${esc(r.id)}" role="button" tabindex="0">
         <div><div class="pname">${esc(r.name)}</div><div class="pset">${esc(r.set.name)}</div></div>
         <div style="text-align:right"><strong class="price">${fmt$(r.price)}</strong><div class="small muted">under ${fmt$(r.target)}</div></div>
-        <div>${sigPill(r.signal)} ${confPill(r)}</div><div class="small" style="text-align:right">30d ${pct(r.stats.ch30)}</div></div>`).join("");
+        <div>${sigPill(r.signal, r.target)} ${confPill(r)}</div><div class="small" style="text-align:right">30d ${pct(r.stats.ch30)}</div></div>`).join("");
     $("#ptable").innerHTML = rows.length
       ? `<div class="table-wrap collapsible"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div><div class="list list-wrap">${list}</div>`
       : `<div class="empty">No products match those filters.</div>`;
@@ -509,7 +524,7 @@
           <td class="pname">${esc(s.name)}${s.kind === "catchall" ? '<div class="small muted">Catch-all group, not a set — products are scored one by one</div>' : ""}</td><td style="white-space:nowrap">${esc(s.release || "—")}</td><td>${s.kind === "catchall" ? '<span class="muted">—</span>' : esc(E.PHASES[s.phase].label)}</td>
           <td class="num">${s.kind === "catchall" ? '<span class="muted">—</span>' : `${s.chase.score.toFixed(0)} <span class="muted small">${s.chase.tier}</span>`}</td>
           <td class="small">${s.kind === "catchall" ? '<span class="muted">Not one set\'s cards</span>' : s.chase.iconic.slice(0, 3).map((c) => `${esc(c.name)} <span class="muted">${fmt$(c.price)}</span>`).join("<br>") || '<span class="muted">none from your list</span>'}</td>
-          <td class="num">${pct(s.singlesStats.ch90)}</td><td>${b ? `${sigPill(b.signal)}<div class="small muted">${esc(E.TYPE_LABEL[b.type])}</div>` : ""}</td></tr>`; }).join("")}</tbody>
+          <td class="num">${pct(s.singlesStats.ch90)}</td><td>${b ? `${sigPill(b.signal, b.target)}<div class="small muted">${esc(E.TYPE_LABEL[b.type])}</div>` : ""}</td></tr>`; }).join("")}</tbody>
       </table></div>`;
   }
 
@@ -901,7 +916,7 @@
       <ul class="reasons">
         <li>${sigPill("strong_buy")} At or under target and a strong overall score.</li>
         <li>${sigPill("buy")} At or very near target with a good score.</li>
-        <li>${sigPill("accumulate")} A strong chase set slightly above target. Buy a piece, not the whole position.</li>
+        <li>${sigPill("accumulate")} Worth owning, but only at or under the price shown. Today's price is a little over it.</li>
         <li>${sigPill("wait")} Good product, wrong price. Watch it.</li>
         <li>${sigPill("overheated")} Jumped over 25% in a month. Spikes usually give some back.</li>
         <li>${sigPill("falling")} Sliding more than 10% a month while still in print, or still sliding after a 15%+ drop over 90 days.</li>
@@ -911,7 +926,7 @@
       <h2>Confidence</h2>
       <p>Every call checks five things: enough price history, a real release date, a known retail price, chase cards from the product's own set, and — for second-year sets — confirmed print status. <strong>Strong buy</strong> needs all five, and a price that isn't still drifting down. A second-year product above 2× retail is never a buy until its set is confirmed out of print. With thin history, the only calls made are against a known retail price, and they top out at Buy. Products in TCGplayer's catch-all groups (Miscellaneous, promos, POP series) aren't treated as part of a set; add their MSRP and release date under <code>productOverrides</code> in config.json.</p>
       <h2>Singles</h2>
-      <p><strong>Sets.</strong> Every English set, grouped by era, priced daily from Scrydex, with its sealed products alongside: the value of its ten most valuable cards (the chase basket) and of the whole set, how both have moved over 7, 30, 90 and 180 days (rebuilt from Scrydex's price trends until daily history covers it), and how many of its cards are rising. Each set gets a call — Buy into for a steady, broad climb in an out-of-print set, Accumulate for a base that's turning up, Overheated, Falling, Still printing or Watch — and an Ask Claude button for a second opinion with fresh news.</p>
+      <p><strong>Sets.</strong> Every English set, grouped by era, priced daily from Scrydex, with its sealed products alongside: the value of its ten most valuable cards (the chase basket) and of the whole set, how both have moved over 7, 30, 90 and 180 days (rebuilt from Scrydex's price trends until daily history covers it), and how many of its cards are rising. Each set gets a call — Buy into for a steady, broad climb in an out-of-print set, Turning up for a base that's turning up, Overheated, Falling, Still printing or Watch — and an Ask Claude button for a second opinion with fresh news.</p>
       <p><strong>Grading gaps.</strong> A separate tab for cards with cheap raw copies and expensive PSA 9 / PSA 10 sales. Its graded values are actual eBay sales from the last 90 days (downloaded daily from Scrydex), never a price guide; a card is Verified only when its PSA 9 or 10 sold at least twice recently, and every number shows its date. Each card shows the expected result of buying one raw copy and grading it, plus warnings when the PSA 10 population is tiny or rising.</p>
       <p><strong>The five-step framework.</strong> Every card is run through five steps: <strong>1. the ceiling</strong> — its highest sale, same card, language and version; the buy-under price stays at least 25% under it; <strong>2. distribution</strong> — event, winner and staff promos are scarcest, then pack pulls, prerelease and prize-pack stamps, box promos, theme deck / kit reprints, mass giveaways and reprints (TCGplayer's <em>Deck Exclusives</em> are other printings of pack cards: they're compared with their pack original, their group date isn't treated as a release date, and Scrydex PSA 10 prices for them aren't used until real sales are recorded — Scrydex files them under the original set); <strong>3. the top-6 characters</strong> — Charizard, Pikachu, Gengar, Umbreon, Mew and Mewtwo, which carry 40% of the score; <strong>4. Full Art / SIR</strong> — the card types that hold value; <strong>5. graded data</strong> — a big PSA 10 population is fine while the PSA 10 price holds, and a warning when it slides. A PSA 10 price over 100× raw with no recorded sales is treated as unverified — it's almost always another printing's slab. A card needn't pass every step (a Buy needs three and must not fail the ceiling), but a Strong buy passes all five — and price is the final filter. Japanese promos are tracked too (only promo-type groups, for the top 6, and only Japan-exclusive art — any whose artwork matches an English card are hidden), and compared only with other Japanese cards; their prices are TCGplayer's US sales, not Japan's own market. Everything is re-run daily, so a play this month can be a pass next month. The settings live in <code>config.json</code> → <code>singles.framework</code>.</p>
       <p>The daily sync tracks singles of the top-6 characters only (Charizard, Pikachu, Gengar, Umbreon, Mew, Mewtwo — <code>singles.framework.top6</code>); your full chase list still drives sealed products. It covers every one priced roughly ${fmt$(settings().singles.budgetMin)}–${fmt$(settings().singles.budgetMax)} (a little wider, so cards drifting past your budget keep their history). Each card is scored on the checklist an experienced buyer runs through:</p>
@@ -952,7 +967,7 @@
       </div>
       <div class="sheet-body">
         <div class="card verdict">
-          <div><span class="big grade g-${r.signal}" style="text-align:left"><b>${E.SIGNALS[r.signal].label}</b></span>
+          <div><span class="big grade g-${r.signal}" style="text-align:left"><b>${E.callLabel(r.signal, r.target)}</b></span>
           <p style="margin-top:8px">${r.target != null
             ? `Buy under <strong>${fmt$(r.target)}</strong> — ${esc(r.targetWhy)}. Market is ${fmt$(r.price)} (${Math.abs(Math.round(r.gap)) === 0 ? "right at" : Math.abs(Math.round(r.gap)) + "% " + (r.gap > 0 ? "over" : "under")} target).`
             : `No buy-under price yet — ${esc(r.targetWhy)}. Market is ${fmt$(r.price)}.`}</p>
