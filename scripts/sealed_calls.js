@@ -25,7 +25,7 @@ const BUY = ["strong_buy", "buy", "accumulate"];
 const ageDays = (r) => (Date.now() - Date.parse(r.review.reviewedAt)) / 86400000;
 const expiring = (r) => !!r.review?.fresh && ageDays(r) >= E.REVIEW_DAYS;
 const atRisk = (r) => expiring(r) && ["strong_buy", "buy", "accumulate"].includes(r.signal); // shown as a call today: check these first
-const isDue = (r) => !r.review?.fresh || expiring(r);
+const isDue = (r) => !r.review?.fresh || expiring(r) || r.signal === "review"; // a fresh check without a max price is still due (#37)
 const slim = (r) => ({
   id: r.id, name: r.name, set: r.set?.name, type: r.type, url: r.url,
   price: r.price, lowestListing: r.low ?? null, retail: r.retail, release: r.release, printStatus: r.printStatus,

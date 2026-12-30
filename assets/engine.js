@@ -31,6 +31,9 @@
  *  I. A frozen price is not a floor: when TCGplayer's market price hasn't moved for FROZEN_DAYS days,
  *     nothing has sold, so there's no buy call on it (#4).
  *  J. MSRP depends on the era: older products use config.json → retailEras by release date (#5).
+ *  K. Once a product is past its print run and its price has stopped falling for 30 days (floorFrom), the buy-under
+ *     comes from real sales, not averages: the lower of the research check's max and 3% over the 30-day low.
+ *     Without a fresh check that has a max price it stays In review: the 30-day low alone is never a buy (#37).
  *
  * Everything here is transparent heuristics, not financial advice.
  */
@@ -48,6 +51,9 @@
   const PRINT_STALE_DAYS = 30;
   // A market price that hasn't changed for this many days means no sales: no buy call on it (#4).
   const FROZEN_DAYS = 10;
+  // Checks made before this date had their max price held at or under the average-based target, so they can't
+  // stand in for real sales: they keep the old rule (#16, #37). The last of them expires by 2027-01-05.
+  const SOLD_MAX_SINCE = "2026-12-29";
   const MISSING_GRACE_NOTE = "up to 30 days"; // scripts/sync.py → config.json history.missingGraceDays
 
   const TYPE_LABEL = {
@@ -60,7 +66,7 @@
 
   const PHASES = {
     hype:        { label: "Release hype",       lifecycle: 30, blurb: "Brand new — prices usually sag as print waves land." },
-    trough:      { label: "Print-run trough",   lifecycle: 80, blurb: "Still printing; historically the cheapest window to accumulate." },
+    trough:      { label: "Print-run trough",   lifecycle: 80, blurb: "Still printing; historically the cheapest window to buy." },
     transition:  { label: "Out-of-print climb", lifecycle: 90, blurb: "Supply is drying up — this is when sealed historically starts to climb." },
     established: { label: "Established",        lifecycle: 70, blurb: "Already appreciating; buy dips, not rips." },
     vintage:     { label: "Vintage-modern",     lifecycle: 55, blurb: "Mature; slower, steadier growth — only the strongest chase sets keep compounding." },
@@ -73,10 +79,11 @@
     buy:        { label: "Buy",        rank: 1, icon: "▲" },
     verify:     { label: "Check first", rank: 1.5, icon: "◇" }, // singles: looks like a buy, but its long-run price isn't known yet
     review:     { label: "In review", rank: 1.6, icon: "◇" }, // sealed: passes the rules, waiting on the daily research check
-    accumulate: { label: "Accumulate", rank: 2, icon: "◆" },
+    accumulate: { label: "Buy under", rank: 2, icon: "◆" }, // worth owning, but only at or under its target: callLabel() adds the price
     wait:       { label: "Wait",       rank: 3, icon: "■" },
     overheated: { label: "Overheated", rank: 4, icon: "!" },
     falling:    { label: "Still falling", rank: 4, icon: "▼" },
+    unchecked:  { label: "Outside your budget, not checked", rank: 4.5, icon: "–" }, // singles: passes the price rules, but the research check only covers the budget
     pass:       { label: "Pass",       rank: 5, icon: "–" },
     no_call:    { label: "Not enough data", rank: 6, icon: "?" },
   };
@@ -162,6 +169,19 @@
     return { pts: keep, dropped };
   }
 
+  /** Has the price found a floor? Daily prices of the last 30 days: 15+ points, 4+ different prices, a straight-line
+   *  slope of -3% per 30 days or better, and, unless it's rising more than 3%, a high no more than 6% over the low. */
+  function floorFrom(pts, end) {
+    const w = pts.filter(([d]) => d >= end - 30);
+    if (w.length < 15 || new Set(w.map(([, p]) => p)).size < 4) return { found: false, why: "data" };
+    const mx = w.reduce((a, [d]) => a + d, 0) / w.length, my = w.reduce((a, [, p]) => a + p, 0) / w.length;
+    const slope = (w.reduce((a, [d, p]) => a + (d - mx) * (p - my), 0) / w.reduce((a, [d]) => a + (d - mx) ** 2, 0)) * 30 / my * 100;
+    const ps = w.map(([, p]) => p), range = (Math.max(...ps) / Math.min(...ps) - 1) * 100;
+    if (slope < -3) return { found: false, why: "falling", slope, range };
+    if (slope <= 3 && range > 6) return { found: false, why: "swinging", slope, range };
+    return { found: true, why: slope > 3 ? "rising" : "flat", slope, range };
+  }
+
   function seriesStats(series, lastDay) {
     if (!series || !series.length) return { n: 0, spanDays: 0 };
     const cleaned = dropBlips(series.slice().sort((a, b) => a[0] - b[0]));
@@ -194,6 +214,7 @@
       // The low of the month before the last two weeks: a fresh low below it means no floor yet.
       lowPrior: (() => { const a = pts.filter(([d]) => d > end - 45 && d <= end - 14).map(([, p]) => p); return a.length ? Math.min(...a) : null; })(),
       ma30: mean(win(30)),
+      floor: floorFrom(pts, end),
       low30: w90.length ? Math.min(...win(30)) : null,
       low90: w90.length ? Math.min(...w90) : null,
       low180: w180.length ? Math.min(...w180) : null,
@@ -225,6 +246,11 @@
 
   const fmt$ = (v) => (v == null ? "—" : "$" + (v >= 1000 ? Math.round(v).toLocaleString() : v.toFixed(2)));
   const fmtPct = (v) => { if (v == null) return "—"; const r = Math.round(v); return r === 0 ? "0%" : (r > 0 ? "+" : "") + r + "%"; };
+
+  /** A buy-under price for a label: whole dollars from $20, cents below, always rounded down. */
+  const fmtUnder = (v) => (v >= 20 ? "$" + Math.floor(v + 1e-6).toLocaleString() : "$" + (Math.floor(v * 100 + 1e-6) / 100).toFixed(2));
+  /** The label for one item's call: "accumulate" reads "Buy under $430", with that item's own target. */
+  const callLabel = (signal, target) => (signal === "accumulate" && target != null ? `Buy under ${fmtUnder(target)}` : SIGNALS[signal].label);
 
   /* ---------------------------------------------------------- engine ---- */
   /**
@@ -343,13 +369,22 @@
           ? `no retail price on file and only ${st.n} day${st.n === 1 ? "" : "s"} of price history`
           : `needs ${MIN_HIST_POINTS} daily prices in the last ${MIN_HIST_DAYS} days (has ${st.recentN})`;
       }
+      // The daily research review (recent sold prices, restock and reprint news), data/reviews.json. Used as the third check below.
+      const rev = (settings.reviews || {})[String(p.id)];
+      const revAge = rev?.reviewedAt ? Math.floor((Date.now() - Date.parse(rev.reviewedAt)) / DAY) : null;
+      const revFresh = rev && revAge != null && revAge <= REVIEW_DAYS && (!rev.priceAtReview || Math.abs(price / rev.priceAtReview - 1) <= 0.07);
+      // Rule K: past the print run with a floor found, start from the 30-day low instead of the averages.
+      const canFloor = enoughHist && !early && printStatus !== "in_print";
+      const byFloor = canFloor && st.floor.found && !(revFresh && rev.reviewedAt.slice(0, 10) < SOLD_MAX_SINCE);
+      const formula = { target: target != null ? Math.min(Math.round(target * riskMult * 100) / 100, st.low30 != null ? Math.round(st.low30 * 1.03 * 100) / 100 : Infinity) : null, why: targetWhy };
+      if (byFloor) { target = st.low30 * 1.03; targetWhy = "3% over its 30-day low"; }
       if (target != null) target = Math.round(target * riskMult * 100) / 100;
       // Second check: never pay more than 3% over where it actually traded this month. Long averages lag a
       // falling price, so a target from them alone can sit above today's market on the way down.
       let capped = false;
       if (target != null && enoughHist && st.low30 != null && target > st.low30 * 1.03) {
         target = Math.round(st.low30 * 1.03 * 100) / 100;
-        capped = true;
+        capped = !byFloor;
       }
 
       /* --- component scores (0-100) ---------------------------------------- */
@@ -455,10 +490,7 @@
       const noBand = printStatus === "in_print" && !retail;
       const overNoBand = () => BUYISH.includes(signal) && noBand && target != null && price > target;
       const noBandNote = () => `Still in print with no retail price on file — only worth it at or under ${fmt$(target)}, not a little over.`;
-      // Third check: the daily research review (recent sold prices, restock and reprint news), data/reviews.json.
-      const rev = (settings.reviews || {})[String(p.id)];
-      const revAge = rev?.reviewedAt ? Math.floor((Date.now() - Date.parse(rev.reviewedAt)) / DAY) : null;
-      const revFresh = rev && revAge != null && revAge <= REVIEW_DAYS && (!rev.priceAtReview || Math.abs(price / rev.priceAtReview - 1) <= 0.07);
+      // Third check: the research review.
       const review = rev ? { ...rev, ageDays: revAge, fresh: !!revFresh } : null;
       // A "buy" capped under the price it was checked at is really "buy only up to that cap" (#16).
       const upTo = !!rev && !!rev.maxPrice && (rev.verdict === "lower" || (rev.verdict === "buy" && rev.priceAtReview > rev.maxPrice));
@@ -471,6 +503,9 @@
           signal = rev.verdict === "skip" ? "pass" : "wait";
           if (rev.maxPrice) target = Math.min(target, rev.maxPrice);
           downgraded.push(`Research check ${rev.reviewedAt.slice(0, 10)}: ${rev.verdict === "skip" ? "skip" : "wait"} — ${rev.summary}`);
+        } else if (byFloor && !rev.maxPrice) {
+          signal = "review";
+          downgraded.push(`The last research check (${rev.reviewedAt.slice(0, 10)}) has no max price from recent sales — waiting on one before calling it a buy.`);
         } else {
           if (rev.maxPrice && rev.maxPrice < target) target = rev.maxPrice;
           // Over the buy-under: within 12% it's an Accumulate (the same band an accumulate call gets), beyond that Wait.
@@ -480,7 +515,7 @@
           else if (price > target) {
             const was = signal;
             signal = "accumulate";
-            downgraded.push(`Research check ${rev.reviewedAt.slice(0, 10)}: ${upTo ? `buy only up to ${fmt$(rev.maxPrice)}` : "agrees"}, but today's ${fmt$(price)} is ${fmtPct((price / target - 1) * 100)} over the ${fmt$(target)} buy-under${was !== "accumulate" ? " — Accumulate until it's at or under that price" : ""}${p.low && p.low <= target ? `; a listing from ${fmt$(p.low)} is at or under it, but it is an unverified asking price: check the seller, photos and shipping` : ""}. ${rev.summary}`);
+            downgraded.push(`Research check ${rev.reviewedAt.slice(0, 10)}: ${upTo ? `buy only up to ${fmt$(rev.maxPrice)}` : "agrees"}, but today's ${fmt$(price)} is ${fmtPct((price / target - 1) * 100)} over the ${fmt$(target)} buy-under${was !== "accumulate" ? " — only worth buying at or under that price" : ""}${p.low && p.low <= target ? `; a listing from ${fmt$(p.low)} is at or under it, but it is an unverified asking price: check the seller, photos and shipping` : ""}. ${rev.summary}`);
           }
           else {
             if (upTo && signal === "strong_buy") signal = "buy";
@@ -488,6 +523,17 @@
           }
         }
       }
+
+      // The 30-day low alone never raises a buy-under: without a buy or lower check with a max from recent sales, it
+      // only stands while In review.
+      const soldMax = byFloor && revFresh && ["buy", "lower"].includes(rev.verdict) && rev.maxPrice ? rev.maxPrice : null;
+      if (byFloor && !soldMax && signal !== "review" && formula.target != null && formula.target < target) { target = formula.target; targetWhy = formula.why; }
+      if (soldMax && target === soldMax) targetWhy = "the most recent sales support";
+      const moved = st.floor.why === "rising" ? "Rising slowly over the last 30 days" : "Flat for 30 days";
+      const floorNote = !canFloor ? null
+        : byFloor ? `${moved}. ${soldMax ? `Recent sales: up to ${fmt$(soldMax)}.` : revFresh ? "" : "Recent sales haven't been checked yet."}`.trim()
+        : st.floor.why === "falling" ? "Still falling, no floor yet."
+        : st.floor.why === "swinging" ? `No floor yet: its price moved ${Math.round(st.floor.range)}% between high and low this month.` : null;
 
       /* --- reasons, veteran voice -------------------------------------------- */
       const reasons = [];
@@ -531,6 +577,7 @@
       if (["pack", "sleeved", "tin", "mini_tin", "blister1"].includes(type)) reasons.push("Loose packs, blisters and tins are the weakest long-term format (weighing risk, low premium).");
       if (type === "booster_box" || fmtType === "booster_box") reasons.push("Booster boxes are the most liquid long-term sealed format.");
       if (p.presale) reasons.push("Still in presale — no real market yet.");
+      if (floorNote) reasons.push(floorNote);
       reasons.push(...downgraded);
       if (confidence === "low" && target != null) reasons.push("Thin data so far — treat this call as provisional.");
       if (capped) reasons.push(`Buy-under capped at ${fmt$(target)}: no more than 3% over its 30-day low (${fmt$(st.low30)}).`);
@@ -539,11 +586,12 @@
       if (listedLow) reasons.push(`Listed from ${fmt$(listedLow)} on TCGplayer, well under the ${fmt$(price)} market price — check the condition and seller; the market figure may be running high.`);
 
       const pick = (re) => reasons.find((x) => re.test(x));
-      const headline = (signal === "no_call" ? pick(/^No buy-under price/) : null) ||
+      const lead = (signal === "no_call" ? pick(/^No buy-under price/) : null) ||
         pick(/^(Research check|No recent sales|Still finding a floor|Passes the rules|The last research check|Prices are|This product hasn't had a price)/) ||
         pick(/print status unverified — not a buy/) ||
         pick(/^(Up |Down |Fell |A [-+]|Chase singles|Steady climb|Drifting down)/) || pick(/retail —|release premium/) ||
         (chase < 30 && chaseSrc === "set" ? pick(/Chase score under/) : null) || reasons[1] || reasons[0];
+      const headline = soldMax && BUYISH.includes(signal) ? `${floorNote} ${lead}` : lead; // say where the price comes from first
 
       out.push({
         ...p, type, set, release, releaseSrc: ov.release ? "product" : release ? "set" : "none", printStatus, printNote, printChecked, printStale, printUnverified,
@@ -587,12 +635,12 @@
       `Change: 30d ${fmtPct(s.ch30)}, 90d ${fmtPct(s.ch90)}, 1y ${fmtPct(s.ch365)}; 90-day low ${fmt$(s.low90)}; 1-year high ${fmt$(s.high365)} (${s.recentN} daily price${s.recentN === 1 ? "" : "s"} in the last ${MIN_HIST_DAYS} days${s.n > s.recentN ? ` plus ${s.n - s.recentN} older snapshot${s.n - s.recentN === 1 ? "" : "s"}, so the longer changes are rough` : ""})`,
       `Top chase cards${a.chaseSrc === "linked" ? ` (from ${a.chaseInfo.linkedSet})` : ""}: ${chase}`,
       `Chase singles index 90d: ${fmtPct(a.chaseSrc === "set" ? a.set.singlesStats.ch90 : null)}`,
-      `My tracker says: ${SIGNALS[a.signal].label}${a.target != null ? `, target buy ${fmt$(a.target)}` : ", no target yet"}, score ${a.score}/100 (${phaseLbl}), ${CONFIDENCE[a.confidence].label.toLowerCase()}.`,
+      `My tracker says: ${callLabel(a.signal, a.target)}${a.target != null ? `, target buy ${fmt$(a.target)}` : ", no target yet"}, score ${a.score}/100 (${phaseLbl}), ${CONFIDENCE[a.confidence].label.toLowerCase()}.`,
       `Data gaps: ${a.checks.filter((c) => !c.ok).map((c) => c.label).join("; ") || "none"}`,
       ``,
       `Questions: Is this a good entry for a 4+ year hold? Would you buy now, set a lower limit, or skip? What's the biggest risk (reprints, print volume, chase card decline)?`,
     ].join("\n");
   }
 
-  global.Engine = { REVIEW_DAYS, analyse, chaseScore, seriesStats, historyDays, claudePrompt, refineType, TYPE_LABEL, PHASES, SIGNALS, CONFIDENCE, MIN_HIST_DAYS, MIN_HIST_POINTS, PRINT_STALE_DAYS, FROZEN_DAYS, dayToDate, dateToDay, fmt$, fmtPct };
+  global.Engine = { REVIEW_DAYS, analyse, chaseScore, seriesStats, historyDays, claudePrompt, refineType, TYPE_LABEL, PHASES, SIGNALS, CONFIDENCE, MIN_HIST_DAYS, MIN_HIST_POINTS, PRINT_STALE_DAYS, FROZEN_DAYS, dayToDate, dateToDay, fmt$, fmtPct, callLabel };
 })(window);

@@ -114,7 +114,7 @@
       <p class="small muted">${esc(r.series)} · cards worth ${money(r.value)}${r.top90 != null ? ` · top 10 ${pct(r.top90)} in 90 days` : ""}</p>
       <table><thead><tr><th>Sealed</th><th class="num">Now</th><th class="num">Expected</th><th class="num">Gap</th></tr></thead><tbody>${priceList(r, esc)}</tbody></table>
       ${warn.length ? `<ul class="small vwarn">${warn.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
-      <p class="small vsig">${sig.length ? `Buy-under calls: ${sig.map((p) => `<a href="#p/${encodeURIComponent(p.id)}">${esc(FORMAT[r.products.find((x) => x.id === p.id).type])}</a> ${ctx.sigPill(p.signal)}`).join(" ")}` : "No buy-under calls: the app's price targets only cover sets with one of your chase Pokémon."}</p></article>`;
+      <p class="small vsig">${sig.length ? `Buy-under calls: ${sig.map((p) => `<a href="#p/${encodeURIComponent(p.id)}">${esc(FORMAT[r.products.find((x) => x.id === p.id).type])}</a> ${ctx.sigPill(p.signal, p.target)}`).join(" ")}` : "No buy-under calls: the app's price targets only cover sets with one of your chase Pokémon."}</p></article>`;
   }
 
   async function render(main, ctx) {

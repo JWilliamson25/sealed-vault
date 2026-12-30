@@ -133,6 +133,37 @@
    ],
    "verified": "2026-12-11"
   },
+  "124025": {
+   "name": "M Charizard EX — XY - Evolutions 13/108",
+   "sold": {
+    "low": 19.99,
+    "high": 70.0,
+    "median": 26.75,
+    "date": "2026-12-29"
+   },
+   "psa10Sold": {
+    "low": 201.0,
+    "high": 204.0,
+    "date": "2026-12-29"
+   },
+   "psa9Sold": {
+    "price": 76.0,
+    "date": "2026-12-29"
+   },
+   "pop": {
+    "psa10": 10305,
+    "date": "2026-12-30",
+    "total": 25273
+   },
+   "reprint": "same_art",
+   "note": "2026-12-30: pokescope (12-29) NM market $37.63, monthly avg Jul $48.60 -> Dec $38.20; 10 eBay solds 12/14-15 $19.99-70 (all conditions) median $26.75; 90d eBay median $27.38 (136). pokeinvest ungraded median $28.46, PSA10 median $201.25 (12-25), PSA9 $76.22. Same 5ban art as Flashfire 13/106 (Bulbapedia, likely). 2y low/high and ceiling not found.",
+   "sources": [
+    "https://pokescope.app/card/xy12-13/",
+    "https://www.pokeinvest.io/card/11590",
+    "https://bulbapedia.bulbagarden.net/wiki/M_Charizard-EX_(Evolutions_13)"
+   ],
+   "verified": "2026-12-29"
+  },
   "125897": {
    "name": "Pikachu - 58/102 (PokeTour 1999) — Miscellaneous Cards & Products 058/102",
    "ceiling": {
@@ -166,6 +197,37 @@
     "https://pricecharting.com/game/2336244"
    ],
    "verified": "2026-12-28"
+  },
+  "127014": {
+   "name": "Umbreon GX (Full Art) — SM Base Set 142/149",
+   "sold": {
+    "low": 37.88,
+    "high": 45.83,
+    "median": 42.69,
+    "date": "2026-12-29"
+   },
+   "psa10Sold": {
+    "low": 525.0,
+    "high": 620.0,
+    "date": "2026-12-29"
+   },
+   "psa9Sold": {
+    "price": 74.0,
+    "date": "2026-12-29"
+   },
+   "pop": {
+    "psa10": 1291,
+    "date": "2026-12-25",
+    "total": 4658
+   },
+   "reprint": "none",
+   "hype": "General Umbreon demand; PSA10s fell from $1,000-1,350 (Oct) to $525-620 (late Nov)",
+   "note": "2026-12-30: PC TCGP NM solds 12/07 $37.88, 12/08 $42.69, 12/09 $45.83; Nov $33.59-48. pokeinvest (12-25) PSA10 median $550, PSA9 $90, raw median $39.99. Highest sale seen $1,350 PSA10 2026-10-21. 2y low/high and raw ceiling not found.",
+   "sources": [
+    "https://www.pricecharting.com/nl/game/pokemon-sun-&-moon/umbreon-gx-142",
+    "https://www.pokeinvest.io/card/47787"
+   ],
+   "verified": "2026-12-29"
   },
   "127193": {
    "name": "Umbreon GX (Secret) — SM Base Set 154/149",
@@ -205,34 +267,34 @@
     "date": "2024-12-15"
    },
    "sold": {
-    "low": 46.99,
+    "low": 29.99,
     "high": 52.17,
-    "median": 49.97,
-    "date": "2026-12-21"
+    "median": 49.0,
+    "date": "2026-12-29"
    },
    "psa10Sold": {
     "low": 3800.0,
     "high": 8000.0,
-    "date": "2026-12-21"
+    "date": "2026-12-29"
    },
    "psa9Sold": {
-    "price": 490.0,
-    "date": "2026-12-21"
+    "price": 582.5,
+    "date": "2026-12-29"
    },
    "pop": {
     "psa10": 41,
-    "date": "2026-12-22",
-    "total": 816
+    "date": "2026-12-30",
+    "total": 828
    },
    "reprint": "none",
-   "hype": "Umbreon/Eeveelution demand",
-   "note": "2026-12-22: TCGP NM solds 12/1-12/22 $46.99-52.17 median ~$50, stable $47-52 since 11/01; broader raw medians lower ($32-38) include LP/MP. PSA9 median ~$487.50 (6 sales). 1y +74%. Ceiling not found.",
+   "hype": "Umbreon effect across Eeveelutions; pokeprices +110% 1y",
+   "note": "2026-12-30: pokeprices TCGP NM $47.00 12-24, eBay NM $29.99 12-20; pokeinvest raw median $31.96 (200 mixed). PSA10 $8,000 Oct 2026 (single thin sale). Reprint not re-verified.",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-promo/umbreon-gx-sm36",
     "https://www.pokeinvest.io/card/promo/umbreon-gx-sm36",
     "https://www.pokeprices.io/set/Promo/card/umbreon-gx-sm36"
    ],
-   "verified": "2026-12-21"
+   "verified": "2026-12-29"
   },
   "158738": {
    "name": "Umbreon - 64/116 — Deck Exclusives 064/116",
@@ -438,6 +500,37 @@
    ],
    "verified": "2026-12-19"
   },
+  "201352": {
+   "name": "Pikachu (Secret) — SM - Cosmic Eclipse 241/236",
+   "sold": {
+    "low": 150.98,
+    "high": 193.5,
+    "median": 184.95,
+    "date": "2026-12-29"
+   },
+   "psa10Sold": {
+    "low": 1069.53,
+    "high": 1550.58,
+    "date": "2026-12-29"
+   },
+   "psa9Sold": {
+    "price": 242.98,
+    "date": "2026-12-29"
+   },
+   "pop": {
+    "psa10": 3764,
+    "date": "2026-12-30",
+    "total": 16835
+   },
+   "reprint": "none",
+   "hype": "Pikachu 30th anniversary; raw and PSA10 easing from Oct-Nov",
+   "note": "2026-12-30: PC TCGP NM solds 12/03-12/20 $150.98-193.50 (10); Oct $190-225, Nov $188-220; eBay NM-titled Dec ~$125-201 median ~$155. Highest raw sale seen $225 TCGP 2026-10-05; PSA10 $1,987.50 12-04. 2y low/high and raw ceiling not found.",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-cosmic-eclipse/pikachu-241",
+    "https://www.pokeinvest.io/card/cosmic-eclipse/pikachu-241"
+   ],
+   "verified": "2026-12-29"
+  },
   "202379": {
    "name": "Pikachu - BW54 — Black and White Promos BW54",
    "longLow": {
@@ -574,27 +667,31 @@
     "date": "2026-12-22"
    },
    "psa10Sold": {
-    "low": 150.0,
-    "high": 249.0,
-    "date": "2026-12-22"
+    "low": 195.0,
+    "high": 224.99,
+    "date": "2026-12-29"
    },
    "psa9Sold": {
-    "price": 54.0,
-    "date": "2026-12-22"
+    "price": 59.0,
+    "date": "2026-12-29"
    },
    "pop": {
-    "psa10": 3695,
+    "psa10": 3703,
     "date": "2026-12-23",
-    "total": 6424
+    "total": 6437
    },
    "reprint": "none",
-   "hype": "30th anniversary year: 30th Celebration set has a Pikachu in every pack and 30 Pikachu Rares (more Pikachu supply competing)",
-   "note": "$11.55 in Dec 2023 (bleedingcool). Dec 1-20 raw solds median ~$38, TCGplayer NM median $37.28. Not in the 30th Celebration Classic Collection. Ceiling and 2-yr low/high not verified.",
+   "hype": "30th anniversary year. 30th Celebration has a Pikachu in every pack and many new Pikachu cards, so more Pikachu supply is competing for demand. This card and its art are not reprinted.",
+   "note": "Scrydex dated PSA10 solds: $195.00 (12/21), $204.26 (12/24), $224.99 (12/25). PSA9: $59.00 (12/12), $59.99 (12/15). Raw: TCGplayer daily avg $36.29 (12/27), eBay NM avg $37.61 (12/23) (dittobase). Pokeinvest NM median $38.05 over 81 days. No individual dated raw solds verified.",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-vivid-voltage/pikachu-v-170",
-    "https://scrydex.com/pokemon/cards/pikachu-v/swsh4-170"
+    "https://scrydex.com/pokemon/cards/pikachu-v/swsh4-170",
+    "https://www.dittobase.com/tcg/cards/vivid-voltage/170-pikachu-v",
+    "https://www.pokeinvest.io/card/52252",
+    "https://cardcodex.com/pokemon/sword-shield/vivid-voltage/pikachu-v-170-185-rare-ultra/?variant=holofoil",
+    "https://samuraiswordtokyo.com/blogs/news/pokemon-30th-anniversary-reprints-list"
    ],
-   "verified": "2026-12-22"
+   "verified": "2026-12-29"
   },
   "232496": {
    "name": "Charizard VMAX — Shining Fates: Shiny Vault SV107/SV122",
@@ -739,19 +836,19 @@
     "date": "2025-09-15"
    },
    "sold": {
-    "low": 67.0,
-    "high": 110.0,
-    "median": 93.0,
-    "date": "2026-12-08"
+    "low": 67.94,
+    "high": 112.62,
+    "median": 86.0,
+    "date": "2026-12-29"
    },
    "psa10Sold": {
-    "low": 330.0,
-    "high": 519.0,
-    "date": "2026-12-08"
+    "low": 315.0,
+    "high": 420.0,
+    "date": "2026-12-29"
    },
    "psa9Sold": {
-    "price": 110.0,
-    "date": "2026-12-08"
+    "price": 139.95,
+    "date": "2026-12-29"
    },
    "pop": {
     "psa10": 6061,
@@ -760,12 +857,12 @@
    },
    "reprint": "none",
    "hype": "Mew is a headline 30th-anniversary Pokemon (30th Celebration Mew ex SIR, RGB Mews); Fusion Strike chase",
-   "note": "2-yr high is TCGplayer market high (evoterminal), Feb-2024 low $27.66 outside window; 41 raw solds 2026-11-10..12-09; flat last 30d after -11% 90d; CGC 594/1789 tens",
+   "note": "2026-12-30: PC (12-28) 41 raw solds 12/04-12/27 $40.88-112.62 median $86.11; early-Dec TCGP $93-113, eBay 12/24-27 $68-95 (~$80), TCGP 12/20 $96, 12/25 $90. PSA10 18 solds 12/2-12/28 $315-420 softening to ~$320; PSA9 $91 (12/19), $139.95 (12/21), $160 (12/26). 2y low not found (table only to 2026-10); pop not re-verified.",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-fusion-strike/mew-v-251",
     "https://evoterminal.com/card/253147"
    ],
-   "verified": "2026-12-08"
+   "verified": "2026-12-29"
   },
   "253176": {
    "name": "Mew VMAX (Secret) — SWSH08: Fusion Strike 268/264",
@@ -1012,7 +1109,7 @@
     "low": 44.38,
     "high": 49.65,
     "median": 47.25,
-    "date": "2026-12-21"
+    "date": "2026-12-29"
    },
    "psa10Sold": {
     "low": 205.5,
@@ -1029,15 +1126,17 @@
     "total": 17915
    },
    "reprint": "none",
-   "hype": "Mega Mewtwo X/Y ex in TCG Pocket (Oct 2026); Mewtwo in 30th Celebration set",
-   "note": "2026-12-22: TCGP NM solds 11/26-12/17 $44.38-49.65 median ~$47.25; 6-mo low $46.23 (11/30). Low derived from pokeprices 2y +140%. pokeprices 180d -19%, 1y +10%. Ceiling not found.",
+   "hype": "Mewtwo 30th-anniversary attention; Mega Mewtwo in TCG Pocket",
+   "note": "2026-12-30: PC TCGP NM solds 11/16-11/21 $42-49, Oct $50-58 (monthly drift down); tcgwatchtower $46.85 (12-28). Highest sale seen $500 PSA10 2025-09-23 (graded, not used as raw ceiling). pokeinvest/pokescope blocked; Dec solds from prior check.",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-go/mewtwo-v-72",
     "https://www.pokeinvest.io/card/go/mewtwo-v-72",
     "https://pokescope.app/card/pgo-72/",
-    "https://www.pokeprices.io/set/Go/card/mewtwo-v-72"
+    "https://www.pokeprices.io/set/Go/card/mewtwo-v-72",
+    "https://www.pricecharting.com/de/game/pokemon-go/mewtwo-v-72",
+    "https://tcgwatchtower.com/pokemon/sets/sword-shield/pokemon-go/cards/mewtwo-v-072"
    ],
-   "verified": "2026-12-21",
+   "verified": "2026-12-29",
    "longLow": {
     "price": 20.0,
     "date": "2024-12-15"
@@ -1050,34 +1149,40 @@
   "277011": {
    "name": "Mewtwo VSTAR (79) (Secret) — Pokemon GO 079/078",
    "sold": {
-    "low": 42.63,
-    "high": 60.0,
-    "median": 45.0,
-    "date": "2026-12-22"
+    "low": 42.0,
+    "high": 54.92,
+    "median": 45.75,
+    "date": "2026-12-29"
    },
    "psa10Sold": {
-    "low": 132.5,
-    "high": 200.01,
-    "date": "2026-12-22"
+    "low": 152.5,
+    "high": 190.0,
+    "date": "2026-12-29"
    },
    "psa9Sold": {
-    "price": 70.0,
-    "date": "2026-12-22"
+    "price": 72.5,
+    "date": "2026-12-29"
    },
    "pop": {
-    "psa10": 3857,
+    "psa10": 3866,
     "date": "2026-12-23",
-    "total": 6691
+    "total": 6703
    },
    "reprint": "none",
-   "hype": "General Mewtwo interest around the 30th anniversary; nothing card-specific",
-   "note": "2026-12-23 recheck: raw NM solds 12/12-12/22 (PriceCharting, pokeinvest) median ~$45; pokeinvest 74d median $43. Ceiling and 2-yr low/high still not verified (PriceCharting chart not readable).",
+   "hype": "Mewtwo in Pokemon GO events (GO Fest 2026 Mega Mewtwo, MegaFinale 2026 Armored Mewtwo) and 30th-anniversary interest; nothing specific to this card.",
+   "note": "As of 2026-12-28 pokeinvest NM solds (TCGplayer, 12/24-12/27): 42.00, 45.58, 45.75, 45.92, 54.92. TCGplayer daily avg $45.90 (12/27), eBay NM $44.99 (12/21) per dittobase. PSA10 median $152.50 (pokeinvest, last 12/22), PSA9 $72.50. Not in 30th Celebration reprint list (updated 12/7). Sep 2022 TCGplayer $50.17.",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-go/mewtwo-vstar-79",
     "https://cardcodex.com/pokemon/sword-shield/pokemon-go/mewtwo-vstar-79-78-rare-rainbow/",
-    "https://www.pokeinvest.io/card/14483"
+    "https://www.pokeinvest.io/card/14483",
+    "https://www.pokeinvest.io/card/go/mewtwo-vstar-79",
+    "https://www.dittobase.com/tcg/cards/pokemon-go/79-mewtwo-vstar",
+    "https://cardcodex.com/pokemon/sword-shield/pokemon-go/mewtwo-vstar-79-78-rare-rainbow/?variant=holofoil",
+    "https://samuraiswordtokyo.com/blogs/news/pokemon-30th-anniversary-reprints-list",
+    "https://bleedingcool.com/games/pokemon-tcg-value-watch-pokemon-go-in-september-2022",
+    "https://www.pocketgamer.com/pokemon-go/mewtwo-mega-evolutions-go-fest-2026/"
    ],
-   "verified": "2026-12-22"
+   "verified": "2026-12-29"
   },
   "277024": {
    "name": "Mewtwo VSTAR (86) (Secret) — Pokemon GO 086/078",
@@ -1778,34 +1883,72 @@
     "date": "2024-12-15"
    },
    "sold": {
-    "low": 178.0,
-    "high": 229.95,
-    "median": 207.0,
-    "date": "2026-12-21"
+    "low": 200.0,
+    "high": 228.0,
+    "median": 209.0,
+    "date": "2026-12-29"
    },
    "psa10Sold": {
     "low": 650.0,
-    "high": 725.0,
-    "date": "2026-12-21"
+    "high": 692.0,
+    "date": "2026-12-29"
    },
    "psa9Sold": {
-    "price": 200.0,
-    "date": "2026-12-21"
+    "price": 199.99,
+    "date": "2026-12-29"
    },
    "pop": {
-    "psa10": 11730,
-    "date": "2026-12-21",
-    "total": 33012
+    "psa10": 11784,
+    "date": "2026-12-30",
+    "total": 33123
    },
    "reprint": "none",
    "hype": "Pikachu 30th-anniversary demand; newer Ascended Heroes Pikachu SIR competes",
-   "note": "2026-12-22: ceiling is TCGP market value 12/17/24 (Bleeding Cool), not a sale. NM monthly (pokescope): Jun-26 ~$380, Aug ~$290-324, Oct ~$243-286, Nov ~$204-243, Dec ~$207-211. TCGP solds 11/24-12/18 $178-230 median ~$207. 180d -36%.",
+   "note": "2026-12-30: pokeinvest TCGP NM solds ~12/24-29 $200-220 plus eBay $228.16; 200-sale median $202.84. pokeprices raw $208.77 (12-29), 30d +0.2%, 90d -13.8%; PSA10 $680 (12-24), $691.75 (12-26). Highest raw sales seen $415 (2025-10-10), $395.94 (2025-09-22).",
    "sources": [
     "https://www.pricecharting.com/game/7800271",
     "https://pokescope.app/card/sv8-238/",
-    "https://bleedingcool.com/games/pokemon-tcg-value-watch-surging-sparks-in-december-2024"
+    "https://bleedingcool.com/games/pokemon-tcg-value-watch-surging-sparks-in-december-2024",
+    "https://www.pokeinvest.io/card/7800271",
+    "https://www.pokeprices.io/set/Surging%20Sparks/card/pikachu-ex-238"
    ],
-   "verified": "2026-12-21"
+   "verified": "2026-12-29"
+  },
+  "593169": {
+   "name": "Pikachu ex - 247/191 — SV08: Surging Sparks 247/191",
+   "longLow": {
+    "price": 48.04,
+    "date": "2025-12-15"
+   },
+   "sold": {
+    "low": 59.38,
+    "high": 66.63,
+    "median": 60.09,
+    "date": "2026-12-29"
+   },
+   "psa10Sold": {
+    "low": 222.5,
+    "high": 360.52,
+    "date": "2026-12-29"
+   },
+   "psa9Sold": {
+    "price": 61.18,
+    "date": "2026-12-29"
+   },
+   "pop": {
+    "psa10": 6376,
+    "date": "2026-12-27",
+    "total": 17233
+   },
+   "reprint": "none",
+   "hype": "Pikachu 30th anniversary; spring 2026 spike faded",
+   "note": "2026-12-30: low is TCGP market $48.04 (Bleeding Cool 2025-12-12), not a sale. PC TCGP NM solds 12/04-12/20 $59.38-66.63 (10 sales). PSA10 12/02-12/22 mostly $250-300 plus one $499 (12-08). Raw ceiling/2y high not found.",
+   "sources": [
+    "https://pricecharting.com/fr/game/pokemon-surging-sparks/pikachu-ex-247",
+    "https://www.pokeinvest.io/card/surging-sparks/pikachu-ex-247",
+    "https://bleedingcool.com/games/pokemon-tcg-value-watch-surging-sparks-in-december-2025"
+   ],
+   "verified": "2026-12-29"
   },
   "593275": {
    "name": "Pikachu (Rain City Showcase) — Miscellaneous Cards & Products 062/193",
@@ -2435,10 +2578,10 @@
     "date": "2024-12-15"
    },
    "sold": {
-    "low": 51.95,
-    "high": 59.98,
-    "median": 57.0,
-    "date": "2026-12-21"
+    "low": 30.0,
+    "high": 75.0,
+    "median": 52.5,
+    "date": "2026-12-29"
    },
    "psa10Sold": {
     "low": 1198.0,
@@ -2446,18 +2589,19 @@
     "date": "2026-12-21"
    },
    "psa9Sold": {
-    "price": 175.0,
-    "date": "2026-12-21"
+    "price": 160.0,
+    "date": "2026-12-29"
    },
    "reprint": "same_art",
-   "hype": "Pikachu / Pokemon 30th anniversary year",
-   "note": "2026-12-22: NM solds (pokeinvest TCGP) ~12/8-12/21 $51.95-59.98 median ~$57; eBay $58 12/20. Low derived from pokeprices 2y +296%. 30d -8.8%, 90d -5.9%. Same art reprinted Rising Rivals 2009 & Evolutions 2016. Pop unclear. Ceiling not found.",
+   "hype": "Pokemon 30th anniversary vintage Pikachu nostalgia",
+   "note": "2026-12-30: pokescope (12-29) Dec eBay raw solds 12/4-12/15 $30-75 (mixed condition, one $6 junk excluded) median ~$52.5; NM monthly avg Aug $70.43 -> Dec $57.50. PSA10 $1,092.82 and PSA9 $159.86 are pokescope market, not sales. Oct 2025 raw solds $12.99-70 (PC). Same art: Evolutions 2016 (Bulbapedia). Ceiling, pop not found.",
    "sources": [
     "https://www.pokeinvest.io/card/promo/surfing-pikachu-28",
     "https://www.pokeprices.io/set/Promo/card/surfing-pikachu-28",
-    "https://bulbapedia.bulbagarden.net/wiki/Surfing_Pikachu_(Wizards_Promo_28)"
+    "https://bulbapedia.bulbagarden.net/wiki/Surfing_Pikachu_(Wizards_Promo_28)",
+    "https://pokescope.app/card/basep-28/"
    ],
-   "verified": "2026-12-21"
+   "verified": "2026-12-29"
   },
   "90148": {
    "name": "Umbreon (60) — Dark Explorers 60/108",

@@ -18,6 +18,15 @@ The owner has authorized Elowyn to merge a pull request without asking, once bot
 
 Exception: a PR that changes `.github/workflows/`, how tokens or secrets are used, or anything about the private `sealed-vault-collection` repo gets labeled `needs-owner` and waits for the owner, even after both approvals.
 
+## Working live with the owner
+
+When the owner is in the chat and asks for a change, don't leave it for the next scheduled run (owner's rule, 2026-12-30):
+1. do the developer's work right away: branch, tests and pull request, following `agents/developer.md`;
+2. start the security reviewer's scheduled task right away, so a separate session that didn't write the code reviews it;
+3. once it's approved, start the merge review right away. Everything under "Merging" still applies, including what waits for the owner.
+
+The scheduled runs carry on as they are, for changes the scout, the auditor or Elowyn find on their own.
+
 ## Rules for every agent
 
 1. Read your charter in `agents/` and the top of your log in `agents/notes/` before doing anything.
@@ -27,3 +36,4 @@ Exception: a PR that changes `.github/workflows/`, how tokens or secrets are use
 5. Never buy, sell, list or message anyone. Calls are suggestions to the owner, not trades.
 6. Data first: every price call cites the numbers it used (from `data/`) and the date of those numbers. If data is missing or looks wrong, say so instead of guessing.
 7. End every run with a short entry at the top of your log.
+8. In messages to the owner, write "Buy under $X" (the item's own buy-under), never "Accumulate".
