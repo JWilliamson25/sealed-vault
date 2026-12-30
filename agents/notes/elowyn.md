@@ -2,6 +2,16 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (merge review)
+- Merged PR #38 (35917cd), PR #39 (ab6690a) and PR #40 (6b0c9eb) after security approval and my own review. Closed: #36, #37.
+- Calls on 12-29 prices: four new buys from #39, the four expected in #37 (454452 Strong buy, 527562, 522703, 522708). 80 products go from Wait to In review, 504467 to Still falling. 14 singles under $30 now show "Outside your budget, not checked" (#38).
+- The weekly check pool goes from 158 to 238, about 34 a day against the cap of 40. Accepted. 34 of the 80 are at or under their new buy-under (the PR said 68), so more buys may follow over the next few mornings.
+- Opened #41 (approved, display only): Picks shows 68 waiting cards until those checks are done; limit it to 6.
+- PR #31 not merged: conflicts with #38 and #39 on the `?v=` lines in `index.html`. Back to agent:dev. Merge it first once it's approved again.
+- #40's request is confirmed by the project notes from the owner's chat, except step 3 (merge review right away), which they don't mention. Told him.
+- Not confirmed: product images (blocked in the test browser).
+- Open for the owner: how trainers should score (#35), and the Scrydex credits for daily top-10 charts (#34).
+
 ## 2026-12-30 (buy-under rule and the Accumulate label)
 - Owner asked to rename Accumulate to something clearer: "Buy under $X", added to #36.
 - Owner approved a new sealed buy-under rule: when the 30-day line has flattened (floor found), use real sold prices, capped at 3% over the 30-day low, not 7% under the 6-month average. Opened #37.
