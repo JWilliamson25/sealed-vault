@@ -77,7 +77,7 @@ A card with under a year of price history and no researched two-year low shows *
 
 Today's desk lists a sealed product under **Buy now** only after three checks:
 
-1. **Fresh prices, realistic target** — prices no more than 2 days old, and the buy-under is capped at 3% over the product's 30-day low (long averages lag a falling price).
+1. **Fresh prices, realistic target** — prices no more than 2 days old, and the buy-under is capped at 3% over the product's 30-day low (long averages lag a falling price). Once a product is past its print run and its price has **found a floor**, the buy-under comes from real sales instead of averages: the lower of the research check's max price and 3% over the 30-day low. A floor means 15+ daily prices and 4+ different prices in the last 30 days, a trend no worse than -3% over those 30 days, and, unless it's rising more than 3%, a high within 6% of the low. With no fresh check that has a max price, it stays In review: the 30-day low alone is never a buy. Checks from before 2026-12-29 keep the old rule.
 2. **A floor** — no buy while it's down 5%+ in 30 days, 4%+ in 14 days, or made a new low in the last two weeks. Those show as **Still falling**, with the buy-under lowered to about 5% under the latest low.
 3. **A research check** — every morning a scheduled Claude task takes the top ~20 products the rules call a buy (`node scripts/sealed_calls.js --due`), looks up recent sold prices, listings and restock/reprint news, and records a verdict with `scripts/reviews.py` (buy / lower / wait / skip, a max price, a summary and sources) in `data/reviews.json`. A check counts for 7 days while the price stays within 7% of the price checked; the app's buy-under becomes the lower of its own and the check's max price. Products waiting for a check show as **In review**.
 
@@ -152,7 +152,7 @@ The scripts use only the Python standard library. The backfill also needs `7z` (
 
 Score = chase strength 30% + entry price vs target 25% + life-cycle phase 15% + momentum 15% + format 15%.
 
-Buy-under targets depend on the set's age: near retail in the first two months, retail to retail +15% while still printing, just under the 90-day average during the out-of-print climb (12–24 months), and 5–7% under the 6-month average after that. 30-day spikes over 25% are flagged Overheated; in-print slides over 10% a month are flagged Still falling. The full reasoning lives in `assets/engine.js` and on the site's How it works page.
+Buy-under targets depend on the set's age: near retail in the first two months, retail to retail +15% while still printing, just under the 90-day average during the out-of-print climb (12–24 months), and 5–7% under the 6-month average after that. Past the print run, a price that has been flat or rising slowly for 30 days uses recent sales instead (see Three checks). 30-day spikes over 25% are flagged Overheated; in-print slides over 10% a month are flagged Still falling. The full reasoning lives in `assets/engine.js` and on the site's How it works page.
 
 ## Caveats
 

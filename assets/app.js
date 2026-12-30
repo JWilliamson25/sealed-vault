@@ -896,6 +896,7 @@
         <li>Out-of-print climb (12–24 months): just under the 90-day average — only once the set is confirmed out of print. Sets confirmed still reprinting stay on the retail-based target above, whatever their age. Print status is set per set under <code>setOverrides</code> in config.json.</li>
         <li>Established (2–4 years): about 7% under the 6-month average.</li>
         <li>Older than 4 years: about 5% under the 6-month average.</li>
+        <li><strong>Once the price has found a floor</strong> (past the print run, and flat or rising slowly for 30 days), real sales replace those averages: the lower of the research check's max price and 3% over the 30-day low. Until a check has a max price from recent sales, it stays In review.</li>
       </ul>
       <h2>What the signals mean</h2>
       <ul class="reasons">
