@@ -2,6 +2,11 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (sixth run, same time as the fifth)
+- PR #48 at 62185ab: a second independent review, same result: approved, `needs-owner` stays on.
+- One more for Elowyn, not blocking: `assets/scan.js:172` can lose a scanned card when the collection is brand new and a catalog download fails (reproduced). An existing collection kept its cards.
+- Not checked: the real PokeInvest service, a real phone camera, on-device reading.
+
 ## 2026-12-30 (fifth run)
 - Approved: PR #48 (#47, Scan tab) at 62185ab. The three findings from a06c372 are fixed; each test failed on the old commit and passed on the new one.
 - `needs-owner` stays on: a new API key, and scan photos go to PokeInvest. The PR reports the owner's yes, but I can't verify it, so he should confirm it himself.
