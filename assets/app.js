@@ -231,7 +231,7 @@
       const w = v.split(/\/|&|,/).map(clean).filter(Boolean);
       either.push(w.length > 1 ? `(${w.map((x) => (/\s/.test(x) ? `"${x}"` : x)).join(",")})` : w[0] || "");
       return " ";
-    })).replace(/^XY (?=\S+ \S)/, ""); // sellers often leave the era out
+    })).replace(/^XY - /.test(r.set.name) ? /^XY / : /^$/, ""); // "XY Ancient Origins": sellers often leave the era out. The XY set itself keeps it.
     const not = ["empty", "opened", "lot", "damaged", "code", "codes", "acrylic", "repack", ...(/\b(case|display)\b/i.test(r.name) ? [] : ["case"]), ...(etb && !pc ? ["center"] : [])];
     return [/pok[eé]mon/i.test(name) ? "" : "pokemon", name, ...either, ...not.map((x) => "-" + x)].filter(Boolean).join(" ");
   }
