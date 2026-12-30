@@ -87,6 +87,10 @@
     low:    { label: "Low confidence" },
   };
 
+  // Add-ons usually come out weeks to months after their set, so the set's release date isn't theirs (#14).
+  // Without a date in config.json → productOverrides, their release counts as unknown.
+  const ADDON_TYPES = new Set(["premium_collection", "upc", "spc", "tin", "mini_tin"]);
+
   // TCGplayer groups that are grab-bags of products from many years, not one set.
   const CATCHALL_RE = /miscellaneous|promo|pop series|mcdonald|burger king|prize pack|exclusives|jumbo|league|championship|trainer kit|my first battle|trading card game classic|calendar|best of|world collection|alternate art/i;
 
@@ -272,6 +276,7 @@
       else {
         // Standard MSRP for the format, from the price table of the product's era (#5). retailReference is the
         // current era (and holds the owner's edits); retailEras covers older products by release date.
+        // (An add-on's own date may be unknown, but its set's date is close enough to pick the era.)
         const rel = ov.release || set.release || null;
         const era = rel ? (settings.retailEras || []).find((e) => rel >= e.from && (!e.until || rel < e.until)) : null;
         const table = era ? era.prices || {} : settings.retailReference || {};
@@ -279,8 +284,8 @@
       }
       const mult = retail ? price / retail : null;
 
-      /* --- release & phase: from the product override, else the set (only if it's a real set) */
-      const release = ov.release || set.release || null;
+      /* --- release & phase: from the product override, else the set (only if it's a real set, and never for add-ons) */
+      const release = ov.release || (ADDON_TYPES.has(type) ? null : set.release) || null;
       const ageMonths = ageOf(release);
       // Print status comes from config.json → setOverrides (by set name or id), never from age alone.
       // A set confirmed still printing stays in the print-run phase however old it is; a second-year set
@@ -295,7 +300,9 @@
       const printStale = printStatus != null && (printAge == null || printAge > PRINT_STALE_DAYS);
       const oop = !printStale && (printStatus === "out_of_print" || printStatus === "likely_out_of_print");
       let phase = phaseFor(ageMonths);
-      if (printStatus === "in_print" && (phase === "transition" || phase === "established")) phase = "trough";
+      // An add-on with no date of its own in a set still printing is treated as in its print run too: "unknown" would
+      // swap its retail-tied target for a 6-month average, several times retail for the Prismatic mini tins.
+      if (printStatus === "in_print" && ["transition", "established", "unknown"].includes(phase)) phase = "trough";
       const printUnverified = phase === "transition" && !oop;
 
       /* --- chase: the set's cards, a set named in the product, or only the Pokémon on the box */
@@ -388,7 +395,7 @@
       const checks = [
         { k: "history", ok: enoughHist, label: enoughHist ? `${st.recentN} daily prices in the last ${MIN_HIST_DAYS} days` : `Only ${st.recentN} daily price${st.recentN === 1 ? "" : "s"} in the last ${MIN_HIST_DAYS} days (needs ${MIN_HIST_POINTS})${st.n > st.recentN ? `, plus ${st.n - st.recentN} older snapshot${st.n - st.recentN === 1 ? "" : "s"}` : ""}` },
         { k: "print", ok: !printUnverified && !printStale, label: printStatus ? `${{ in_print: "Still being printed", out_of_print: "Out of print", likely_out_of_print: "Likely out of print (inferred)" }[printStatus]} (${printChecked ? "checked " + printChecked : "no check date"}${printStale ? ` — stale, over ${PRINT_STALE_DAYS} days old; re-check for reprints` : ""})` : printUnverified ? "Print status unverified — it may still be reprinting" : "Print status not needed at this age" },
-        { k: "release", ok: phase !== "unknown", label: phase !== "unknown" ? `Release date ${release}${ov.release ? " (set for this product)" : ""}` : "Release date unknown" },
+        { k: "release", ok: release != null, label: release ? `Release date ${release}${ov.release ? " (set for this product)" : ""}` : `Release date unknown${ADDON_TYPES.has(type) && set.release ? ` (add-on: the set's date, ${set.release}, isn't used)` : ""}` },
         { k: "retail", ok: retailSrc !== "none", label: retailSrc === "product" ? `Retail ${fmt$(retail)} (set for this product)` : retailSrc === "format" ? `Retail ${fmt$(retail)} (standard ${TYPE_LABEL[type] || type} MSRP${retailEra ? `, ${retailEra}` : ""})` : "No retail price on file" },
         { k: "chase", ok: chaseSrc === "set", label: chaseSrc === "set" ? `Chase cards from ${set.name}` : chaseSrc === "linked" ? `Chase cards borrowed from ${chaseInfo.linkedSet} (named in the product)` : chaseSrc === "name" ? `No set chase cards — scored only on ${chaseInfo.pokemon} being on the box` : "Can't tie this product to any chase cards" },
       ];
@@ -498,6 +505,7 @@
         reasons.push(`Filed in TCGplayer's “${set.name}” group, which isn't a set, and the name doesn't point to one — there are no chase cards to judge it by.`);
       }
       if (phase === "unknown") reasons.push("Release date unknown — add it in config.json → productOverrides to get a life-cycle read.");
+      else if (ageMonths == null) reasons.push(`Its own release date isn't on file, but ${ov.printStatus ? "it" : "its set"} is still being printed${printNote ? ` (${printNote})` : ""} — treated as in its print run, ${retail ? "so the target stays tied to retail" : "and with no retail price on file the target is its 90-day low"}. Add the date in config.json → productOverrides.`);
       else if (printStatus === "in_print" && phaseFor(ageMonths) !== phase) reasons.push(`${Math.max(0, ageMonths).toFixed(0)} months old but still being reprinted${printNote ? ` (${printNote})` : ""} — treated as in its print run, ${retail ? "so the target stays tied to retail" : "and with no retail price on file the target is its 90-day low"}.`);
       else if (printStatus === "in_print") reasons.push(`${PHASES[phase].label} (${Math.max(0, ageMonths).toFixed(0)} mo old) and reprints are actively landing${printNote ? ` (${printNote})` : ""} — expect supply to keep a lid on prices.`);
       else if (printUnverified) reasons.push(`Second year (${Math.max(0, ageMonths).toFixed(0)} mo old): sealed usually starts climbing once printing stops, but nothing confirms printing has stopped for this set. Reprints in year two are common.`);

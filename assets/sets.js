@@ -3,7 +3,7 @@
  * What every English set's cards are worth (scripts/set_index.py, Scrydex, daily), how that has moved,
  * and which sets look worth buying into. Two numbers per set:
  *   Top 10  today's ten most valuable cards — the chase basket investors buy and sealed prices follow.
- *   Value   every card at its main printing's raw near-mint price.
+ *   Value   every card at its main printing's raw near-mint price, pack copies only (no stamped cards).
  * Changes over 7/30/90/180 days compare the same cards' prices then (rebuilt from Scrydex trends until
  * real daily history covers the period). Calls are rules, not predictions:
  *   Buy into     a steady, broad climb that isn't parabolic, in an out-of-print set with chase Pokémon
@@ -233,7 +233,7 @@
     const counts = Object.fromEntries(Object.keys(CALLS).map((k) => [k, real.filter((r) => r.call === k).length]));
     main.innerHTML = `
       <h1>Sets</h1>
-      <p class="lede">Every English set: what its cards are worth and how that's moving, plus its sealed products. Pick an era, then a set. Graphs show each set's <strong>top 10</strong> — its ten most valuable cards today, the chase basket investors buy.</p>
+      <p class="lede">Every English set: what its cards are worth and how that's moving, plus its sealed products. Pick an era, then a set. Graphs show each set's <strong>top 10</strong> — its ten most valuable cards today, the chase basket investors buy.${data.index.packOnly ? " Only cards found in packs count, never tournament, staff or store stamps." : ""}</p>
       ${age > 1 ? `<div class="banner" style="padding:0;margin:12px 0 0"><p><strong>Set prices are ${age} days old.</strong> The Set values workflow should run every evening — check the Actions tab.</p></div>` : ""}
       <p class="small muted" style="margin:10px 0 0">Scrydex raw near-mint prices as of ${fmtDate(data.index.asOf)} · ${real.length} sets · ${data.index.historySets ? `daily history imported for ${data.index.historySets} sets` : "points before today rebuilt from Scrydex's 7/30/90/180-day price trends"}.</p>
       <div class="controls">

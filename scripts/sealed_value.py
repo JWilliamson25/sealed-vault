@@ -13,7 +13,7 @@ cost twice as much, so every valuable set would look cheap. Instead, per era and
   gap    actual price vs expected, in %. The set being judged is left out of its own comparison.
 
 A set's gap is the median over its formats. Set value = every card at its main printing's raw near-mint
-price (data/sets_index.json), with galleries and vaults added to their parent set, since they come out
+price, pack copies only (data/sets_index.json), with galleries and vaults added to their parent set, since they come out
 of the same packs. Sealed prices are TCGplayer sales only, for every set, not just the chase sets.
 
   python scripts/sealed_value.py              # recompute from the prices already in data/
@@ -244,7 +244,9 @@ def build(products: list[dict], groups: list, price_date: str, old: dict | None 
     settled = [r for r in rows if r["ageDays"] is None or r["ageDays"] >= cfg["tooNewDays"]]
     by_value, by_top = gaps(settled, "value", cfg), gaps(settled, "top10", cfg)
 
-    hist = old.get("history") or {}
+    # Gaps worked out while set values still held stamped copies (#29) can't be compared with today's: start over.
+    pack_only = bool(index.get("packOnly"))
+    hist = (old.get("history") or {}) if pack_only == bool(old.get("packOnly")) else {}
     for r in rows:
         exp = by_value.get(r["id"], {})
         r["expected"] = {f: round(e, 2) for f, e in exp.items()}
@@ -262,7 +264,7 @@ def build(products: list[dict], groups: list, price_date: str, old: dict | None 
     compact_history(h, day, conf["history"]["dailyWindowDays"], conf["history"]["olderBucketDays"], set(hist))
     order = {s: i for i, s in enumerate(ERAS)}
     rows.sort(key=lambda r: (order[r["series"]], r["release"] or ""))
-    return {"date": price_date, "cardsAsOf": index["asOf"], "epoch": "2024-01-01", "formats": list(FORMATS),
+    return {"date": price_date, "packOnly": pack_only, "cardsAsOf": index["asOf"], "epoch": "2024-01-01", "formats": list(FORMATS),
             "rules": cfg, "curves": curves, "sets": rows, "history": h["series"]}
 
 
@@ -331,7 +333,7 @@ def main():
     products = catalog_products(cat, json.loads(HISTORY_PATH.read_text())["series"], day_index(date.fromisoformat(cat["date"])))
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     if args.backfill:
-        old = {**old, "history": backfill()}
+        old = {**old, "history": backfill(), "packOnly": bool(json.loads((DATA / "sets_index.json").read_text()).get("packOnly"))}
     out = build(products, cat["groups"], cat["date"], old)
     write_json(OUT, out)
     missing = [s["name"] for s in card_sets(json.loads((DATA / "sets_index.json").read_text()), []) if s["id"] not in {r["id"] for r in out["sets"]}]

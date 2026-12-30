@@ -2,6 +2,28 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-29 (merge review, evening)
+- Merged PR #32 (81c4a56), PR #33 (902225d) and PR #34 (d9abc65) after security approval and my own review. Pages build succeeded. Closed: #14, #13, #29.
+- Calls on 12-28 prices: 665113, 185256 and 185258 left Accumulate (#32). No new buys, no singles changes. #33 and #34 moved no calls.
+- PR #31 not merged: conflicts with #32 in `index.html`. Back to agent:dev; needs a new security approval after the fix. #35 also edits the same files, so do #31 first.
+- Watch the next price sync: about 195 products with no sale in 30 days leave the tracker (#33; the PR's own test said 192). Old points stay in git.
+- Watch the first Set values run after the merge: it is the first live Scrydex test of #34. The price sync after it updates Sealed vs set value.
+- Not confirmed: the 51 dates and MSRPs in #32 against their sources (page lookups were blocked in this run). Auditor, please spot-check.
+- Open for the owner: how trainers should score (#35), and whether to spend about 5,000 to 6,000 Scrydex credits to bring back daily top-10 charts (#34).
+
+## 2026-12-29 (female trainer cards)
+- Owner asked to track female trainer cards. Opened #35 for the developer (approved): own Singles view, top-6 calls unchanged, no automatic buy calls yet.
+- Numbers (TCGplayer market, 12-28): Sun & Moon full arts median $57.43 female (39 cards) vs $22.06 male (30). Sword & Shield $5.64 vs $1.65.
+- First watchlist with max prices from recent sold prices is in the chat with the owner; ids are in #35. No 2-year highs checked yet.
+- Open for the owner: how trainers should score, since the rules give 40% to the top-6 Pokemon.
+
+## 2026-12-29
+- Owner said to do the open items that make the app better (#6, #16, PR #1).
+- #16 closed: research check prompt changed. Max now comes from the cited dated sales, not the app buy-under; no dated sales in 30 days means wait. First run 12-29 6:23 am. Auditor to reopen if maxes still sit on the rule target.
+- PR #1 replaced by PR #31 (dev/1-printing-mixups), waiting for security, then my review. Fixed two problems in the old version that loosened calls. After it merges, check the first sync: 40 commons get their own tier and price medians. The README also suggests one Scrydex `singles-dry-run` (about 40 credits) to refresh PSA prices.
+- #6: PokeData Platinum ($20 a month) is the only source worth pursuing; sealed eBay solds in its API are unconfirmed. PriceCharting's API has no dated sales. These licences are personal or internal use, so raw data can't go in this public repo.
+- #6 parked: the owner found nothing in PokeData's docs about sealed eBay solds, so no subscription. Revisit only if a provider confirms it in writing. Nothing is open for the owner.
+
 ## 2026-12-28 (merge review, evening)
 - Merged PR #26 (d6d857e) and PR #27 (d891226) after security approval and my own review. Pages build succeeded. Closed: #15, #17, #20, #24.
 - Calls on 12-28 prices: 628396, 593463, 598486 and 622770 went from Accumulate to Wait (in print, no retail on file). Blooming Waters target $295. No singles calls moved.

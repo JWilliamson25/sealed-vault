@@ -24,6 +24,7 @@ from common import (  # noqa: E402
 )
 from common import DATA, HISTORY_PATH  # noqa: E402
 import collection_sync  # noqa: E402
+import listing_points  # noqa: E402
 from catalog import Catalog  # noqa: E402
 from common import (  # noqa: E402
     SINGLE_EXCLUDE_RE, SINGLES_HISTORY_PATH, is_deck_group, SINGLES_PATH, card_era, card_tier, chase_regexes, single_price,
@@ -174,6 +175,9 @@ def main():
 
     # ---- history ----------------------------------------------------------------------
     history = load_history()
+    dropped = listing_points.drop(history)  # old points that were listing midpoints, not sales (#13)
+    if dropped:
+        print(f"Removed {dropped} old listing-midpoint prices from the sealed history")
     h = cfg["history"]
     grace = h.get("missingGraceDays", 30)
     keep = set()
@@ -200,7 +204,7 @@ def main():
         feed = now_feed.get(key)
         if feed and feed.get("price") is not None:
             continue  # it has a real price today but fell under minSealedPrice: dropped on purpose
-        row["missingSince"] = op.get("missingSince") or index_to_date(last_day + 1).isoformat()
+        row["missingSince"] = index_to_date(last_day + 1).isoformat()
         if feed:  # still listed, just nothing sold: show today's listings
             row.update({"noMarket": True, "market": None, "low": feed.get("low"), "mid": feed.get("mid")})
         carried.append(row)
