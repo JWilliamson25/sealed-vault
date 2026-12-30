@@ -16,7 +16,7 @@
   const C = global.Collection, E = global.Engine;
   const API = "https://www.pokeinvest.io/api", SITE = "https://www.pokeinvest.io";
   const K = { key: "sv.scan.key", list: "sv.scan.list", auto: "sv.scan.auto", calls: "sv.scan.calls" };
-  const FREE_CALLS = 500, MAX_ROWS = 200;
+  const MAX_ROWS = 200;
   const CONDS = [["NM", "near_mint"], ["LP", "lightly_played"], ["MP", "moderately_played"], ["HP", "heavily_played"], ["DMG", "damaged"]];
   const GRADERS = ["PSA", "TAG", "CGC"], GRADES = ["10", "9.5", "9", "8.5", "8", "7.5", "7"];
   const ls = {
@@ -43,7 +43,7 @@
     const ac = new AbortController(), t = setTimeout(() => ac.abort(), 10000);
     try {
       countCall();
-      const r = await fetch(API + path, { ...init, headers: { "X-API-Key": key() }, signal: ac.signal, credentials: "omit", referrerPolicy: "no-referrer" });
+      const r = await fetch(API + path, { ...init, headers: { "X-API-Key": key() }, signal: ac.signal, credentials: "omit", referrerPolicy: "no-referrer", redirect: "error" }); // a redirect would carry the key to another site
       if (r.ok) return await r.json();
       const e = new Error(r.status === 401 ? "PokeInvest didn't accept the key. Check it under Settings (the gear)." : r.status === 429 ? "PokeInvest's calls for this month are used up." : `PokeInvest answered ${r.status}.`);
       e.status = r.status; throw e;
@@ -169,15 +169,17 @@
     if (!list.length) { ctx.toast("Nothing new to add."); return; }
     if (!C.conf()) { ctx.toast("Set up your collection first, on the Collection tab."); return; }
     const btn = $("#sc-add"); if (btn) btn.disabled = true;
-    if (!C.S.sha) await C.loadCollection();
+    await Promise.all([C.loadCatalog("en"), C.loadCatalog("ja"), C.S.sha ? null : C.loadCollection()]).catch(() => {});
     if (!C.S.col) { ctx.toast(C.S.error || "Couldn't load your collection."); if (btn) btn.disabled = false; return; }
-    const recs = list.map((r) => {
+    const saved = list.filter(catCard); // a card that has left the catalog can't be saved, so it isn't marked as added
+    if (!saved.length) { ctx.toast("Couldn't load the card list. Try again in a moment."); if (btn) btn.disabled = false; return; }
+    const recs = saved.map((r) => {
       const it = catCard(r), graded = !CONDS.some(([k]) => k === r.as);
-      return it && { uid: C.uid(), id: it.id, lang: it.lang, kind: "single", groupId: it.gid, name: it.name, number: it.number || "", set: it.set, sub: r.sub || null, qty: 1, cost: null,
+      return { uid: C.uid(), id: it.id, lang: it.lang, kind: "single", groupId: it.gid, name: it.name, number: it.number || "", set: it.set, sub: r.sub || null, qty: 1, cost: null,
         grade: graded ? r.as : null, gradedValue: null, condition: graded ? null : r.as, added: C.today(), note: "" };
-    }).filter(Boolean);
+    });
     const ok = await C.mutate((col) => { for (const x of recs) if (!col.items.some((i) => i.uid === x.uid)) col.items.push(x); }, `Add ${recs.length} scanned card${recs.length === 1 ? "" : "s"}`);
-    list.forEach((r) => (r.added = true)); save(); draw();
+    saved.forEach((r) => (r.added = true)); save(); draw();
     ctx.toast(`${ok ? `Added ${recs.length} card${recs.length === 1 ? "" : "s"}.` : "Saved on this device; it'll reach GitHub on your next change."} Add what you paid on the Collection tab.`);
   }
 
@@ -257,7 +259,7 @@
     box.dataset.kind = "set"; box.hidden = false;
     box.innerHTML = `<h2>Card recognition</h2>
       <p>With a PokeInvest key, cards are recognised from the picture and you get sold prices by condition and grade. Each photo is sent to PokeInvest, which says it doesn't save it. Without a key, the name and number are read on your phone and nothing is sent.</p>
-      <p><a href="${SITE}/developers" target="_blank" rel="noopener">Get a free key</a> (they ask for an email address, no card). A new card uses 2 of the ${FREE_CALLS} free calls a month.${key() ? ` This phone has used about ${callsUsed()} this month.` : ""}</p>
+      <p><a href="${SITE}/developers" target="_blank" rel="noopener">Get a key</a>. A new card uses 2 calls: a free key has 500 a month, the $29 plan 10,000.${key() ? ` This phone has used about ${callsUsed()} this month.` : ""}</p>
       <label class="field">Key<input id="sc-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" value="" placeholder="${key() ? "A key is saved on this device" : "Paste your key"}"></label>
       <div class="sc-row-actions"><button class="btn primary small" id="sc-key-save">Save key</button>${key() ? `<button class="btn small" id="sc-key-del">Remove key</button>` : ""}<button class="btn ghost small" id="sc-key-close">Close</button></div>
       <p class="small muted">The key stays in this browser and is only sent to PokeInvest. It is never saved to GitHub.</p>`;
@@ -305,7 +307,7 @@
     $("#sc-clear").onclick = () => { if (!confirm("Clear this list? Cards already in your collection stay there.")) return; rows.forEach((r) => r.photo && URL.revokeObjectURL(r.photo)); rows = []; open = null; save(); draw(); };
     $("#sc-list").onclick = onListClick; $("#sc-list").onchange = onListChange;
     $("#sc-auto").onclick = (e) => { const on = !ls.get(K.auto, true); ls.set(K.auto, on); e.currentTarget.setAttribute("aria-pressed", on); if (cam) cam.auto(on); };
-    $("#sc-file input").onchange = async (e) => { const f = e.target.files[0]; e.target.value = ""; if (f) addScan(await shrink(f), false); };
+    $("#sc-file input").onchange = async (e) => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; let b; try { b = await shrink(f); } catch { ctx.toast("Couldn't read that photo. Try another, or search."); return; } addScan(b, false); };
     draw();
     Promise.all([C.loadCatalog("en"), C.loadCatalog("ja")]).then(() => { if (me === session) draw(); });
     startCamera($("#sc-video"), $("#sc-frame"), { status, onShot: addScan, auto }).then((x) => {
@@ -322,12 +324,12 @@
   /* -------------------------------------------------------------- camera --- */
   const toBlob = (cv) => new Promise((res, rej) => cv.toBlob((b) => (b ? res(b) : rej(new Error("no picture"))), "image/jpeg", 0.88));
   const LONG = 1500; // enough for the small card number, small enough to send quickly
+  /** Always redrawn: that drops the location and other details a phone saves in a photo. A photo that can't be redrawn
+   *  is refused, never sent as it is. */
   async function shrink(file) {
-    try {
-      const b = await createImageBitmap(file), s = Math.min(1, 2200 / Math.max(b.width, b.height)), cv = document.createElement("canvas");
-      cv.width = Math.round(b.width * s); cv.height = Math.round(b.height * s); cv.getContext("2d").drawImage(b, 0, 0, cv.width, cv.height);
-      return await toBlob(cv);
-    } catch { return file; }
+    const b = await createImageBitmap(file), s = Math.min(1, 2200 / Math.max(b.width, b.height)), cv = document.createElement("canvas");
+    cv.width = Math.round(b.width * s); cv.height = Math.round(b.height * s); cv.getContext("2d").drawImage(b, 0, 0, cv.width, cv.height);
+    return toBlob(cv);
   }
   // About 8 times a second the frame's area is shrunk to a small grey picture and checked: is something there
   // (contrast), is it held still (little change), is it in focus (edges near the best seen while still). Then one shot
