@@ -119,7 +119,7 @@
   }
   const trainerCtx = () => ({ esc, budget: settings().singles });
   function renderView(view) {
-    const views = { picks: renderPicks, singles: renderSingles, trainers: () => window.Trainers.render($("#main"), trainerCtx()), gaps: () => window.Gaps.render($("#main"), { esc, config: state.config }), products: renderProducts, sets: () => (window.SetValues ? window.SetValues.render($("#main"), { esc, config: state.config, budget: settings().singles, askClaude, sealed: state.rows, sigPill, fallback: renderSets }) : renderSets()), value: () => window.SealedValue.render($("#main"), { esc, askClaude, sealed: state.rows, sigPill }), portfolio: renderPortfolio, collection: renderCollection, settings: renderSettings, about: renderAbout };
+    const views = { picks: renderPicks, singles: renderSingles, scan: () => window.Scan.render($("#main"), { esc, toast, colCtx }), trainers: () => window.Trainers.render($("#main"), trainerCtx()), gaps: () => window.Gaps.render($("#main"), { esc, config: state.config }), products: renderProducts, sets: () => (window.SetValues ? window.SetValues.render($("#main"), { esc, config: state.config, budget: settings().singles, askClaude, sealed: state.rows, sigPill, fallback: renderSets }) : renderSets()), value: () => window.SealedValue.render($("#main"), { esc, askClaude, sealed: state.rows, sigPill }), portfolio: renderPortfolio, collection: renderCollection, settings: renderSettings, about: renderAbout };
     const fn = views[view] || renderPicks;
     $("#main").dataset.view = view;
     document.querySelectorAll(".tabs a").forEach((a) => { if (a.dataset.view === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -572,7 +572,7 @@
   /* -------------------------------------------------------- collection --- */
   const C = window.Collection;
   const colCtx = () => ({ psa10: state.singles?.psa10 || {}, conditionMultipliers: state.config?.collection?.conditionMultipliers || null, publicSeries: (id) => state.history?.series?.[String(id)] || state.singlesHistory?.series?.[String(id)] || null });
-  const GRADES = ["", "PSA 10", "PSA 9", "PSA 8", "PSA 7", "BGS 10", "BGS 9.5", "BGS 9", "CGC 10", "CGC 9.5", "CGC 9", "TAG 10", "Other graded"];
+  const GRADES = ["", ...["PSA 10", "PSA 9", "PSA 8", "PSA 7"], ...["TAG", "CGC", "BGS"].flatMap((g) => ["10", "9.5", "9", "8.5", "8", "7.5", "7"].map((n) => `${g} ${n}`)), "Other graded"];
   const langBadge = (l) => (l === "ja" ? '<span class="lang-ja">JP</span> ' : "");
   let colLoaded = false;
 
@@ -802,7 +802,7 @@
       <div class="form-grid" style="margin-top:12px">
         ${subs.length > 1 ? `<label class="field">Printing<select id="cf-sub">${subs.map(([s, p]) => `<option value="${esc(s)}" ${s === defSub ? "selected" : ""}>${esc(s)} — ${fmt$(p)}</option>`).join("")}</select></label>` : `<input type="hidden" id="cf-sub" value="${esc(defSub)}">`}
         <div class="field">Quantity<div class="stepper"><button type="button" class="btn" data-step="-1" aria-label="One fewer">−</button><input type="number" id="cf-qty" min="1" step="1" inputmode="numeric" value="${e.qty || 1}" aria-label="Quantity"><button type="button" class="btn" data-step="1" aria-label="One more">+</button></div></div>
-        ${it.kind === "s" ? `<label class="field">Raw or graded<select id="cf-grade">${GRADES.map((g) => `<option value="${g}" ${g === grade ? "selected" : ""}>${g || "Raw"}</option>`).join("")}</select></label>
+        ${it.kind === "s" ? `<label class="field">Raw or graded<select id="cf-grade">${(GRADES.includes(grade) ? GRADES : [...GRADES, grade]).map((g) => `<option value="${esc(g)}" ${g === grade ? "selected" : ""}>${esc(g || "Raw")}</option>`).join("")}</select></label>
         <div class="field" id="cf-cond-wrap" style="grid-column:1/-1" ${grade ? "hidden" : ""}>Condition
           <div class="cond-pick" role="radiogroup" aria-label="Condition">${C.CONDITIONS.map(([k, l]) => `<button type="button" role="radio" aria-checked="${k === cond}" data-cond="${k}" title="${esc(l)}"><b>${k}</b><span>${esc(l)}${k === "NM" ? "" : ` · ${pct(k)}%`}</span></button>`).join("")}</div>
           <input type="hidden" id="cf-cond" value="${cond}"></div>
