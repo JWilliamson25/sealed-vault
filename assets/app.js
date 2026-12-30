@@ -222,6 +222,45 @@
     return `<div class="card"><h3>What it really sold for</h3>${body}</div>`;
   }
 
+  /* eBay: plain links to a search, opened by you. The app never reads eBay (its rules bar bots), so nothing here fetches. */
+  /** Search words for one sealed product. "[Flareon/Jolteon]" becomes (Flareon,Jolteon): eBay's way to say either one. */
+  function ebayWords(r) {
+    const clean = (x) => x.replace(/[^\p{L}\p{N}'& -]+/gu, " ").replace(/\s-+|-+\s/g, " ").replace(/\s+/g, " ").trim();
+    const pc = /pok[eé]mon center/i.test(r.name), etb = /elite trainer box/i.test(r.name), either = [];
+    const name = clean(r.name.replace(/\(.*?\)/g, " ").replace(/\[(.*?)\]/g, (_, v) => {
+      const w = v.split(/\/|&|,/).map(clean).filter(Boolean);
+      either.push(w.length > 1 ? `(${w.map((x) => (/\s/.test(x) ? `"${x}"` : x)).join(",")})` : w[0] || "");
+      return " ";
+    })).replace(/^XY (?=\S+ \S)/, ""); // sellers often leave the era out
+    const not = ["empty", "opened", "lot", "damaged", "code", "codes", "acrylic", "repack", ...(/\b(case|display)\b/i.test(r.name) ? [] : ["case"]), ...(etb && !pc ? ["center"] : [])];
+    return [/pok[eé]mon/i.test(name) ? "" : "pokemon", name, ...either, ...not.map((x) => "-" + x)].filter(Boolean).join(" ");
+  }
+  function ebayUrl(r, auction) {
+    const q = new URLSearchParams({ _nkw: ebayWords(r), LH_PrefLoc: "1", ...(auction ? { LH_Auction: "1", _sop: "1" } : { LH_BIN: "1", _sop: "15" }), ...(r.target > 0 ? { _udhi: r.target.toFixed(2) } : {}) });
+    return "https://www.ebay.com/sch/i.html?" + q;
+  }
+  /** The most to bid so that (bid + shipping) plus tax stays at or under the buy-under price. */
+  const maxBid = (target, ship, tax) => Math.floor((target / (1 + tax / 100) - ship) * 100 + 1e-6) / 100;
+  function ebayCard(r) {
+    const call = ["strong_buy", "buy", "accumulate"].includes(r.signal), has = r.target > 0, cap = has ? ` under ${fmt$(r.target)}` : "";
+    const link = (a, t) => `<a class="btn" href="${esc(ebayUrl(r, a))}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+    return `<div class="card"><h3>Buy it on eBay</h3>
+      ${call ? "" : `<p class="small" style="margin:0 0 10px"><strong>Not a buy right now:</strong> the app says “${esc(E.callLabel(r.signal, r.target))}”.</p>`}
+      <div class="actions">${link(true, `Auctions ending soon${cap}`)}${link(false, `Buy It Now${cap}`)}</div>
+      ${has ? `<div class="bid"><label class="field">Shipping $<input type="number" id="bid-ship" min="0" step="0.01" inputmode="decimal" placeholder="0"></label><label class="field">Sales tax %<input type="number" id="bid-tax" min="0" max="20" step="0.01" inputmode="decimal" placeholder="0"></label><p id="bid-out" role="status"></p></div>` : ""}
+      <p class="small muted" style="margin:10px 0 0">On eBay, save the search to get eBay's alerts for new matches. For an auction, enter your max once and eBay bids for you, never above it. Check the photos and the seller first: a search can't tell a real sealed box from a bad listing.</p></div>`;
+  }
+  function wireBid(r) {
+    const ship = $("#bid-ship"), tax = $("#bid-tax"), out = $("#bid-out"); if (!out) return;
+    const num = (el, top) => Math.min(top, Math.max(0, parseFloat(el.value) || 0)), saved = store.get("sv.bidTax", 0);
+    if (typeof saved === "number" && saved > 0) tax.value = saved;
+    const upd = () => {
+      const s = num(ship, 1e6), t = num(tax, 20), b = maxBid(r.target, s, t);
+      out.innerHTML = b > 0 ? `Bid up to <strong>${fmt$(b)}</strong><span class="small muted"> ${s || t ? `so the total stays at ${fmt$(r.target)}.` : "before shipping and tax: add them above."}</span>` : `Shipping and tax alone take it past ${fmt$(r.target)}. Skip this one.`;
+    };
+    ship.oninput = upd; tax.oninput = () => { store.set("sv.bidTax", num(tax, 20)); upd(); }; upd();
+  }
+
   function slab(r) {
     const isNew = state.since?.entered.has(String(r.id));
     const holo = r.signal === "strong_buy";
@@ -1020,6 +1059,7 @@
           <div class="legend"><span>Market price</span><span class="l-target">Buy under</span>${r.retail ? '<span class="l-retail">Retail</span>' : ""}</div>
         </div>
         ${soldCard(r)}
+        ${ebayCard(r)}
         <div class="card"><h3>Data checks</h3><ul class="checks">${r.checks.map((c) => `<li class="${c.ok ? "ok" : "miss"}"><span aria-hidden="true">${c.ok ? "✓" : "✕"}</span> ${esc(c.label)}</li>`).join("")}</ul>
           ${r.checks.some((c) => !c.ok && (c.k === "retail" || c.k === "release")) ? `<p class="small muted" style="margin:10px 0 0">Know the MSRP or release date? Add it under <code>productOverrides</code> in config.json with id <code>${esc(r.id)}</code>.</p>` : ""}
         </div>
@@ -1063,6 +1103,7 @@
     $("#addcol").onclick = () => openCollectionAdd({ pick: { lang: r.lang === "ja" ? "ja" : "en", id: r.id } });
     panel.querySelectorAll("[data-rmlot]").forEach((b) => b.onclick = () => { state.holdings[r.id].splice(+b.dataset.rmlot, 1); if (!state.holdings[r.id].length) delete state.holdings[r.id]; store.set(LS.hold, state.holdings); openDetail(r.id); });
     $("#ask").onclick = () => askClaude(E.claudePrompt(r, state.meta));
+    wireBid(r);
 
   }
 

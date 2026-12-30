@@ -51,6 +51,8 @@ The **Collection** tab keeps what you own — cards and sealed, English and Japa
 
 The **Sealed sold prices** workflow runs daily (`scripts/sealed_solds.py`, secret `POKEINVEST_API_KEY`). It reads dated sales from [PokeInvest](https://www.pokeinvest.io) and saves counts and middle prices to `data/sealed_solds.json`, never single sales. The app shows "eBay sold" beside the market price with the difference; fewer than 3 sales shows no price. No call uses it. Up to 150 calls a day: products that are a call or in review every 2 days, the rest about every 2 weeks.
 
+Each sealed product also has **Buy it on eBay**: links to auctions (ending soonest) and Buy It Now, capped at the buy-under price, and a max-bid helper that takes off shipping and sales tax. They are plain links you open yourself. The app and its jobs never read eBay, because eBay's user agreement bars bots without its permission.
+
 ## Scan
 
 The **Scan** tab is a full-screen camera. Hold a card or slab in the frame (or tap), and it joins a list with its prices and a running total. Nothing goes into your collection until you tap **Add to collection**.
