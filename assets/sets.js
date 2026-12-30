@@ -7,7 +7,7 @@
  * Changes over 7/30/90/180 days compare the same cards' prices then (rebuilt from Scrydex trends until
  * real daily history covers the period). Calls are rules, not predictions:
  *   Buy into     a steady, broad climb that isn't parabolic, in an out-of-print set with chase Pokémon
- *   Accumulate   a flat or dipping base that has started to turn up
+ *   Turning up   a flat or dipping base that has started to turn up
  *   Overheated   up too far too fast — wait for a pullback
  *   Falling      still dropping
  *   Watch        nothing decisive
@@ -19,7 +19,7 @@
   const EPOCH = Date.UTC(2024, 0, 1);
   const CALLS = {
     buy: { label: "Buy into", cls: "sig-buy", rank: 0 },
-    accumulate: { label: "Accumulate", cls: "sig-accumulate", rank: 1 },
+    accumulate: { label: "Turning up", cls: "sig-accumulate", rank: 1 },
     watch: { label: "Watch", cls: "sig-wait", rank: 2 },
     printing: { label: "Still printing", cls: "sig-no_call", rank: 3 },
     overheated: { label: "Overheated", cls: "sig-overheated", rank: 4 },
@@ -179,10 +179,9 @@
         <div>90d<strong>${pctCell(r.c[90].top)}</strong></div>
         <div>180d<strong>${pctCell(r.c[180].top)}</strong></div>
       </div>
-      <div class="chips"><span class="chip"><b>${r.seen || r.n}</b> cards</span>${r.breadth90 != null ? `<span class="chip"><b>${Math.round(r.breadth90 * 100)}%</b> rising</span>` : ""}<span class="chip">score <b>${r.score}</b></span>${r.bestSealed && ["strong_buy", "buy", "accumulate"].includes(r.bestSealed.signal) ? `<span class="chip chip-good">sealed: <b>${SEALED_LABEL[r.bestSealed.signal]}</b></span>` : ""}</div>
+      <div class="chips"><span class="chip"><b>${r.seen || r.n}</b> cards</span>${r.breadth90 != null ? `<span class="chip"><b>${Math.round(r.breadth90 * 100)}%</b> rising</span>` : ""}<span class="chip">score <b>${r.score}</b></span>${r.bestSealed && ["strong_buy", "buy", "accumulate"].includes(r.bestSealed.signal) ? `<span class="chip chip-good">sealed: <b>${esc(global.Engine.callLabel(r.bestSealed.signal, r.bestSealed.target))}</b></span>` : ""}</div>
     </a>`;
   }
-  const SEALED_LABEL = { strong_buy: "Strong buy", buy: "Buy", accumulate: "Accumulate" };
 
   function eraTile(e, esc) {
     return `<a class="tile era-tile" href="#sets/era/${encodeURIComponent(e.name)}">
@@ -281,7 +280,7 @@
   }
 
   const howCalls = (ctx) => `<details class="small muted" style="margin-top:20px"><summary>How the calls work</summary>
-        <p>Most cautious rule first: <strong>Falling</strong> — top 10 down 8%+ in 30 days and 15%+ in 90. <strong>Overheated</strong> — top 10 up ${(ctx.config.setValues?.buyMax90) ?? 60}%+ in 90 days or 25%+ in 30. <strong>Still printing</strong> — under a year old. <strong>Buy into</strong> — at least two years old, top 10 up 8% or more in 90 days without going parabolic, still rising this month, and at least 55% of its $1+ cards rising (a whole-set move, like Arceus). <strong>Accumulate</strong> — at least two years old, flat or down over six months, turning up this month, most cards rising. Otherwise <strong>Watch</strong>. The score adds steady momentum, breadth, age, chase Pokémon in the top 10, and whether the set is more than one card. “Rising” is the share of cards worth $1+ that are up over 90 days. Era graphs average each set's top 10 as a share of today's value. Points before real daily history are rebuilt from Scrydex's per-card trends. Heuristics, not financial advice.</p></details>`;
+        <p>Most cautious rule first: <strong>Falling</strong> — top 10 down 8%+ in 30 days and 15%+ in 90. <strong>Overheated</strong> — top 10 up ${(ctx.config.setValues?.buyMax90) ?? 60}%+ in 90 days or 25%+ in 30. <strong>Still printing</strong> — under a year old. <strong>Buy into</strong> — at least two years old, top 10 up 8% or more in 90 days without going parabolic, still rising this month, and at least 55% of its $1+ cards rising (a whole-set move, like Arceus). <strong>Turning up</strong> — at least two years old, flat or down over six months, turning up this month, most cards rising. Otherwise <strong>Watch</strong>. The score adds steady momentum, breadth, age, chase Pokémon in the top 10, and whether the set is more than one card. “Rising” is the share of cards worth $1+ that are up over 90 days. Era graphs average each set's top 10 as a share of today's value. Points before real daily history are rebuilt from Scrydex's per-card trends. Heuristics, not financial advice.</p></details>`;
 
   function detail(main, ctx, r, rows) {
     const { esc } = ctx;
@@ -305,7 +304,7 @@
       ${r.sealed.length ? (() => {
         const sorted = r.sealed.slice().sort((a, b) => SIG_ORDER.indexOf(a.signal) - SIG_ORDER.indexOf(b.signal) || b.score - a.score);
         const tbl = (list) => `<div class="table-wrap"><table><thead><tr><th>Product</th><th class="num">Market</th><th class="num">Buy under</th><th>Call</th></tr></thead><tbody>
-          ${list.map((p) => `<tr data-open="${esc(p.id)}" class="clickrow"><td class="pname">${esc(p.name)}</td><td class="num">${money(p.price)}</td><td class="num">${money(p.target)}</td><td>${ctx.sigPill(p.signal)}<div class="small muted">score ${p.score}</div></td></tr>`).join("")}</tbody></table></div>`;
+          ${list.map((p) => `<tr data-open="${esc(p.id)}" class="clickrow"><td class="pname">${esc(p.name)}</td><td class="num">${money(p.price)}</td><td class="num">${money(p.target)}</td><td>${ctx.sigPill(p.signal, p.target)}<div class="small muted">score ${p.score}</div></td></tr>`).join("")}</tbody></table></div>`;
         return tbl(sorted.slice(0, 8)) + (sorted.length > 8 ? `<details style="margin-top:8px"><summary class="small">All ${sorted.length} sealed products</summary>${tbl(sorted.slice(8))}</details>` : "");
       })() : `<p class="small muted">No sealed products from this set are tracked (the sealed side follows sets with a card from your chase list).</p>`}
       <h2 style="margin-top:20px">Top 10 cards</h2>

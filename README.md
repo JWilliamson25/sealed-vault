@@ -1,6 +1,6 @@
 # Sealed Vault
 
-A personal sealed Pokémon TCG tracker for long holds (4+ years). It follows every sealed product from sets carried by your chase Pokémon (Charizard, Umbreon, Pikachu, Lugia, Rayquaza, Mew, Mewtwo, Gengar, Eevee, Sylveon by default), records TCGplayer market prices every day, and gives each product a buy-under price and a signal: Strong buy, Buy, Accumulate, Wait, Overheated, Still falling, or Pass.
+A personal sealed Pokémon TCG tracker for long holds (4+ years). It follows every sealed product from sets carried by your chase Pokémon (Charizard, Umbreon, Pikachu, Lugia, Rayquaza, Mew, Mewtwo, Gengar, Eevee, Sylveon by default), records TCGplayer market prices every day, and gives each product a buy-under price and a signal: Strong buy, Buy, Buy under $X (worth owning, but only at or under that price), Wait, Overheated, Still falling, or Pass.
 
 It runs entirely free on GitHub: GitHub Pages hosts the site and a GitHub Action refreshes prices daily.
 
@@ -79,9 +79,11 @@ Today's desk lists a sealed product under **Buy now** only after three checks:
 
 1. **Fresh prices, realistic target** — prices no more than 2 days old, and the buy-under is capped at 3% over the product's 30-day low (long averages lag a falling price).
 2. **A floor** — no buy while it's down 5%+ in 30 days, 4%+ in 14 days, or made a new low in the last two weeks. Those show as **Still falling**, with the buy-under lowered to about 5% under the latest low.
-3. **A research check** — every morning a scheduled Claude task takes the top ~20 products the rules call a buy (`node scripts/sealed_calls.js --due`), looks up recent sold prices, listings and restock/reprint news, and records a verdict with `scripts/reviews.py` (buy / lower / wait / skip, a max price, a summary and sources) in `data/reviews.json`. A check counts for 7 days while the price stays within 7% of the price checked; the app's buy-under becomes the lower of its own and the check's max price. Products waiting for a check show as **In review**.
+3. **A research check** — every morning a scheduled Claude task takes up to 40 products the rules call a buy (`node scripts/sealed_calls.js --due`), looks up recent sold prices, listings and restock/reprint news, and records a verdict with `scripts/reviews.py` (buy / lower / wait / skip, a max price, a summary and sources) in `data/reviews.json`. A check counts for 7 days while the price stays within 7% of the price checked; the app's buy-under becomes the lower of its own and the check's max price. Products waiting for a check show as **In review**.
 
-**Singles get the same three checks**: the buy-under is capped at 3% over the card's 30-day low; no buy while it's down 5%+ in 30 days, 4%+ in 14 or making new lows (shown as **Still falling**); and no buy until a research check from the last 7 days agrees. The same morning task checks about 10 in-budget cards a day (`node scripts/singles_calls.js --due`): it records the card's long-run facts with `scripts/card_facts.py` (ceiling, 2-year low/high, recent solds, PSA 9/10 sales, population, reprints — what "Check first" asks for) and a verdict with `scripts/reviews.py set --single`.
+In messages to the owner, write "Buy under $X", never "Accumulate" (`accumulate` stays as the internal key).
+
+**Singles get the same three checks**: the buy-under is capped at 3% over the card's 30-day low; no buy while it's down 5%+ in 30 days, 4%+ in 14 or making new lows (shown as **Still falling**); and no buy until a research check from the last 7 days agrees. The same morning task checks about 10 in-budget cards a day (`node scripts/singles_calls.js --due`): it records the card's long-run facts with `scripts/card_facts.py` (ceiling, 2-year low/high, recent solds, PSA 9/10 sales, population, reprints — what "Check first" asks for) and a verdict with `scripts/reviews.py set --single`. Cards outside the budget are never checked: they show **Outside your budget, not checked**, not In review.
 
 ## Sets (card values and sealed)
 
@@ -92,7 +94,7 @@ The **Sets** tab (eras → sets → set page, with each set's sealed products al
 - **Top 10** — the set's ten most valuable cards today (the chase basket investors buy and sealed prices follow) — and **whole set**, every card at its main printing (1st Edition and Shadowless are left out as separate markets). Only copies found in packs count: tournament, staff, store and promo stamps and jumbos never do.
 - **Changes over 7, 30, 90 and 180 days** compare the same cards' prices then. Until real daily history covers a period, those points are rebuilt from Scrydex's per-card price trends; a 1-year column fills in once the daily run has a year of history. Tick **“Also import daily history”** once when running the workflow to download each set's top-10 daily prices for as far back as Scrydex keeps (about six months, ~10,000 credits once).
 - **Cards rising** — the share of the set's $1+ cards up over 90 days. A broad climb (most cards rising) is a whole-set re-rating like Platinum Arceus; a narrow one is a few chase cards spiking.
-- **Calls** — Buy into (steady, broad climb in a set 2+ years old, not parabolic), Accumulate (flat base turning up), Overheated (`setValues.buyMax90`% in 90 days or 25% in 30), Falling, Still printing (under a year old), Watch. Each set has an **Ask Claude** button for a second opinion with fresh news, and the tab has **Ask Claude for set picks**.
+- **Calls** — Buy into (steady, broad climb in a set 2+ years old, not parabolic), Turning up (flat base starting to climb), Overheated (`setValues.buyMax90`% in 90 days or 25% in 30), Falling, Still printing (under a year old), Watch. Each set has an **Ask Claude** button for a second opinion with fresh news, and the tab has **Ask Claude for set picks**.
 
 ## Grading gaps
 
@@ -115,7 +117,7 @@ Scrydex's API doesn't offer price history for sealed products, but every sealed 
 
 ## Using it
 
-- **Picks** — what's under target today, what's worth buying slowly, and what to hold off on. Watched items that hit their target appear first.
+- **Picks** — what's under target today, what's worth buying if you find it cheaper, and what to hold off on. Watched items that hit their target appear first.
 - **All products** — sortable, filterable table of everything tracked.
 - **Sets** — every chase set with its chase score, top chase cards and the best sealed call.
 - **My vault** — log what you own and what you paid; star products to watch them. Stored in your browser; use Export backup to move it between devices.
