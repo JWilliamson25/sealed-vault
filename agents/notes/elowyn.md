@@ -2,6 +2,12 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (research check backlog)
+- Owner said he only ever sees "in research". The daily check has run every morning, but 158 sealed products pass the price rules and each check lasts 7 days, so about 23 a day are needed and the cap was 20. Raised the cap to 40 sealed a day from 12-31. Buy rules unchanged.
+- On 12-29 prices: 57 products pass at the rules' buy level, all 57 have a fresh check, none ended as a buy. The 48 in review are all accumulate level, about 6% or more over their buy-under.
+- With no real buy, the morning summary now lists up to 3 products closest to their buy-under.
+- Opened #36 for the developer (approved, display only): singles under $30 say In review forever, and the waiting list crowds out finished calls on Picks.
+
 ## 2026-12-29 (merge review, evening)
 - Merged PR #32 (81c4a56), PR #33 (902225d) and PR #34 (d9abc65) after security approval and my own review. Pages build succeeded. Closed: #14, #13, #29.
 - Calls on 12-28 prices: 665113, 185256 and 185258 left Accumulate (#32). No new buys, no singles changes. #33 and #34 moved no calls.
