@@ -1,0 +1,37 @@
+name: PokeInvest sold prices trial
+
+# Checks how many recent eBay sales PokeInvest has for our sealed products (#6) and saves summary figures to
+# data/pokeinvest_solds_test.json. Run it by hand: at most 40 calls. Needs the secret POKEINVEST_API_KEY.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: price-data
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read recent sales
+        env:
+          POKEINVEST_API_KEY: ${{ secrets.POKEINVEST_API_KEY }}
+        run: python scripts/pokeinvest_solds_test.py
+      - name: Commit data
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add data/pokeinvest_solds_test.json
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "PokeInvest sold prices trial $(date -u +%F)"
+          git pull --rebase --autostash
+          git push
