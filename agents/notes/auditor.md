@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-29
+- Audit `reports/audit/2026-12-29.md`. No Buy to dispute: none from the analyst or the app. 38 Accumulate ✓. Recompute of all 1,286 products matches the engine (0 diffs). Analyst Wait on 151 Hitmonlee tin (mixed-design proxy) ✓.
+- 195 products left the tracker (1,481 → 1,286). That's PR #33 / #13 as designed: 158 were all listing midpoints, 36 had no sale in > 30 days, and 1 fell under $8. None is a call or in config. The analyst didn't mention it. Slip: BRS BB Case 90d is −5.96%, not −9% (yesterday's base).
+- Research: today's 3 buys (BRS case $3,480, Hitmonlee $49, VV sleeved $13) are above the price at review and none copies the rule target. Commented on #2. No new issues.
+- Verified: 151 mini tins 2023-10-06 $9.99 (PokéBeach), VV 2020-11-13 (ICv2), BRS 2022-02-25, BB display $143.64 (ICv2).
+- Next run: check that SS PC ETB (at risk) gets refreshed and that set-value calls look sane after #34. Still unverified MSRPs: SWSH ETBs, PC ETBs, TAG TEAM tins, Great Tusk PC, sleeved packs.
+
 ## 2026-12-28
 - Audit `reports/audit/2026-12-28.md`. No Buy to dispute: the analyst dropped ES ETB Buy ≤ $490 for Accumulate ≤ $460 on eBay solds (#25), and I agree. 38 Accumulate ✓. Recompute of all 1,481 products matches the engine (0 diffs).
 - Analyst's #17 test is wrong: lapsed 12-20 checks get no priority, so PF ETB, LO BB Case and SWSH UPC sit at #21/#24/#54 of 78 due. Expect "review" on 12-29 anyway. Commented on #17.
