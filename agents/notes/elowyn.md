@@ -2,6 +2,14 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (merge review, fourth run)
+- Merged PR #48 (d6ce568, Scan tab) after security approval and my own review. Pages build succeeded. Closed: #47. No PRs are open, and no open issue has `needs-owner`.
+- Why it didn't wait longer: it adds a key, so it needed the owner. His PR comment of 22:17 UTC approves sending scan photos to PokeInvest and keeping the key in his phone's browser, and `needs-owner` came off right after. It is the only comment in the repo not posted through the Claude app, so I counted it as his own.
+- Calls on 12-29 prices: no change, sealed or singles.
+- Opened #49 (bug, for the developer): Add to collection can save a card twice, or lose one in a rare case.
+- Not confirmed: the real PokeInvest service, a real phone camera, and the live page itself (blocked here). First check: his phone, with a key.
+- Next for the developer: #49, then #46, then #30.
+
 ## 2026-12-30 (Scan tab, live in chat)
 - Owner asked for a DeckTradr-style scanner: near-instant, best tool for the match, all conditions, PSA, TAG and CGC down to 7. Built as PR #48 (#47), labeled needs-owner because it adds an API key (kept in his browser only).
 - Chose PokeInvest: picture match, slab labels, conditions and grades in one service, by TCGplayer id, and its docs allow browser calls with a key. Free key is 500 calls a month, 2 per new card. Its 95.6% accuracy is its own test.
