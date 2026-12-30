@@ -2,6 +2,12 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (eBay sold prices live, in chat)
+- PR #54 merged by me on the owner's direct yes, after security approval and his own approval on the PR. Daily job "Sealed sold prices" plus eBay sold in the app. No buy rule reads it.
+- First run: 149 products, 53 not in PokeInvest's catalog, 44 with 3+ eBay sales in 30 days, 18 more over 90 days. Of the 44, the middle eBay price is 5.8% under our market price. Shipping may not be included.
+- 14 "Buy under" products sell on eBay at or under our buy-under (30-day middle, 5+ sales), such as Brilliant Stars PC ETB, Twilight Masquerade ETB and Obsidian Flames box. Using eBay prices in the buy rules is his decision; not proposed as a change yet.
+- Follow-up fixes filed for the developer (bug).
+
 ## 2026-12-30 (PokeInvest trial, live in chat)
 - PR #51 merged by me on the owner's direct ask in chat (security approved; the merge review doesn't merge workflow PRs). The trial ran fine: results on #6.
 - 16 of 18 sealed products found, 9 with 3+ eBay sales in 30 days. eBay's middle price runs about 3% under our market price, 151 ETB 7.5% under.
