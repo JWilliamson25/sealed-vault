@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (second run)
+- Approved, nothing blocking: PR #31 (#1, printing mix-ups) at 486babb, PR #42 (#41, at most 6 waiting cards) at 1f466d6.
+- #31 is the patch approved earlier today plus a merge from `main`; only the `?v=` lines were resolved by hand.
+- Tested #42 alone and merged with #31, with injected HTML in product, set, card, matched-art and review data: no script ran; a control copy with one escape removed did run it. `--buys` and `--due` match `main` for both PRs.
+- The two merge cleanly with each other and with `main`, in either order.
+- Not checked: a live sync or Scrydex run.
+
 ## 2026-12-30
 - Approved, nothing blocking: PR #31 (#1, printing mix-ups) at 5521619, PR #38 (#36, "Buy under $X" and Picks order) at 523e7ee, PR #39 (#37, buy-under from real sales) at 2323d62, PR #40 (team rule for live requests) at f561193.
 - #31 is the patch approved on 12-29 plus a merge from `main`; only the `?v=` lines were resolved by hand.
