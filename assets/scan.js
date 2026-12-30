@@ -26,7 +26,7 @@
   };
   const $ = (s) => document.querySelector(s);
   const num = (v) => (typeof v === "number" && isFinite(v) && v > 0 ? v : null);
-  let ctx = {}, cam = null, rows = null, open = null, apiNote = "", apiOff = false, session = 0;
+  let ctx = {}, cam = null, rows = null, open = null, apiNote = "", apiOff = false, session = 0, saving = false;
   const prices = new Map(); // PokeInvest answers of this visit, by id
   const esc = (s) => ctx.esc(s);
   const fmt = (v) => (v >= 100 ? "$" + Math.round(v).toLocaleString() : E.fmt$(v)); // whole dollars from $100, to fit a phone
@@ -164,15 +164,21 @@
   }
   function drop(r) { rows = rows.filter((x) => x !== r); if (r.photo) URL.revokeObjectURL(r.photo); if (open === r.k) open = null; save(); draw(); }
 
+  /** One save at a time: the list redraws while a save runs, and a second tap would add the same cards again. */
   async function addToCollection() {
+    if (saving) return;
     const list = rows.filter((r) => r.state === "ok" && r.id && !r.added);
     if (!list.length) { ctx.toast("Nothing new to add."); return; }
     if (!C.conf()) { ctx.toast("Set up your collection first, on the Collection tab."); return; }
-    const btn = $("#sc-add"); if (btn) btn.disabled = true;
-    await Promise.all([C.loadCatalog("en"), C.loadCatalog("ja"), C.S.sha ? null : C.loadCollection()]).catch(() => {});
-    if (!C.S.col) { ctx.toast(C.S.error || "Couldn't load your collection."); if (btn) btn.disabled = false; return; }
+    saving = true; draw();
+    try { await saveCards(list); } finally { saving = false; draw(); }
+  }
+  async function saveCards(list) {
+    // Settled one by one: a card list that won't load must not cut the wait for the collection short.
+    await Promise.allSettled([C.loadCatalog("en"), C.loadCatalog("ja"), C.S.sha ? null : C.loadCollection()]);
+    if (!C.S.col) { ctx.toast(C.S.error || "Couldn't load your collection."); return; }
     const saved = list.filter(catCard); // a card that has left the catalog can't be saved, so it isn't marked as added
-    if (!saved.length) { ctx.toast("Couldn't load the card list. Try again in a moment."); if (btn) btn.disabled = false; return; }
+    if (!saved.length) { ctx.toast("Couldn't load the card list. Try again in a moment."); return; }
     const recs = saved.map((r) => {
       const it = catCard(r), graded = !CONDS.some(([k]) => k === r.as);
       return { uid: C.uid(), id: it.id, lang: it.lang, kind: "single", groupId: it.gid, name: it.name, number: it.number || "", set: it.set, sub: r.sub || null, qty: 1, cost: null,
@@ -225,7 +231,7 @@
     el.scrollTop = top;
     $("#sc-total").innerHTML = `<b>${fmt(vals.reduce((a, v) => a + v.v, 0))}</b> <span>${ok.length} card${ok.length === 1 ? "" : "s"}${blank ? ` · ${blank} with no price` : ""}</span>`;
     $("#sc-bar").hidden = !rows.length;
-    $("#sc-add").disabled = !ok.some((r) => r.id && !r.added);
+    $("#sc-add").disabled = saving || !ok.some((r) => r.id && !r.added); $("#sc-add").textContent = saving ? "Saving…" : "Add to collection";
     $("#sc-note").textContent = apiNote; $("#sc-note").hidden = !apiNote;
   }
 
@@ -309,7 +315,7 @@
     $("#sc-auto").onclick = (e) => { const on = !ls.get(K.auto, true); ls.set(K.auto, on); e.currentTarget.setAttribute("aria-pressed", on); if (cam) cam.auto(on); };
     $("#sc-file input").onchange = async (e) => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; let b; try { b = await shrink(f); } catch { ctx.toast("Couldn't read that photo. Try another, or search."); return; } addScan(b, false); };
     draw();
-    Promise.all([C.loadCatalog("en"), C.loadCatalog("ja")]).then(() => { if (me === session) draw(); });
+    Promise.all([C.loadCatalog("en"), C.loadCatalog("ja")]).then(() => { if (me === session) draw(); }).catch(() => {});
     startCamera($("#sc-video"), $("#sc-frame"), { status, onShot: addScan, auto }).then((x) => {
       if (me !== session || !$("#sc-video")) { x.stop(); return; }
       cam = x; $("#sc-tap").onclick = () => cam && cam.snap();

@@ -127,7 +127,7 @@
       });
       const byId = new Map(items.map((i) => [i.id, i]));
       return (S.catalog[lang] = { date: d.date, items, byId, groups });
-    }));
+    }).finally(() => { if (!S.catalog[lang]) delete S.catalogLoading[lang]; })); // a failed download can be tried again
   }
   const numKey = (n) => { const m = String(n || "").toUpperCase().match(/^([A-Z-]*?)0*(\d+)([A-Z]?)(?:\s*\/\s*([A-Z-]*?)0*(\d*)([A-Z-]*))?$/); return m ? { pre: m[1], n: m[2], suf: m[3], dpre: m[4] || "", d: m[5] || "", dsuf: m[6] || "" } : null; };
   const catItem = (it) => S.catalog[it.lang || "en"]?.byId.get(Number(it.id)) || null;
