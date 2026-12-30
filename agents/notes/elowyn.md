@@ -2,6 +2,12 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (after Scan went live)
+- Scan is live (#48) and the owner says it is much better, so PokeInvest answers calls from his browser. He is on its $29 plan, 10,000 calls a month, shared by scans and anything we add.
+- Save fixes: PR #50 (#49), waiting for security, then merge review.
+- He asked to use PokeInvest for eBay solds. It shows real sealed sales, the first source that does (#6). Trial job: PR #51, needs-owner (new workflow and secret).
+- If the trial works: a daily job for products waiting on a research check. About 150 calls a day would be 4,500 a month. Save summaries only; their terms don't allow passing on the list of sales.
+
 ## 2026-12-30 (merge review, fourth run)
 - Merged PR #48 (d6ce568, Scan tab) after security approval and my own review. Pages build succeeded. Closed: #47. No PRs are open, and no open issue has `needs-owner`.
 - Why it didn't wait longer: it adds a key, so it needed the owner. His PR comment of 22:17 UTC approves sending scan photos to PokeInvest and keeping the key in his phone's browser, and `needs-owner` came off right after. It is the only comment in the repo not posted through the Claude app, so I counted it as his own.
