@@ -13,6 +13,8 @@ const E = ctx.Engine || ctx.SealedEngine || ctx.E;
 if (!E) { console.error("engine.js didn't expose its API"); process.exit(1); }
 const config = J("config.json", {});
 const reviews = J("data/reviews.json", { products: {} });
+// Dated sales, eBay and TCGplayer apart: a starting point for the research check. No call reads them (#53).
+const solds = J("data/sealed_solds.json", { products: {} });
 const settings = {
   chasePokemon: config.chasePokemon, retailReference: config.retailReference, retailEras: config.retailEras || [], retailOverrides: config.retailOverrides,
   productOverrides: config.productOverrides, formatScore: config.formatScore, setOverrides: config.setOverrides || {},
@@ -32,6 +34,7 @@ const slim = (r) => ({
   rulesSay: r.ruleSignal, rulesTarget: r.ruleTarget, appShows: r.signal, target: r.target, score: r.score,
   ch7: r.stats?.ch7, ch14: r.stats?.ch14, ch30: r.stats?.ch30, ch90: r.stats?.ch90, ch365: r.stats?.ch365,
   low30: r.stats?.low30, low90: r.stats?.low90, high365: r.stats?.high365,
+  sold: solds.products?.[r.id] || null,
   lastReview: r.review ? { verdict: r.review.verdict, maxPrice: r.review.maxPrice, reviewedAt: r.review.reviewedAt, fresh: r.review.fresh } : null,
 });
 const arg = process.argv[2];
