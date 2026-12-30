@@ -47,6 +47,10 @@ The **Collection** tab keeps what you own — cards and sealed, English and Japa
 - **Raw condition:** raw cards carry a condition (NM, LP, MP, HP, Damaged). TCGplayer's data is near-mint only, so lower conditions are valued at 85%, 70%, 50% and 30% of NM (`config.json` → `collection.conditionMultipliers`).
 - **Graded prices, automatically:** the **Collection graded prices** workflow runs daily (with `SCRYDEX_API_KEY`, `SCRYDEX_TEAM_ID` and `COLLECTION_TOKEN`). It finds each graded card in your collection (PSA, BGS, CGC or TAG, any grade) on Scrydex and saves the median of that grade's recent eBay sales (last 90 days, or the latest 3 in 200 days for rarely sold grades) to `graded_prices.json` in your private repo. About 1 Scrydex credit per graded card a day, plus a one-time search per new card. A graded value you type in still overrides it.
 
+## eBay sold prices for sealed
+
+The **Sealed sold prices** workflow runs daily (`scripts/sealed_solds.py`, secret `POKEINVEST_API_KEY`). It reads dated sales from [PokeInvest](https://www.pokeinvest.io) and saves counts and middle prices to `data/sealed_solds.json`, never single sales. The app shows "eBay sold" beside the market price with the difference; fewer than 3 sales shows no price. No call uses it. Up to 150 calls a day: products that are a call or in review every 2 days, the rest about every 2 weeks.
+
 ## Scan
 
 The **Scan** tab is a full-screen camera. Hold a card or slab in the frame (or tap), and it joins a list with its prices and a running total. Nothing goes into your collection until you tap **Add to collection**.

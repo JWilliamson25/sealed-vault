@@ -1,9 +1,12 @@
-name: PokeInvest sold prices trial
+name: Sealed sold prices
 
-# Checks how many recent eBay sales PokeInvest has for our sealed products (#6) and saves summary figures to
-# data/pokeinvest_solds_test.json. Run it by hand: at most 40 calls, retries included. Needs the secret POKEINVEST_API_KEY.
+# What sealed products really sold for on eBay and TCGplayer, through PokeInvest (#53). Saves counts and middle prices
+# to data/sealed_solds.json. At most 150 calls a run, retries included: about 4,500 of the plan's 10,000 a month.
+# Needs the secret POKEINVEST_API_KEY.
 
 on:
+  schedule:
+    - cron: "17 4 * * *"   # 10:17 pm Central (CST): after the price sync, before the morning research check
   workflow_dispatch:
 
 permissions:
@@ -14,9 +17,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  check:
+  solds:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,13 +28,13 @@ jobs:
       - name: Read recent sales
         env:
           POKEINVEST_API_KEY: ${{ secrets.POKEINVEST_API_KEY }}
-        run: python scripts/pokeinvest_solds_test.py
+        run: python scripts/sealed_solds.py
       - name: Commit data
         run: |
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
-          git add data/pokeinvest_solds_test.json
+          git add data/sealed_solds.json
           git diff --cached --quiet && echo "No changes" && exit 0
-          git commit -m "PokeInvest sold prices trial $(date -u +%F)"
+          git commit -m "Sealed sold prices $(date -u +%F)"
           git pull --rebase --autostash
           git push

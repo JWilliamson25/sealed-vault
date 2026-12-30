@@ -62,15 +62,17 @@
       ]);
       Object.assign(state, { config, meta, history });
       // Singles are optional: older syncs didn't write them.
-      const [singles, singlesHistory, cardFacts, reviews] = await Promise.all([
+      const [singles, singlesHistory, cardFacts, reviews, solds] = await Promise.all([
         fetch("data/singles.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
         fetch("data/singles_history.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : { series: {} })).catch(() => ({ series: {} })),
         // Researched long-run prices, sold prices, population and reprint status (scripts/card_facts.py).
         fetch("data/card_facts.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : { cards: {} })).catch(() => ({ cards: {} })),
         // Daily research checks of sealed buy candidates (scripts/reviews.py, written by the scheduled review).
         fetch("data/reviews.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : { products: {} })).catch(() => ({ products: {} })),
+        // What sealed products really sold for on eBay and TCGplayer (scripts/sealed_solds.py, daily).
+        fetch("data/sealed_solds.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
       ]);
-      Object.assign(state, { singles, singlesHistory, cardFacts, reviews });
+      Object.assign(state, { singles, singlesHistory, cardFacts, reviews, solds });
     } catch (e) {
       $("#main").innerHTML = `<div class="empty"><h2>No price data yet</h2><p>Run the “Daily price sync” workflow from your repository's Actions tab, then reload. If you opened index.html straight from disk, serve the folder instead (for example <code>python -m http.server</code>) — browsers block local data files.</p></div>`;
       $("#asof").textContent = "";
@@ -197,10 +199,33 @@
     return [...first, ...sorted.filter((r) => !first.includes(r))];
   }
 
+  /* eBay sold prices beside our market price. Shown for information: no call reads them. */
+  const SOLD_MIN = 3, SOLD_MAX_AGE = 21; // sales needed for a middle price; days before a check is too old to show
+  const SOLD_BY = `<a href="https://www.pokeinvest.io" target="_blank" rel="noopener">Prices by PokeInvest</a>`;
+  /** One marketplace's middle price: the last 30 days, or 90 when there are too few. {v, n, days, diff} or null. */
+  function soldOf(r, where) {
+    const s = state.solds?.products?.[r.id], m = s?.[where];
+    if (!m || (Date.now() - Date.parse(s.at)) / 864e5 > SOLD_MAX_AGE) return null;
+    const pick = m.n30 >= SOLD_MIN && m.median30 > 0 ? { v: m.median30, n: m.n30, days: 30 } : m.n >= SOLD_MIN && m.median > 0 ? { v: m.median, n: m.n, days: state.solds.days || 90 } : null;
+    return pick && { ...pick, diff: r.price ? (pick.v / r.price - 1) * 100 : null, newest: m.newest, at: s.at };
+  }
+  const soldDiff = (x) => (x?.diff == null ? "" : `${x.diff > 0 ? "+" : x.diff < 0 ? "−" : ""}${Math.abs(x.diff).toFixed(Math.abs(x.diff) < 10 ? 1 : 0)}%`);
+  function soldCard(r) {
+    if (!state.solds) return "";
+    const s = state.solds.products?.[r.id], e = soldOf(r, "ebay"), t = soldOf(r, "tcg");
+    const line = (name, x, m) => `<tr><th scope="row">${name}</th>${x ? `<td class="num">${fmt$(x.v)}</td><td class="num">${soldDiff(x)}</td><td class="num">${x.n} · ${x.days}d</td>` : `<td class="num muted" colspan="3">${m?.n ? `Only ${Number(m.n)} sale${m.n === 1 ? "" : "s"} in 90 days` : "No sales found"}</td>`}</tr>`;
+    const body = !s ? `<p class="small muted">Not checked yet. Products that are a call or in review are checked first.</p>`
+      : s.missing ? `<p class="small muted">PokeInvest doesn't have this product.</p>`
+      : (Date.now() - Date.parse(s.at)) / 864e5 > SOLD_MAX_AGE ? `<p class="small muted">The last check is too old to show.</p>`
+      : `<table class="peers"><thead><tr><th>Where</th><th class="num">Price</th><th class="num">vs mkt</th><th class="num">Sales</th></tr></thead><tbody>${line("eBay", e, s.ebay)}${line("TCGplayer", t, s.tcg)}</tbody></table>
+         <p class="small muted" style="margin:8px 0 0">Middle price of recent sales, next to today's ${fmt$(r.price)} market price. Checked ${esc(s.at)}${e ? `, newest eBay sale ${esc(e.newest)}` : ""}. Shipping may not be included. This doesn't change the call. ${SOLD_BY}</p>`;
+    return `<div class="card"><h3>What it really sold for</h3>${body}</div>`;
+  }
+
   function slab(r) {
     const isNew = state.since?.entered.has(String(r.id));
     const holo = r.signal === "strong_buy";
-    const pts = seriesPts(r.id, 180);
+    const pts = seriesPts(r.id, 180), sold = soldOf(r, "ebay");
     return `<button class="slab" data-open="${esc(r.id)}">
       <div class="slab-label${holo ? " holo" : ""}">
         <span class="slab-set">${isNew ? `<span class="new-tag">New</span> ` : ""}${esc(r.set.name)}</span>
@@ -211,6 +236,7 @@
         <div class="prices">
           <div>Market<strong class="price">${fmt$(r.price)}</strong></div>
           <div>Buy under<strong class="price">${fmt$(r.target)}</strong></div>
+          ${sold ? `<div class="sold">eBay sold<strong class="price">${fmt$(sold.v)}</strong><small>${soldDiff(sold)} vs market · ${sold.n} sale${sold.n === 1 ? "" : "s"}, ${sold.days}d</small></div>` : ""}
         </div>
       </div>
       <p class="slab-why">${esc(r.headline)}</p>
@@ -244,6 +270,7 @@
       <h1>Today's desk</h1>
       <p class="lede">Sealed products from sets carried by ${esc(settings().chasePokemon.slice(0, 4).map((c) => c.name).join(", "))} and the rest of your chase list, scored for a 4+ year hold. “Buy under” is the price I'd be happy paying today.</p>
       <p class="small muted">Nothing is listed as a buy until it passes three checks: today's prices (no more than 2 days old) with the buy-under capped near its 30-day low; a floor check (no new lows for two weeks); and a research check of recent sold prices and restock/reprint news, done daily by Claude and good for 7 days. ${lastCheck ? `Last research check: ${lastCheck.toLocaleDateString(undefined, { month: "short", day: "numeric" })} — ${Object.keys(state.reviews.products || {}).length} products reviewed${vetoed.length ? `, ${vetoed.length} turned down` : ""}.` : "No research checks have run yet."}</p>
+      ${state.solds ? `<p class="small muted">“eBay sold” is the middle price of recent eBay sales, for comparison only. ${SOLD_BY}.</p>` : ""}
       <div class="controls"><button class="btn" id="brief">Ask Claude about today's picks</button></div>
       ${changedSection(rows, since)}
       ${near.length ? `<section class="section"><div class="section-head"><h2>Your watchlist hit its targets</h2></div><div class="slabs">${near.map(slab).join("")}</div></section>` : ""}
@@ -466,7 +493,7 @@
     const mons = settings().chasePokemon.map((c) => c.name);
     $("#main").innerHTML = `
       <h1>All tracked sealed</h1>
-      <p class="lede">${state.rows.length} products across ${state.meta.sets.length} chase sets. Click any row for the full read.</p>
+      <p class="lede">${state.rows.length} products across ${state.meta.sets.length} chase sets. Click any row for the full read.${state.solds ? ` “eBay sold” is the middle price of recent eBay sales and how far it is from market. ${SOLD_BY}.` : ""}</p>
       <div class="controls">
         <input type="search" id="q" placeholder="Search product or set" value="${esc(f.q)}" aria-label="Search">
         <select id="ftype" aria-label="Format"><option value="">All formats</option>${types.map((t) => `<option value="${t}" ${f.type === t ? "selected" : ""}>${E.TYPE_LABEL[t] || t}</option>`).join("")}</select>
@@ -482,6 +509,7 @@
   const COLS = [
     { k: "name", label: "Product", get: (r) => r.name },
     { k: "price", label: "Market", num: true, get: (r) => r.price },
+    { k: "ebay", label: "eBay sold", num: true, get: (r) => soldOf(r, "ebay")?.diff ?? -999 },
     { k: "target", label: "Buy under", num: true, get: (r) => r.target },
     { k: "gap", label: "vs target", num: true, get: (r) => r.gap ?? 999 },
     { k: "ch30", label: "30d", num: true, get: (r) => r.stats.ch30 ?? -999 },
@@ -496,7 +524,7 @@
     let rows = state.rows.filter((r) =>
       (!q || (r.name + " " + r.set.name).toLowerCase().includes(q)) && (!f.type || r.type === f.type) && (!f.signal || r.signal === f.signal) &&
       (!f.pokemon || (r.chaseInfo.iconic || []).some((c) => c.pokemon === f.pokemon) || r.chaseInfo.pokemon === f.pokemon));
-    const col = COLS.find((c) => c.k === f.sort) || COLS[7];
+    const col = COLS.find((c) => c.k === f.sort) || COLS.find((c) => c.k === "rank");
     rows.sort((a, b) => { const x = col.get(a), y = col.get(b); return (typeof x === "string" ? x.localeCompare(y) : x - y) * f.dir; });
     return rows;
   }
@@ -506,12 +534,12 @@
     const head = COLS.map((c) => `<th class="${c.num ? "num" : ""}" ${f.sort === c.k ? `aria-sort="${f.dir > 0 ? "ascending" : "descending"}"` : ""}><button data-sort="${c.k}">${c.label}</button></th>`).join("");
     const body = rows.map((r) => `<tr data-open="${esc(r.id)}">
         <td><div class="pname">${esc(r.name)}</div><div class="pset">${esc(r.set.name)} · ${esc(E.TYPE_LABEL[r.type])}</div></td>
-        <td class="num">${fmt$(r.price)}</td><td class="num">${fmt$(r.target)}</td><td class="num">${pct(r.gap)}</td>
+        <td class="num">${fmt$(r.price)}</td><td class="num">${((x) => (x ? `${fmt$(x.v)}<div class="small muted">${soldDiff(x)}</div>` : '<span class="muted">—</span>'))(soldOf(r, "ebay"))}</td><td class="num">${fmt$(r.target)}</td><td class="num">${pct(r.gap)}</td>
         <td class="num">${pct(r.stats.ch30)}</td><td class="num">${pct(r.stats.ch365)}</td><td class="num">${r.mult ? r.mult.toFixed(2) + "×" : "—"}</td>
         <td>${sigPill(r.signal, r.target)}<div>${confPill(r)}</div></td><td class="num">${r.score}<span class="score-bar"><span style="width:${r.score}%"></span></span></td></tr>`).join("");
     const list = rows.map((r) => `<div class="list-item" data-open="${esc(r.id)}" role="button" tabindex="0">
         <div><div class="pname">${esc(r.name)}</div><div class="pset">${esc(r.set.name)}</div></div>
-        <div style="text-align:right"><strong class="price">${fmt$(r.price)}</strong><div class="small muted">under ${fmt$(r.target)}</div></div>
+        <div style="text-align:right"><strong class="price">${fmt$(r.price)}</strong><div class="small muted">under ${fmt$(r.target)}</div>${((x) => (x ? `<div class="small muted">eBay ${fmt$(x.v)} (${soldDiff(x)})</div>` : ""))(soldOf(r, "ebay"))}</div>
         <div>${sigPill(r.signal, r.target)} ${confPill(r)}</div><div class="small" style="text-align:right">30d ${pct(r.stats.ch30)}</div></div>`).join("");
     $("#ptable").innerHTML = rows.length
       ? `<div class="table-wrap collapsible"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div><div class="list list-wrap">${list}</div>`
@@ -991,6 +1019,7 @@
           <div id="chart"></div>
           <div class="legend"><span>Market price</span><span class="l-target">Buy under</span>${r.retail ? '<span class="l-retail">Retail</span>' : ""}</div>
         </div>
+        ${soldCard(r)}
         <div class="card"><h3>Data checks</h3><ul class="checks">${r.checks.map((c) => `<li class="${c.ok ? "ok" : "miss"}"><span aria-hidden="true">${c.ok ? "✓" : "✕"}</span> ${esc(c.label)}</li>`).join("")}</ul>
           ${r.checks.some((c) => !c.ok && (c.k === "retail" || c.k === "release")) ? `<p class="small muted" style="margin:10px 0 0">Know the MSRP or release date? Add it under <code>productOverrides</code> in config.json with id <code>${esc(r.id)}</code>.</p>` : ""}
         </div>
