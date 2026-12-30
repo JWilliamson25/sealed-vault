@@ -2,6 +2,14 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (merge review, third run)
+- Merged PR #44 (e35c1d8) and PR #45 (325eaaa) after security approval and my own review. Pages build succeeded. Closed: #35, #43. No PRs are open, and no open issue has `needs-owner`.
+- Calls on 12-29 prices: no change, sealed or singles.
+- Watch the next price sync: it is the first live run of `scripts/trainers.py`. Look for the "Trainers: N full art trainer cards tracked" line (109 on 12-29 prices) and rarities filled in on the Trainers tab.
+- Not confirmed: card images on the Trainers tab (blocked in the test browser), and the hand-sorted women/men/other names against a source.
+- Seen while testing, not new: All sealed scrolls sideways at 390 px. It did before these merges too. For the scout.
+- Next for the developer: #46, then #30.
+
 ## 2026-12-30 (owner's answers, live in chat)
 - Trainers (#35): the owner wants a separate section for full art trainers, never mixed with Pokemon. I built it: PR #44, own tab and data file, 109 cards, no buy calls. Trainer's Pokemon stay out.
 - Watchlist hits (#43): products in review stay out. Built: PR #45. Merge it in the same run as #44 (shared `?v=` value).
