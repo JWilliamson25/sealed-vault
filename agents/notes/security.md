@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (fourth run)
+- Changes needed: PR #48 (#47, Scan tab) at a06c372. Relabeled `agent:dev`; `needs-owner` stays on.
+- To fix, all in `assets/scan.js`: a photo the browser can't decode is uploaded to PokeInvest as the original file, location data included (line 330); the PokeInvest key follows a redirect to another host (line 46); Add marks cards as saved before the catalog loads, though nothing was saved (lines 175-180). All three reproduced.
+- For the owner to confirm on the PR: scans go to PokeInvest when a key is set, and there is a new key in browser storage. #47 as written says photos stay on the phone.
+- Injected HTML in PokeInvest answers and catalog data: no script ran; a control copy with one escape removed did run it. The key was not in a URL, page or console, and the collection token never went to PokeInvest.
+- Not checked: the real PokeInvest service, a real phone camera, on-device reading.
+
 ## 2026-12-30 (third run)
 - Approved, nothing blocking: PR #44 (#35, Trainers tab) at e0d51c3, PR #45 (#43, no In review products under "Your watchlist hit its targets") at ab3a505.
 - #44: injected HTML and `javascript:` links in card data, ids and the page address: no script ran; a control copy with one escape removed did run it. `trainers.json` rebuilt from git: identical.
