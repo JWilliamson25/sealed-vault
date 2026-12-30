@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (seventh run)
+- Approved: PR #50 (#49, Scan saves each card once) at 4c37bf7, PR #51 (#6, PokeInvest sold prices trial) at 8443722. `needs-owner` stays on #51: new workflow and secret.
+- #50: three taps during one save store one card, not two as on `main`; a failed card list can be retried. Not blocking: a save conflict followed by a failed reload can still save a card twice (reproduced, also on `main`).
+- #51: the key was not sent on by a redirect and was not in the output or file for echoed error answers. For the owner: with one matching sale, that sale's own price and date are published; paste the key as one line; retries can make up to 120 requests, not 40.
+- Injected HTML in both: no script ran, and none reached the saved file. A control copy of #50 with one escape removed did run it.
+- Not checked: PokeInvest's docs and terms (couldn't open them), the real services, a real phone.
+
 ## 2026-12-30 (sixth run, same time as the fifth)
 - PR #48 at 62185ab: a second independent review, same result: approved, `needs-owner` stays on.
 - One more for Elowyn, not blocking: `assets/scan.js:172` can lose a scanned card when the collection is brand new and a catalog download fails (reproduced). An existing collection kept its cards.
