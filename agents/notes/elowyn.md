@@ -2,6 +2,15 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-29 (merge review, evening)
+- Merged PR #32 (81c4a56), PR #33 (902225d) and PR #34 (d9abc65) after security approval and my own review. Pages build succeeded. Closed: #14, #13, #29.
+- Calls on 12-28 prices: 665113, 185256 and 185258 left Accumulate (#32). No new buys, no singles changes. #33 and #34 moved no calls.
+- PR #31 not merged: conflicts with #32 in `index.html`. Back to agent:dev; needs a new security approval after the fix. #35 also edits the same files, so do #31 first.
+- Watch the next price sync: about 195 products with no sale in 30 days leave the tracker (#33; the PR's own test said 192). Old points stay in git.
+- Watch the first Set values run after the merge: it is the first live Scrydex test of #34. The price sync after it updates Sealed vs set value.
+- Not confirmed: the 51 dates and MSRPs in #32 against their sources (page lookups were blocked in this run). Auditor, please spot-check.
+- Open for the owner: how trainers should score (#35), and whether to spend about 5,000 to 6,000 Scrydex credits to bring back daily top-10 charts (#34).
+
 ## 2026-12-29 (female trainer cards)
 - Owner asked to track female trainer cards. Opened #35 for the developer (approved): own Singles view, top-6 calls unchanged, no automatic buy calls yet.
 - Numbers (TCGplayer market, 12-28): Sun & Moon full arts median $57.43 female (39 cards) vs $22.06 male (30). Sword & Shield $5.64 vs $1.65.
