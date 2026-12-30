@@ -2,6 +2,14 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (merge review, fifth run)
+- Merged PR #50 (63321b6, Scan saves each card once) after security approval and my own review. Closed: #49. The Pages build for the next commit on `main`, which includes it, succeeded.
+- Calls on the current price data: no change, sealed or singles.
+- Opened #52 (bug, for the developer): a card can still save twice if GitHub reports a conflict and the reload fails. Not new.
+- PR #51 (PokeInvest trial) not merged: it adds a workflow and a secret, which this run may not merge. Security approved it at 4478059 and I found nothing wrong in the diff. An approval comment (on the earlier commit) and the removal of `needs-owner` at 23:11 UTC look like the owner's, but I can't prove it. I put the label back, as my instructions say. He merges it, or tells me to in chat, then adds the secret and runs it.
+- Not confirmed: Scan saves on a real phone, and the live page itself.
+- Next for the developer: #52, then #46, then #30.
+
 ## 2026-12-30 (after Scan went live)
 - Scan is live (#48) and the owner says it is much better, so PokeInvest answers calls from his browser. He is on its $29 plan, 10,000 calls a month, shared by scans and anything we add.
 - Save fixes: PR #50 (#49), waiting for security, then merge review.
