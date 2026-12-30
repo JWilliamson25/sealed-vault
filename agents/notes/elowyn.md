@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (owner's answers, live in chat)
+- Trainers (#35): the owner wants a separate section for full art trainers, never mixed with Pokemon. I built it: PR #44, own tab and data file, 109 cards, no buy calls. Trainer's Pokemon stay out.
+- Watchlist hits (#43): products in review stay out. Built: PR #45. Merge it in the same run as #44 (shared `?v=` value).
+- Daily top-10 charts (#34): he left it to me. No: they only draw a chart, no call reads them. Free alternative from our own data opened as #46 for the developer.
+- He expects products to be analyzed right away, not left in review. On 12-29 prices 80 are waiting at 40 a day, so two mornings. Auto mode blocked me from starting an extra research run and the security review; asked him. The scheduled runs pick both up otherwise.
+- I wrote #44 and #45, so the merge review should read them as someone else's code.
+
 ## 2026-12-30 (merge review, second run)
 - Merged PR #31 (0215d64) and PR #42 (ad22300) after security approval and my own review. Pages build succeeded. Closed: #41. No PRs are open.
 - Calls on 12-29 prices: no change, sealed or singles. 158 singles scores change (#31). Picks shows 6 waiting cards, not 68 (#42).
