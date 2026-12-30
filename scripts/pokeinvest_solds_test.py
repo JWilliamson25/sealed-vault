@@ -6,7 +6,7 @@ drops the ones that aren't one sealed copy of the product, and compares eBay's a
 app's market price. Writes data/pokeinvest_solds_test.json: counts and middle prices only. PokeInvest's terms allow
 showing prices and summaries with credit, not passing on its list of sales, and this repo is public.
 
-Needs the secret POKEINVEST_API_KEY. One call per product, at most MAX_CALLS.
+Needs the secret POKEINVEST_API_KEY. One call per product, at most MAX_CALLS with retries.
 
   python scripts/pokeinvest_solds_test.py
 """
@@ -32,6 +32,7 @@ from sealed_solds_test import PRODUCTS, ApiError, one_sealed_copy  # noqa: E402
 BASE = "https://www.pokeinvest.io/api"
 OUT = DATA / "pokeinvest_solds_test.json"
 DAYS, MAX_CALLS = 90, 40
+MIN_SALES = 3  # fewer than this and a "middle price" is somebody's actual sale: only the count is saved
 MULTI = re.compile(r"\b\d+\s*(pk|pack)s?\s*(of|bundle)|\bbox\s*\d+\s*pk\b|\b(two|three|four|pair|both)\b|\bqty\b", re.I)
 
 
@@ -45,10 +46,22 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 OPENER = urllib.request.build_opener(NoRedirect)
 
 
+used = 0
+
+
+def spend():
+    """Tries count too, so a failing service can't run past the limit."""
+    global used
+    if used >= MAX_CALLS:
+        raise ApiError("stopped at the call limit")
+    used += 1
+
+
 def sales(key: str, pid: int) -> list[dict]:
     q = urllib.parse.urlencode({"days": DAYS, "limit": 500})
     req = urllib.request.Request(f"{BASE}/sales/{int(pid)}?{q}", headers={"X-API-Key": key, "Accept": "application/json", "User-Agent": "SealedVault/1.0"})
     for attempt in range(3):
+        spend()
         try:
             with OPENER.open(req, timeout=60) as r:
                 d = json.loads(r.read())
@@ -73,8 +86,8 @@ def middle(rows: list[dict]) -> dict:
     p = [r["price_usd"] for r in rows]
     cut = (date.today() - timedelta(days=30)).isoformat()
     last30 = [r["price_usd"] for r in rows if day(r) >= cut]
-    m = lambda v: round(statistics.median(v), 2) if v else None  # noqa: E731
-    return {"n": len(p), "median": m(p), "n30": len(last30), "median30": m(last30), "newest": max((day(r) for r in rows), default=None)}
+    m = lambda v: round(statistics.median(v), 2) if len(v) >= MIN_SALES else None  # noqa: E731
+    return {"n": len(p), "median": m(p), "n30": len(last30), "median30": m(last30), "newest": max(day(r) for r in rows) if len(rows) >= MIN_SALES else None}
 
 
 def day(r: dict) -> str:
@@ -85,7 +98,7 @@ def day(r: dict) -> str:
 def summarise(rows: list[dict], product: str, market: float | None) -> dict:
     def ok(r):
         p, t = r.get("price_usd"), str(r.get("title") or "")
-        if isinstance(p, bool) or not isinstance(p, (int, float)) or p <= 0 or not day(r) or r.get("status") == "held":
+        if isinstance(p, bool) or not isinstance(p, (int, float)) or not 0 < p < 1e6 or not day(r) or r.get("status") == "held":
             return False
         if str(r.get("grade") or "RAW").upper() not in ("RAW", "UNGRADED", ""):
             return False  # graded sealed boxes sell for more
@@ -111,6 +124,9 @@ def main():
     key = (os.environ.get("POKEINVEST_API_KEY") or "").strip()
     if not key:
         sys.exit("The secret POKEINVEST_API_KEY isn't set (Settings → Secrets and variables → Actions).")
+    # A key with a break or odd character in it would be repeated in Python's own error message, in a public log.
+    if not re.fullmatch(r"[\x21-\x7e]{8,200}", key):
+        sys.exit("The secret POKEINVEST_API_KEY has a space, line break or odd character in it. Paste it again as one line.")
     meta = json.loads(META_PATH.read_text())
     products = {p["id"]: p for p in meta["products"]}
     ids = [i for i in dict.fromkeys([*todays_buys(), *PRODUCTS]) if i in products][:MAX_CALLS]

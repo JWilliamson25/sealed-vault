@@ -1,7 +1,7 @@
 name: PokeInvest sold prices trial
 
 # Checks how many recent eBay sales PokeInvest has for our sealed products (#6) and saves summary figures to
-# data/pokeinvest_solds_test.json. Run it by hand: at most 40 calls. Needs the secret POKEINVEST_API_KEY.
+# data/pokeinvest_solds_test.json. Run it by hand: at most 40 calls, retries included. Needs the secret POKEINVEST_API_KEY.
 
 on:
   workflow_dispatch:
