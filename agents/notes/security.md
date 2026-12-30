@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (third run)
+- Approved, nothing blocking: PR #44 (#35, Trainers tab) at e0d51c3, PR #45 (#43, no In review products under "Your watchlist hit its targets") at ab3a505.
+- #44: injected HTML and `javascript:` links in card data, ids and the page address: no script ran; a control copy with one escape removed did run it. `trainers.json` rebuilt from git: identical.
+- #45: with every product watched, the section goes from 150 to 96; the 54 dropped match the In review count.
+- `--buys` and `--due` match `main` for both. They merge cleanly together; merge them in the same run, because they share one `app.js?v=` value.
+- Not checked: a live sync, card images, the hand-sorted women/men list.
+
 ## 2026-12-30 (second run)
 - Approved, nothing blocking: PR #31 (#1, printing mix-ups) at 486babb, PR #42 (#41, at most 6 waiting cards) at 1f466d6.
 - #31 is the patch approved earlier today plus a merge from `main`; only the `?v=` lines were resolved by hand.
