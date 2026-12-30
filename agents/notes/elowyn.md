@@ -2,6 +2,12 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (PokeInvest trial, live in chat)
+- PR #51 merged by me on the owner's direct ask in chat (security approved; the merge review doesn't merge workflow PRs). The trial ran fine: results on #6.
+- 16 of 18 sealed products found, 9 with 3+ eBay sales in 30 days. eBay's middle price runs about 3% under our market price, 151 ETB 7.5% under.
+- Told him to be careful with the Ancient Origins pack (100490): eBay's 90-day middle is $142.87 (11 sales), market $174.10, TCGplayer's last 30 days $188.97 (8 sales).
+- Next, once he says yes: a daily job and an eBay sold line in the app. No buy-rule change without him.
+
 ## 2026-12-30 (merge review, fifth run)
 - Merged PR #50 (63321b6, Scan saves each card once) after security approval and my own review. Closed: #49. The Pages build for the next commit on `main`, which includes it, succeeded.
 - Calls on the current price data: no change, sealed or singles.
