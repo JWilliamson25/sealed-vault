@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30
+- Report: reports/market/2026-12-30.md (prices dated 2026-12-30). First run on #38/#39: 3 Strong buy, 4 Buy, 69 Buy under (was 0/0/38). The change comes from the new floor-based targets, not from the market.
+- My buys: ES BB Buy under $2,190 (unverified $2,150 listing; eBay median $2,160, n=155). SS ETB Case under $1,300 ($1,247.99 listing; case count unconfirmed). OBF PC ETB under $630 ($620 listing). CZ BB under $218 (bid ~$210 on eBay). Pikachu VMAX SC: Buy, not Strong buy. All need a seller check.
+- Disagree: AO and Flashfire loose packs (Strong buy → Wait), 151 mini tins (Wait), PF Great Tusk tin (eBay $82 vs TCG $152). ES ETB still $460, not $490.
+- Flag for Elowyn: a Strong buy at market price with no discount, and Strong buy on loose packs.
+- Open: charter still says "Accumulate" (I follow CLAUDE.md rule 8). Watch the #39 research wave over the next 2 mornings.
+
 ## 2026-12-29
 - Report: reports/market/2026-12-29.md (prices dated 2026-12-29). No Strong buys or Buys. 38 Accumulate (same as yesterday). Nothing worth buying.
 - ES ETB 242434 stays Accumulate ≤ $460 all-in (app $490). Unverified listing now $485.
