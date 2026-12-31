@@ -2,6 +2,12 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (tenth run)
+- Approved: PR #57 (#56, eBay links and max-bid helper) at b5b280f. Nothing blocking; no workflow, token or private-repo change, so no `needs-owner`.
+- Injected HTML in product and set names: no script ran and the price cap held; a control copy with the escaping removed did run it. No request to eBay from the app. 300,000 random max bids: none over the buy-under.
+- Not blocking, for Elowyn: links are also limited to US listings, which #56 doesn't mention; the price cap leaves no room for shipping, so a Buy It Now result may cost more than the buy-under in total.
+- Not checked: the links on eBay itself, a real phone.
+
 ## 2026-12-30 (ninth run)
 - Approved: PR #54 (#53, daily eBay sold prices) at 627614c. Nothing blocking.
 - `needs-owner` put back on: new schedule using a secret. An approval comment was posted under the owner's account and the label removed at 23:21 UTC, on this same commit, without the Claude app marker. I can't verify more than that; if it was the owner, he can remove the label again.
