@@ -2,6 +2,14 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-31
+- Approved, nothing blocking: PR #65 (#64, phone bottom bar) at d856dbd, PR #66 (#52, Scan save retry) at 38e5f1b, PR #67 (#55, sold prices robustness) at 2c1be88, PR #68 (#59, eBay versions) at 95f3cdf. No `needs-owner` added: no workflow change, and tokens and keys go where they went before.
+- Injected HTML in version names, GitHub errors and `days`: no script ran. Without the escaping, the version note ran it, and so did `days` on `main`.
+- #67 also closes a possible leak: on `main`, a malformed answer repeating the PokeInvest key was printed in the crash message.
+- Not blocking, for Elowyn: after a failed Add, a card removed from the scan list still reaches GitHub with the next save (#66, `assets/scan.js:165`, reproduced); a key refused partway now ends in a green run (#67); the owner's yes on #64 is reported there, I can't verify it.
+- #65, #67 and #68 conflict on the `app.js?v=` line in `index.html`. A commit that resolves it needs a new review.
+- Not checked: a real phone, the real private repo, PokeInvest and eBay.
+
 ## 2026-12-30 (eleventh run)
 - Approved: PR #60 (#58, last eBay solds) at b83b9dc. Nothing blocking.
 - `needs-owner` added: the PokeInvest key is now also used when any single, trainer or sealed product is opened, not only on the Scan tab. #58 asks for it, but I can't verify the owner's words, so he should confirm.
