@@ -2,6 +2,16 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-31 (merge review)
+- Merged PR #70 (dbab4fd, Mega Evolution trainers) and PR #65 (036a517, phone bottom bar) after security approval and my own review. Pages build succeeded. Closed: #69, #64. No open issue or PR has `needs-owner`.
+- Calls on 12-30 prices: no change, sealed or singles.
+- Back to the developer, only for conflicts in the `?v=` lines of `index.html`: #66 (#52), #67 (#55), #68 (#59). All three were approved; only one of #65, #67 and #68, and one of #66 and #70, could merge today. I took the two the owner asked for. #67 and #68 should use the same new `app.js?v=` value and merge in the same run.
+- #66 also gets a small fix: a card removed from the scan list after a failed Add still reaches GitHub with the next save.
+- To open as an issue if nobody has: after a save conflict, a change on the Collection tab can be lost while the add form says "it'll retry" (from PR #66).
+- Watch: `MEGA_FROM` in `scripts/trainers.py` has no end date, so the next era's trainers will count as Mega Evolution until one is added.
+- Not confirmed: a real iPhone (home indicator, notch), card pictures, the live page itself.
+- Next for the developer: #66, #67, #68, then #61, #62, #63, #46, #30. The owner's card show is Saturday 1-2.
+
 ## 2026-12-30 (last eBay solds live, in chat)
 - PR #60 merged by me on the owner's direct yes, after security approval and his own approval on the PR: the merge review can't merge a change to how a key is used. Pages build succeeded.
 - He uses the app at card shows to show people the last 3 to 5 eBay solds with links. Next show: Saturday 1-2. Waiting for his test on real cards, reverse holos above all.
