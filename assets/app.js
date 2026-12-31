@@ -380,18 +380,21 @@
   const holdRow = (r) => `<li><button class="chg" data-open="${esc(r.id)}">${thumb(r)}<span class="chg-name">${esc(r.name)}<small>${esc(r.set.name)} · ${esc(E.SIGNALS[r.signal].label)}</small></span><span class="chg-val">${fmt$(r.price)}<small>30d ${pct(r.stats.ch30)}</small></span></button></li>`;
 
   /** What the daily research check wrote (data/reviews.json): the latest run, plus anything since your last visit.
-   *  Like sinceLastVisit(), the comparison stays put until a newer run, and a first visit marks nothing. */
+   *  Like sinceLastVisit(), the comparison stays put until a newer run, and a first visit marks nothing.
+   *  Only that comparison is kept: the rows are read each time, so a settings change shows in the calls. */
   function freshResearch() {
-    if (state.research) return state.research;
     const day = (v) => String(v || "").slice(0, 10), stamp = (v) => typeof v === "string" && /^\d{4}-\d\d-\d\dT/.test(v);
     const rows = [];
     for (const [group, byId] of [["products", state.byId], ["singles", state.sById]])
       for (const [id, v] of Object.entries(state.reviews?.[group] || {})) { const r = byId.get(id); if (r && stamp(v?.reviewedAt)) rows.push({ r, v }); }
-    if (!rows.length) return (state.research = { list: [] });
+    if (!rows.length) return { list: [] };
     const newest = rows.reduce((m, x) => (x.v.reviewedAt > m ? x.v.reviewedAt : m), "");
-    const saved = store.get(LS.research, null), last = stamp(saved?.now) ? saved.now : null;
-    const before = !last ? null : last === newest ? (stamp(saved.before) ? saved.before : null) : last;
-    store.set(LS.research, { now: newest, before });
+    if (!state.researchSeen) {
+      const saved = store.get(LS.research, null), last = stamp(saved?.now) ? saved.now : null;
+      state.researchSeen = { before: !last ? null : last === newest ? (stamp(saved.before) ? saved.before : null) : last };
+      store.set(LS.research, { now: newest, before: state.researchSeen.before });
+    }
+    const before = state.researchSeen.before;
     const ran = stamp(state.reviews.ranAt) ? state.reviews.ranAt : newest;
     const run = rows.some((x) => day(x.v.reviewedAt) === day(ran)) ? day(ran) : day(newest);
     const rank = (r) => (["strong_buy", "buy"].includes(r.signal) ? 0 : r.signal === "accumulate" ? 1 : 2);
@@ -399,7 +402,7 @@
       .map((x) => ({ ...x, isNew: !!before && x.v.reviewedAt > before }))
       .sort((a, b) => rank(a.r) - rank(b.r) || b.isNew - a.isNew || b.r.score - a.r.score);
     const days = list.map((x) => day(x.v.reviewedAt)).sort();
-    return (state.research = { list, from: days[0], to: days[days.length - 1], old: Date.now() - Date.parse(ran) > 2 * 864e5 });
+    return { list, from: days[0], to: days[days.length - 1], old: Date.now() - Date.parse(ran) > 2 * 864e5 };
   }
   const shortDay = (d) => new Date(d + "T00:00:00Z").toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" });
   // The call shown is the app's own for today, not the check's verdict: the price may have moved since.
