@@ -146,7 +146,7 @@ Scrydex's API doesn't offer price history for sealed products, but every sealed 
 
 ## Using it
 
-- **Picks** — what's under target today, what's worth buying if you find it cheaper, and what to hold off on. Watched items that hit their target appear first.
+- **Picks** — what's under target today, what's worth buying if you find it cheaper, and what to hold off on. Watched items that hit their target appear first. "Today's research" lists what the latest daily check found, with anything new since your last visit marked.
 - **All products** — sortable, filterable table of everything tracked.
 - **Sets** — every chase set with its chase score, top chase cards and the best sealed call.
 - **My vault** — log what you own and what you paid; star products to watch them. Stored in your browser; use Export backup to move it between devices.

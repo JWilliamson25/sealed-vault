@@ -6,7 +6,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt$ = E.fmt$, fmtPct = E.fmtPct;
-  const LS = { settings: "sv.settings", watch: "sv.watch", hold: "sv.holdings", seen: "sv.seenCalls" };
+  const LS = { settings: "sv.settings", watch: "sv.watch", hold: "sv.holdings", seen: "sv.seenCalls", research: "sv.seenResearch" };
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
@@ -18,7 +18,8 @@
     sFilters: { q: "", band: "sweet", pokemon: "", tier: "", signal: "", sort: "score", lang: "", limit: 48 },
     sChart: "raw",
     watch: new Set(store.get(LS.watch, [])), holdings: store.get(LS.hold, {}),
-    filters: { q: "", type: "", signal: "", pokemon: "", sort: "rank", dir: 1 },
+    filters: { q: "", type: "", signal: "", pokemon: "", sort: "rank", dir: 1, limit: 40 },
+    showAll: new Set(), // Picks lists opened with "Show all": they stay open when a panel closes and Picks is drawn again
     range: "1y",
   };
 
@@ -338,27 +339,85 @@
     const near = watched.filter((r) => r.signal !== "review" && r.target != null && r.price <= r.target * 1.03);
     $("#main").innerHTML = `
       <h1>Today's desk</h1>
-      <p class="lede">Sealed products from sets carried by ${esc(settings().chasePokemon.slice(0, 4).map((c) => c.name).join(", "))} and the rest of your chase list, scored for a 4+ year hold. “Buy under” is the price I'd be happy paying today.</p>
+      <p class="desk-line">${buys.length} at or under target · ${lastCheck ? `last research check ${lastCheck.toLocaleDateString(undefined, { month: "short", day: "numeric" })}` : "no research check yet"}${state.solds ? ` · eBay sold: ${SOLD_BY}` : ""}</p>
+      <details class="how-picks"><summary>How picks work</summary>
+      <p class="small">Sealed products from sets carried by ${esc(settings().chasePokemon.slice(0, 4).map((c) => c.name).join(", "))} and the rest of your chase list, scored for a 4+ year hold. “Buy under” is the price I'd be happy paying today.</p>
       <p class="small muted">Nothing is listed as a buy until it passes three checks: today's prices (no more than 2 days old) with the buy-under capped near its 30-day low; a floor check (no new lows for two weeks); and a research check of recent sold prices and restock/reprint news, done daily by Claude and good for 7 days. ${lastCheck ? `Last research check: ${lastCheck.toLocaleDateString(undefined, { month: "short", day: "numeric" })} — ${Object.keys(state.reviews.products || {}).length} products reviewed${vetoed.length ? `, ${vetoed.length} turned down` : ""}.` : "No research checks have run yet."}</p>
-      ${state.solds ? `<p class="small muted">“eBay sold” is the middle price of recent eBay sales, for comparison only. ${SOLD_BY}.</p>` : ""}
+      ${state.solds ? `<p class="small muted">“eBay sold” is the middle price of recent eBay sales, for comparison only.</p>` : ""}
+      </details>
       <div class="controls"><button class="btn" id="brief">Ask Claude about today's picks</button></div>
       ${changedSection(rows, since)}
+      ${researchSection()}
       ${near.length ? `<section class="section"><div class="section-head"><h2>Your watchlist hit its targets</h2></div><div class="slabs">${near.map(slab).join("")}</div></section>` : ""}
       <section class="section">
         <div class="section-head"><h2>Buy now</h2><span class="muted small">${buys.length} products at or under target</span></div>
         ${buys.length ? `<div class="slabs">${buys.map(slab).join("")}</div>` : `<div class="empty">${noBuys}</div>`}
       </section>
-      ${acc.length ? `<section class="section"><div class="section-head"><h2 id="acc-head" tabindex="-1">Worth buying if you find them cheaper</h2><span class="muted small">Today's price is a little high. Only buy at or under the price shown.</span></div><div class="slabs" id="acc">${acc.map(slab).join("")}</div>${accAll.length > acc.length ? `<p><button class="btn" id="acc-all">Show all ${accAll.length}</button></p>` : ""}</section>` : ""}
+      ${acc.length ? `<section class="section"><div class="section-head"><h2 id="acc-head" tabindex="-1">Worth buying if you find them cheaper</h2><span class="muted small">Today's price is a little high. Only buy at or under the price shown.</span></div><div class="slabs" id="acc">${(state.showAll.has("acc") ? accAll : acc).map(slab).join("")}</div>${accAll.length > acc.length && !state.showAll.has("acc") ? `<p><button class="btn" id="acc-all">Show all ${accAll.length}</button></p>` : ""}</section>` : ""}
       ${pending.length ? `<section class="section"><div class="section-head"><h2>Waiting on the research check</h2></div>${pendingBuys.length ? `<div class="slabs">${pendingBuys.slice(0, 6).map(slab).join("")}</div>` : ""}<p class="small muted"><a href="#products" id="to-review">${pending.length} product${pending.length === 1 ? "" : "s"} in review</a>: they pass the price rules, but aren't a call until recent sales and restock news are checked (up to 40 a day, best first).</p></section>` : ""}
       ${singlesTeaser()}
-      ${hot.length ? `<section class="section"><div class="section-head"><h2>Hold off</h2><span class="muted small">Spiking or still sliding — wait for these to settle</span></div><div class="slabs">${hot.map(slab).join("")}</div></section>` : ""}`;
+      ${hot.length ? `<section class="section"><div class="section-head"><h2>Hold off</h2><span class="muted small">Spiking or still sliding — wait for these to settle</span></div>${rowList("hot", hot, holdRow, 6)}</section>` : ""}`;
     $("#brief").onclick = () => askClaude(deskBrief(buys, acc, hot));
     const review = $("#to-review");
     if (review) review.onclick = () => Object.assign(state.filters, { q: "", type: "", pokemon: "", signal: "review" });
     const jump = $("[data-jump]");
     if (jump) jump.onclick = (e) => { e.preventDefault(); const h = $("#" + jump.dataset.jump); h.scrollIntoView(); h.focus({ preventScroll: true }); };
     const more = $("#acc-all");
-    if (more) more.onclick = () => { $("#acc").innerHTML = accAll.map(slab).join(""); more.parentElement.remove(); };
+    if (more) more.onclick = () => { state.showAll.add("acc"); $("#acc").innerHTML = accAll.map(slab).join(""); more.parentElement.remove(); $("#acc").children[acc.length]?.focus(); };
+    wireRowList("hot", hot, holdRow, 6);
+    wireRowList("research", freshResearch().list, researchRow, 5);
+  }
+
+  /* Compact rows with a "Show all" button, for lists that would run on for screens as full cards. */
+  function rowList(key, list, row, n) {
+    const all = state.showAll.has(key) || list.length <= n;
+    return `<div class="chg-box chg-list"><ul id="${key}-rows">${(all ? list : list.slice(0, n)).map(row).join("")}</ul></div>${all ? "" : `<p><button class="btn" id="${key}-all">Show all ${list.length}</button></p>`}`;
+  }
+  function wireRowList(key, list, row, n) {
+    const b = $(`#${key}-all`);
+    if (b) b.onclick = () => { state.showAll.add(key); const ul = $(`#${key}-rows`); ul.innerHTML = list.map(row).join(""); b.parentElement.remove(); ul.children[n]?.querySelector("button").focus(); };
+  }
+  const holdRow = (r) => `<li><button class="chg" data-open="${esc(r.id)}">${thumb(r)}<span class="chg-name">${esc(r.name)}<small>${esc(r.set.name)} · ${esc(E.SIGNALS[r.signal].label)}</small></span><span class="chg-val">${fmt$(r.price)}<small>30d ${pct(r.stats.ch30)}</small></span></button></li>`;
+
+  /** What the daily research check wrote (data/reviews.json): the latest run, plus anything since your last visit.
+   *  Like sinceLastVisit(), the comparison stays put until a newer run, and a first visit marks nothing. */
+  function freshResearch() {
+    if (state.research) return state.research;
+    const day = (v) => String(v || "").slice(0, 10), stamp = (v) => typeof v === "string" && /^\d{4}-\d\d-\d\dT/.test(v);
+    const rows = [];
+    for (const [group, byId] of [["products", state.byId], ["singles", state.sById]])
+      for (const [id, v] of Object.entries(state.reviews?.[group] || {})) { const r = byId.get(id); if (r && stamp(v?.reviewedAt)) rows.push({ r, v }); }
+    if (!rows.length) return (state.research = { list: [] });
+    const newest = rows.reduce((m, x) => (x.v.reviewedAt > m ? x.v.reviewedAt : m), "");
+    const saved = store.get(LS.research, null), last = stamp(saved?.now) ? saved.now : null;
+    const before = !last ? null : last === newest ? (stamp(saved.before) ? saved.before : null) : last;
+    store.set(LS.research, { now: newest, before });
+    const ran = stamp(state.reviews.ranAt) ? state.reviews.ranAt : newest;
+    const run = rows.some((x) => day(x.v.reviewedAt) === day(ran)) ? day(ran) : day(newest);
+    const rank = (r) => (["strong_buy", "buy"].includes(r.signal) ? 0 : r.signal === "accumulate" ? 1 : 2);
+    const list = rows.filter((x) => day(x.v.reviewedAt) === run || (before && x.v.reviewedAt > before))
+      .map((x) => ({ ...x, isNew: !!before && x.v.reviewedAt > before }))
+      .sort((a, b) => rank(a.r) - rank(b.r) || b.isNew - a.isNew || b.r.score - a.r.score);
+    const days = list.map((x) => day(x.v.reviewedAt)).sort();
+    return (state.research = { list, from: days[0], to: days[days.length - 1], old: Date.now() - Date.parse(ran) > 2 * 864e5 });
+  }
+  const shortDay = (d) => new Date(d + "T00:00:00Z").toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" });
+  // The call shown is the app's own for today, not the check's verdict: the price may have moved since.
+  const researchRow = ({ r, v, isNew }) => `<li><button class="chg res" ${openAttr(r)}>${thumb(r)}<span class="chg-name">${isNew ? `<span class="new-tag">New</span> ` : ""}${esc(r.name)}<small>${esc(r.set?.name || r.setName)}</small></span><span class="chg-val">${fmt$(r.price)}</span><span class="res-note">${sigPill(r.signal, r.target)}<span class="res-text">${esc(v.summary)}</span></span></button></li>`;
+  function researchSection() {
+    const x = freshResearch();
+    if (!x.list.length) return "";
+    const singles = x.list.filter((y) => y.r.kind === "single").length, sealed = x.list.length - singles;
+    const n = [sealed ? `${sealed} sealed` : "", singles ? `${singles} single${singles === 1 ? "" : "s"}` : ""].filter(Boolean).join(", ");
+    const when = x.from === x.to ? shortDay(x.to) : `${shortDay(x.from)} to ${shortDay(x.to)}`;
+    return `<section class="section"><div class="section-head"><h2>Today's research</h2><span class="muted small">${x.old ? `No new research since ${shortDay(x.to)} · ${n} checked` : `${when} · ${n} checked`}</span></div>${rowList("research", x.list, researchRow, 5)}</section>`;
+  }
+  /** The latest research note in full, with its sources, for the product and card panels. */
+  function researchCard(r) {
+    const v = r.review;
+    if (!v?.summary) return "";
+    const links = (Array.isArray(v.sources) ? v.sources : []).map((s) => { try { const u = new URL(s); return u.protocol === "https:" ? `<a href="${esc(u.href)}" target="_blank" rel="noopener">${esc(u.hostname.replace(/^www\./, ""))}</a>` : ""; } catch { return ""; } }).filter(Boolean);
+    return `<div class="card"><h3>Latest research <span class="muted small">${esc(String(v.reviewedAt || "").slice(0, 10))}</span></h3><p class="small res-full">${esc(v.summary)}</p>${v.fresh ? "" : `<p class="small muted">This check is over a week old or from a different price, so it doesn't count toward today's call.</p>`}${links.length ? `<p class="small">Sources: ${links.join(" · ")}</p>` : ""}</div>`;
   }
 
   function deskBrief(buys, acc, hot) {
@@ -503,6 +562,7 @@
           <div id="chart"></div>
           <div class="legend" id="slegend"></div>
         </div>
+        ${researchCard(r)}
         <div class="card"><h3>Why</h3><ul class="reasons">${r.reasons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
         <div class="card"><h3>Five-step framework <span class="muted small">— passes ${r.passes} of 5</span></h3>
           <ol class="steps">${Object.entries(S.STEPS).map(([k, label]) => { const v = r.steps[k]; return `<li class="step-${v === true ? "pass" : v === false ? "fail" : "unknown"}"><span aria-hidden="true">${v === true ? "✓" : v === false ? "✗" : "?"}</span> <strong>${esc(label)}</strong> <span class="sr-only">${v === true ? "passes" : v === false ? "fails" : "unknown"}</span></li>`; }).join("")}</ol>
@@ -560,7 +620,7 @@
 
   /* ---------------------------------------------------------- products --- */
   function renderProducts() {
-    const f = state.filters;
+    const f = state.filters; f.limit = 40;
     const types = [...new Set(state.rows.map((r) => r.type))];
     const mons = settings().chasePokemon.map((c) => c.name);
     $("#main").innerHTML = `
@@ -573,7 +633,7 @@
         <select id="fmon" aria-label="Chase Pokémon"><option value="">Any chase Pokémon</option>${mons.map((m) => `<option ${f.pokemon === m ? "selected" : ""}>${esc(m)}</option>`).join("")}</select>
       </div>
       <div id="ptable"></div>`;
-    const upd = () => { f.q = $("#q").value; f.type = $("#ftype").value; f.signal = $("#fsig").value; f.pokemon = $("#fmon").value; drawTable(); };
+    const upd = () => { f.q = $("#q").value; f.type = $("#ftype").value; f.signal = $("#fsig").value; f.pokemon = $("#fmon").value; f.limit = 40; drawTable(); };
     ["#q", "#ftype", "#fsig", "#fmon"].forEach((s) => $(s).addEventListener("input", upd));
     drawTable();
   }
@@ -602,7 +662,7 @@
   }
 
   function drawTable() {
-    const rows = filtered(); const f = state.filters;
+    const all = filtered(), f = state.filters, rows = all.slice(0, f.limit), left = all.length - rows.length;
     const head = COLS.map((c) => `<th class="${c.num ? "num" : ""}" ${f.sort === c.k ? `aria-sort="${f.dir > 0 ? "ascending" : "descending"}"` : ""}><button data-sort="${c.k}">${c.label}</button></th>`).join("");
     const body = rows.map((r) => `<tr data-open="${esc(r.id)}">
         <td><div class="pname">${esc(r.name)}</div><div class="pset">${esc(r.set.name)} · ${esc(E.TYPE_LABEL[r.type])}</div></td>
@@ -614,9 +674,16 @@
         <div style="text-align:right"><strong class="price">${fmt$(r.price)}</strong><div class="small muted">under ${fmt$(r.target)}</div>${((x) => (x ? `<div class="small muted">eBay ${fmt$(x.v)} (${soldDiff(x)})</div>` : ""))(soldOf(r, "ebay"))}</div>
         <div>${sigPill(r.signal, r.target)} ${confPill(r)}</div><div class="small" style="text-align:right">30d ${pct(r.stats.ch30)}</div></div>`).join("");
     $("#ptable").innerHTML = rows.length
-      ? `<div class="table-wrap collapsible"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div><div class="list list-wrap">${list}</div>`
+      ? `<div class="table-wrap collapsible"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div><div class="list list-wrap">${list}</div>
+         <div class="more"><span class="small muted">Showing ${rows.length.toLocaleString()} of ${all.length.toLocaleString()}</span>${left ? `<button class="btn" id="pmore">Show ${Math.min(40, left)} more</button>` : ""}</div>`
       : `<div class="empty">No products match those filters.</div>`;
-    $("#ptable").querySelectorAll("[data-sort]").forEach((b) => b.onclick = () => { const k = b.dataset.sort; if (f.sort === k) f.dir *= -1; else { f.sort = k; f.dir = k === "rank" || k === "name" ? 1 : -1; } drawTable(); });
+    $("#ptable").querySelectorAll("[data-sort]").forEach((b) => b.onclick = () => { const k = b.dataset.sort; if (f.sort === k) f.dir *= -1; else { f.sort = k; f.dir = k === "rank" || k === "name" ? 1 : -1; } f.limit = 40; drawTable(); });
+    const m = $("#pmore");
+    if (m) m.onclick = () => {
+      const from = f.limit; f.limit += 40; drawTable();
+      const next = $("#ptable").querySelectorAll(".list-item")[from]; // the first new row on a phone; the button again on desktop, where rows don't take focus
+      (next?.offsetParent ? next : $("#pmore"))?.focus({ preventScroll: true });
+    };
   }
 
   /* -------------------------------------------------------------- sets --- */
@@ -1094,6 +1161,7 @@
         ${soldCard(r)}
         <div class="card" id="solds"></div>
         ${ebayCard(r)}
+        ${researchCard(r)}
         <div class="card"><h3>Data checks</h3><ul class="checks">${r.checks.map((c) => `<li class="${c.ok ? "ok" : "miss"}"><span aria-hidden="true">${c.ok ? "✓" : "✕"}</span> ${esc(c.label)}</li>`).join("")}</ul>
           ${r.checks.some((c) => !c.ok && (c.k === "retail" || c.k === "release")) ? `<p class="small muted" style="margin:10px 0 0">Know the MSRP or release date? Add it under <code>productOverrides</code> in config.json with id <code>${esc(r.id)}</code>.</p>` : ""}
         </div>
