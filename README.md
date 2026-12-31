@@ -53,6 +53,10 @@ The **Sealed sold prices** workflow runs daily (`scripts/sealed_solds.py`, secre
 
 Each sealed product also has **Buy it on eBay**: links to auctions (ending soonest) and Buy It Now, capped at the buy-under price, and a max-bid helper that takes off shipping and sales tax. They are plain links you open yourself. The app and its jobs never read eBay, because eBay's user agreement bars bots without its permission.
 
+### Last eBay solds, on everything
+
+Cards, trainers, sealed products and anything on the Scan list show their five newest eBay sales, raw or by grade, each linked to its listing, plus links to all solds, auctions and Buy It Now on eBay. **Scan or look up** also searches any card or sealed product by name. The sales come from PokeInvest with the key saved on that device, one call for each product and grade, and are not saved.
+
 ## Scan
 
 The **Scan** tab is a full-screen camera. Hold a card or slab in the frame (or tap), and it joins a list with its prices and a running total. Nothing goes into your collection until you tap **Add to collection**.

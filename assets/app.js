@@ -121,7 +121,7 @@
   }
   const trainerCtx = () => ({ esc, budget: settings().singles });
   function renderView(view) {
-    const views = { picks: renderPicks, singles: renderSingles, scan: () => window.Scan.render($("#main"), { esc, toast, colCtx }), trainers: () => window.Trainers.render($("#main"), trainerCtx()), gaps: () => window.Gaps.render($("#main"), { esc, config: state.config }), products: renderProducts, sets: () => (window.SetValues ? window.SetValues.render($("#main"), { esc, config: state.config, budget: settings().singles, askClaude, sealed: state.rows, sigPill, fallback: renderSets }) : renderSets()), value: () => window.SealedValue.render($("#main"), { esc, askClaude, sealed: state.rows, sigPill }), portfolio: renderPortfolio, collection: renderCollection, settings: renderSettings, about: renderAbout };
+    const views = { picks: renderPicks, singles: renderSingles, scan: () => window.Scan.render($("#main"), { esc, toast, colCtx, sealedWords: (x) => ebayWords({ name: x.name, set: { name: x.set || "" } }) }), trainers: () => window.Trainers.render($("#main"), trainerCtx()), gaps: () => window.Gaps.render($("#main"), { esc, config: state.config }), products: renderProducts, sets: () => (window.SetValues ? window.SetValues.render($("#main"), { esc, config: state.config, budget: settings().singles, askClaude, sealed: state.rows, sigPill, fallback: renderSets }) : renderSets()), value: () => window.SealedValue.render($("#main"), { esc, askClaude, sealed: state.rows, sigPill }), portfolio: renderPortfolio, collection: renderCollection, settings: renderSettings, about: renderAbout };
     const fn = views[view] || renderPicks;
     $("#main").dataset.view = view;
     document.querySelectorAll(".tabs a").forEach((a) => { if (a.dataset.view === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
@@ -462,6 +462,7 @@
           <p class="small" style="margin:6px 0 0">${confPill(r)}</p></div>
           <div class="detail-art">${cardImg(r, true)}</div>
         </div>
+        <div class="card" id="solds"></div>
         <div class="card">
           <div class="section-head" style="margin:0 0 8px"><h3 style="margin:0">Price history</h3>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -523,6 +524,7 @@
     $("#addcol").onclick = () => openCollectionAdd({ pick: { lang: r.lang === "ja" ? "ja" : "en", id: r.id } });
     panel.querySelectorAll("[data-rmlot]").forEach((x) => x.onclick = () => { state.holdings[r.id].splice(+x.dataset.rmlot, 1); if (!state.holdings[r.id].length) delete state.holdings[r.id]; store.set(LS.hold, state.holdings); openSingle(r.id); });
     $("#ask").onclick = () => askClaude(S.claudePrompt(r, state.singles.priceDate, b));
+    window.Solds.mount($("#solds"), { id: r.id, name: r.name, number: r.number, set: r.setName, lang: r.lang, reverse: /reverse/i.test(r.sub || ""), cap: ["strong_buy", "buy", "accumulate"].includes(r.signal) ? r.target : null });
   }
 
   /* ---------------------------------------------------------- products --- */
@@ -1059,6 +1061,7 @@
           <div class="legend"><span>Market price</span><span class="l-target">Buy under</span>${r.retail ? '<span class="l-retail">Retail</span>' : ""}</div>
         </div>
         ${soldCard(r)}
+        <div class="card" id="solds"></div>
         ${ebayCard(r)}
         <div class="card"><h3>Data checks</h3><ul class="checks">${r.checks.map((c) => `<li class="${c.ok ? "ok" : "miss"}"><span aria-hidden="true">${c.ok ? "✓" : "✕"}</span> ${esc(c.label)}</li>`).join("")}</ul>
           ${r.checks.some((c) => !c.ok && (c.k === "retail" || c.k === "release")) ? `<p class="small muted" style="margin:10px 0 0">Know the MSRP or release date? Add it under <code>productOverrides</code> in config.json with id <code>${esc(r.id)}</code>.</p>` : ""}
@@ -1104,6 +1107,7 @@
     panel.querySelectorAll("[data-rmlot]").forEach((b) => b.onclick = () => { state.holdings[r.id].splice(+b.dataset.rmlot, 1); if (!state.holdings[r.id].length) delete state.holdings[r.id]; store.set(LS.hold, state.holdings); openDetail(r.id); });
     $("#ask").onclick = () => askClaude(E.claudePrompt(r, state.meta));
     wireBid(r);
+    window.Solds.mount($("#solds"), { id: r.id, name: r.name, set: r.set.name, sealed: true, words: ebayWords(r), buy: false });
 
   }
 

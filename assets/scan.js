@@ -89,7 +89,7 @@
     const s = Object.entries(it.prices), reg = s.filter(([n]) => !/reverse|1st edition/i.test(n));
     return (reg.length ? reg : s).sort((a, b) => b[1] - a[1])[0]?.[0] || "";
   }
-  function setCard(r, it) { Object.assign(r, { id: it.id, lang: it.lang, sub: defaultSub(it), name: it.name, set: it.set, number: it.number || "", state: "ok" }); }
+  function setCard(r, it) { Object.assign(r, { id: it.id, lang: it.lang, sub: defaultSub(it), name: it.name, set: it.set, number: it.number || "", state: "ok", sealed: it.kind === "p", soldId: undefined }); }
 
   const market = (r) => { const it = catCard(r); return num(it ? it.prices[r.sub] ?? it.best : null) || num(r.quick); };
   /** {v, est, n} for one condition or grade; null when nothing is known. */
@@ -106,7 +106,7 @@
   }
 
   async function loadPrices(r, id) {
-    if (!useApi()) return;
+    if (!useApi() || r.sealed) return; // sealed has no conditions or grades: its solds load when it's opened
     r.loading = true; draw();
     try {
       const px = await getPrices(id);
@@ -181,8 +181,8 @@
     if (!saved.length) { ctx.toast("Couldn't load the card list. Try again in a moment."); return; }
     const recs = saved.map((r) => {
       const it = catCard(r), graded = !CONDS.some(([k]) => k === r.as);
-      return { uid: C.uid(), id: it.id, lang: it.lang, kind: "single", groupId: it.gid, name: it.name, number: it.number || "", set: it.set, sub: r.sub || null, qty: 1, cost: null,
-        grade: graded ? r.as : null, gradedValue: null, condition: graded ? null : r.as, added: C.today(), note: "" };
+      return { uid: C.uid(), id: it.id, lang: it.lang, kind: r.sealed ? "sealed" : "single", groupId: it.gid, name: it.name, number: it.number || "", set: it.set, sub: r.sub || null, qty: 1, cost: null,
+        grade: graded ? r.as : null, gradedValue: null, condition: graded || r.sealed ? null : r.as, added: C.today(), note: "" };
     });
     const ok = await C.mutate((col) => { for (const x of recs) if (!col.items.some((i) => i.uid === x.uid)) col.items.push(x); }, `Add ${recs.length} scanned card${recs.length === 1 ? "" : "s"}`);
     saved.forEach((r) => (r.added = true)); save(); draw();
@@ -201,8 +201,11 @@
       : `<p class="small muted">${r.loading ? "Loading sold prices…" : key() ? "Sold prices didn't load." : "Graded prices need a free PokeInvest key. Tap the gear to add one."}</p>${key() && !r.loading ? `<button class="btn small" data-act="retry">Try again</button>` : ""}`;
     const choices = [...CONDS.map(([k]) => k), ...new Set([...(r.slab ? [r.slab] : []), ...Object.keys(r.px?.graded || {}).filter((g) => /^(PSA|TAG|CGC|BGS) /.test(g))])];
     const alts = [...(r.piAlts || []).map((a, i) => ({ t: `${a.name} · ${a.set}`, d: `p${i}` })), ...(r.alts || []).map((a, i) => { const c = C.S.catalog[a.lang]?.byId.get(a.id); return c && c.id !== r.id ? { t: `${c.name} · ${c.set}${c.number ? ` · ${c.number}` : ""}`, d: `c${i}` } : null; }).filter(Boolean)];
+    if (r.sealed) return `<div class="sc-detail"><div class="sc-solds" data-solds></div>
+      <div class="sc-row-actions"><button class="btn small" data-act="again">Add another copy</button><button class="btn small" data-act="drop">Remove</button></div></div>`;
     return `<div class="sc-detail">
-      <div class="sc-picks">
+      <div class="sc-solds" data-solds></div>
+      <div class="sc-picks" style="margin-top:14px">
         <label>Count it as <select data-act="as">${choices.map((c) => `<option value="${esc(c)}" ${c === r.as ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
         ${subs.length > 1 ? `<label>Printing <select data-act="sub">${subs.map(([s]) => `<option ${s === r.sub ? "selected" : ""}>${esc(s)}</option>`).join("")}</select></label>` : ""}
       </div>
@@ -220,7 +223,7 @@
     return `<li class="sc-item${open === r.k ? " on" : ""}" data-k="${esc(r.k)}">
       <button class="sc-row" aria-expanded="${open === r.k}" ${r.state === "busy" ? "disabled" : ""}>${pic ? `<img src="${esc(pic)}" alt="">` : "<span></span>"}
         <span class="sc-name"><b>${esc(r.name || (r.state === "fail" ? "Not recognised" : "Scanning…"))}</b><small>${sub}</small>${r.state === "ok" && !r.sure ? `<small class="sc-check">Check this one</small>` : ""}${r.added ? `<small class="sc-added">In your collection</small>` : ""}</span>
-        <span class="sc-val">${v ? `${v.est ? "~" : ""}${fmt(v.v)}` : r.state === "busy" || r.loading ? "…" : "—"}<small>${r.state === "ok" ? esc(r.as) : ""}</small></span></button>
+        <span class="sc-val">${v ? `${v.est ? "~" : ""}${fmt(v.v)}` : r.state === "busy" || r.loading ? "…" : "—"}<small>${r.state === "ok" ? (r.sealed ? "Sealed" : esc(r.as)) : ""}</small></span></button>
       ${open === r.k && r.state !== "busy" ? (r.state === "ok" ? detail(r) : `<div class="sc-detail"><button class="btn small" data-act="drop">Remove</button></div>`) : ""}</li>`;
   }
   function draw() {
@@ -229,6 +232,8 @@
     const top = el.scrollTop;
     el.innerHTML = rows.map(rowHtml).join("") || `<li class="sc-empty">Your scans collect here with their prices. Nothing is saved to your collection until you tap Add.</li>`;
     el.scrollTop = top;
+    const o = rows.find((r) => r.k === open && r.state === "ok");
+    if (o) global.Solds.mount(el.querySelector("[data-solds]"), { id: o.soldId === undefined ? o.id || o.pi : o.soldId, name: o.name, number: o.number, set: o.set, lang: o.lang, sealed: o.sealed, words: o.sealed ? ctx.sealedWords(o) : "", grade: CONDS.some(([k]) => k === o.as) ? "RAW" : o.as });
     $("#sc-total").innerHTML = `<b>${fmt(vals.reduce((a, v) => a + v.v, 0))}</b> <span>${ok.length} card${ok.length === 1 ? "" : "s"}${blank ? ` · ${blank} with no price` : ""}</span>`;
     $("#sc-bar").hidden = !rows.length;
     $("#sc-add").disabled = saving || !ok.some((r) => r.id && !r.added); $("#sc-add").textContent = saving ? "Saving…" : "Add to collection";
@@ -255,6 +260,7 @@
       // Sold prices belong to one printing. Fetch the other one's if PokeInvest lists it, else show none.
       const want = e.target.value, rev = /reverse/i.test(want), was = r.px; r.sub = want; r.added = false; r.px = null;
       const o = want === defaultSub(catCard(r)) ? { id: r.id } : was?.other.find((x) => /reverse/i.test(x.name) === rev && x.id);
+      r.soldId = o?.id || null;
       if (o?.id) loadPrices(r, o.id);
     }
     save(); draw();
@@ -277,15 +283,15 @@
   async function searchBox() {
     const box = $("#sc-panel"); if (!box.hidden && box.dataset.kind === "find") { box.hidden = true; return; }
     box.dataset.kind = "find"; box.hidden = false;
-    box.innerHTML = `<label class="field">Find a card by name, number or set<input type="search" id="sc-q" autocomplete="off" placeholder="gengar tg06"></label><div id="sc-found"></div>`;
+    box.innerHTML = `<label class="field">Find any card or sealed product<input type="search" id="sc-q" autocomplete="off" placeholder="gengar tg06"></label><div id="sc-found"></div>`;
     $("#sc-q").focus();
     await Promise.all([C.loadCatalog("en"), C.loadCatalog("ja")]);
     if (!$("#sc-q")) return;
     $("#sc-q").oninput = () => {
-      const res = C.search($("#sc-q").value, { kind: "single", limit: 12 });
+      const res = C.search($("#sc-q").value, { limit: 20 });
       $("#sc-found").innerHTML = res.map((it, i) => `<button class="sc-alt" data-i="${i}">${esc(it.name)} · ${esc(it.set)}${it.number ? ` · ${esc(it.number)}` : ""} · ${fmt(it.best)}</button>`).join("");
       $("#sc-found").querySelectorAll("[data-i]").forEach((b) => b.onclick = () => {
-        const r = { k: C.uid(), as: "NM", sure: true, at: C.today() }; setCard(r, res[b.dataset.i]); rows.unshift(r); box.hidden = true; save(); draw(); loadPrices(r, r.id);
+        const r = { k: C.uid(), as: "NM", sure: true, at: C.today() }; setCard(r, res[b.dataset.i]); rows.unshift(r); open = r.k; box.hidden = true; save(); draw(); loadPrices(r, r.id);
       });
     };
   }
@@ -409,5 +415,5 @@
       torch: caps.torch ? async () => { lit = !lit; try { await track.applyConstraints({ advanced: [{ torch: lit }] }); } catch { lit = false; } return lit; } : null };
   }
 
-  global.Scan = { render };
+  global.Scan = { render, api, hasKey: () => !!key() };
 })(window);
