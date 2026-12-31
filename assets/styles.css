@@ -746,3 +746,4 @@ tbody tr:hover { background: color-mix(in srgb, var(--slab) 6%, var(--surface));
 /* A long word or command in one card must not push the whole panel past the edge of a phone. */
 .sheet-body { grid-template-columns: minmax(0, 1fr); } .sheet-body .card { min-width: 0; overflow-wrap: anywhere; }
 .sheet-body code { white-space: normal; overflow-wrap: anywhere; } .sheet-body .pillars { table-layout: fixed; } .sheet-body .pillars td.num { width: 3.2em; }
+.sheet-panel { overflow-x: hidden; }
