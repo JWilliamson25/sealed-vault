@@ -74,7 +74,7 @@
     try {
       const { json, sha } = await readFile("collection.json");
       S.col = json || { version: 1, items: [] };
-      S.sha = sha;
+      S.sha = sha; seen();
       ls.set(LSK.cache, { col: S.col, sha: S.sha, at: Date.now() });
       S.status = "ok"; S.error = null;
       readFile("price_history.json").then(({ json: h }) => { S.history = h; global.dispatchEvent(new Event("collection:history")); }).catch(() => {});
@@ -87,7 +87,23 @@
     }
   }
 
-  /** Apply a change and save it. On a conflict (changed on another device), reload and re-apply once. */
+  /** Which items GitHub is known to hold, as of the last load or save that worked. */
+  let onGitHub = new Set();
+  const seen = () => { onGitHub = new Set((S.col?.items || []).map((i) => i.uid)); };
+  /** Take items whose save failed out of this device's copy, so a later save doesn't add them after all.
+   *  Anything GitHub is known to hold stays. If a save landed but its answer was lost, the next save meets a
+   *  conflict and loads GitHub's copy, item included. Returns the uids that stayed. */
+  function forgetUnsaved(uids) {
+    const out = new Set(uids.filter((u) => !onGitHub.has(u)));
+    const strip = (col) => { if (col?.items) col.items = col.items.filter((i) => !out.has(i.uid)); };
+    const cached = ls.get(LSK.cache, null);
+    strip(S.col);
+    if (cached?.col) { strip(cached.col); ls.set(LSK.cache, cached); }
+    return uids.filter((u) => !out.has(u));
+  }
+
+  /** Apply a change and save it. On a conflict (changed on another device), reload and re-apply once.
+   *  Never throws: false means it isn't on GitHub, and S.error says why. */
   async function mutate(fn, message) {
     if (!S.col) S.col = { version: 1, items: [] };
     fn(S.col);
@@ -96,12 +112,19 @@
       try {
         S.col.updated = new Date().toISOString();
         S.sha = await writeFile("collection.json", S.col, S.sha, message);
+        seen();
         ls.set(LSK.cache, { col: S.col, sha: S.sha, at: Date.now() });
+        S.error = null;
         return true;
       } catch (e) {
         if ((e.status === 409 || e.status === 422) && attempt === 0) {
-          const { json, sha } = await readFile("collection.json");
-          S.col = json || { version: 1, items: [] }; S.sha = sha; fn(S.col); continue;
+          try {
+            const { json, sha } = await readFile("collection.json");
+            S.col = json || { version: 1, items: [] }; S.sha = sha; seen(); fn(S.col); continue;
+          } catch (x) {
+            S.error = `Your last change isn't on GitHub: the collection was changed somewhere else and couldn't be loaded again (${x.message}). Reload the page and check it.`;
+            return false;
+          }
         }
         S.error = "Saved on this device, but not to GitHub yet (" + e.message + "). It'll retry on your next change.";
         return false;
@@ -473,5 +496,5 @@
   }
 
   global.Collection = { conf, setConf: (c) => ls.set(LSK.conf, c), clearConf: () => { localStorage.removeItem(LSK.conf); localStorage.removeItem(LSK.cache); S.col = null; S.sha = null; },
-    S, DEFAULT_REPO, IMG, CONDITIONS, gradedSales, condOf, condMult, loadCollection, mutate, loadCatalog, search, itemValue, costBasis, totals, valueSeries, scan, uid, today, numKey, catItem, readFile };
+    S, DEFAULT_REPO, IMG, CONDITIONS, gradedSales, condOf, condMult, loadCollection, mutate, forgetUnsaved, loadCatalog, search, itemValue, costBasis, totals, valueSeries, scan, uid, today, numKey, catItem, readFile };
 })(window);

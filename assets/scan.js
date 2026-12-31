@@ -162,8 +162,17 @@
     if (r.id && useApi()) await loadPrices(r, r.id);
     else if (got) await loadPrices(r, r.pi);
   }
-  function drop(r) { rows = rows.filter((x) => x !== r); if (r.photo) URL.revokeObjectURL(r.photo); if (open === r.k) open = null; save(); draw(); }
+  function drop(r) { rows = rows.filter((x) => x !== r); if (r.photo) URL.revokeObjectURL(r.photo); if (open === r.k) open = null; save(); draw(); if (!saving) forget([r]); }
+  /** A scan taken off the list after a failed save must not reach the collection with a later one. */
+  function forget(gone) {
+    const ids = gone.filter((r) => r.uid && !r.added).map((r) => r.uid);
+    if (!ids.length) return;
+    const one = ids.length === 1, kept = C.forgetUnsaved(ids).length;
+    ctx.toast(kept ? `${kept === 1 ? "One card is" : `${kept} cards are`} already in your collection. Remove ${kept === 1 ? "it" : "them"} on the Collection tab.`
+      : `Removed, and ${one ? "it won't" : "they won't"} be added later. If GitHub already had ${one ? "it, it stays" : "them, they stay"} on the Collection tab.`);
+  }
 
+  const NOT_SAVED = "Not saved to GitHub yet. Tap Add again in a moment; nothing is added twice.";
   /** One save at a time: the list redraws while a save runs, and a second tap would add the same cards again. */
   async function addToCollection() {
     if (saving) return;
@@ -171,7 +180,7 @@
     if (!list.length) { ctx.toast("Nothing new to add."); return; }
     if (!C.conf()) { ctx.toast("Set up your collection first, on the Collection tab."); return; }
     saving = true; draw();
-    try { await saveCards(list); } finally { saving = false; draw(); }
+    try { await saveCards(list); } catch { ctx.toast(NOT_SAVED); } finally { saving = false; draw(); }
   }
   async function saveCards(list) {
     // Settled one by one: a card list that won't load must not cut the wait for the collection short.
@@ -179,14 +188,23 @@
     if (!C.S.col) { ctx.toast(C.S.error || "Couldn't load your collection."); return; }
     const saved = list.filter(catCard); // a card that has left the catalog can't be saved, so it isn't marked as added
     if (!saved.length) { ctx.toast("Couldn't load the card list. Try again in a moment."); return; }
+    // The id stays with the scan until a save works, so a second try finds the first one's copy.
+    saved.forEach((r) => (r.uid ||= C.uid())); save();
     const recs = saved.map((r) => {
       const it = catCard(r), graded = !CONDS.some(([k]) => k === r.as);
-      return { uid: C.uid(), id: it.id, lang: it.lang, kind: r.sealed ? "sealed" : "single", groupId: it.gid, name: it.name, number: it.number || "", set: it.set, sub: r.sub || null, qty: 1, cost: null,
+      return { uid: r.uid, id: it.id, lang: it.lang, kind: r.sealed ? "sealed" : "single", groupId: it.gid, name: it.name, number: it.number || "", set: it.set, sub: r.sub || null, qty: 1, cost: null,
         grade: graded ? r.as : null, gradedValue: null, condition: graded || r.sealed ? null : r.as, added: C.today(), note: "" };
     });
-    const ok = await C.mutate((col) => { for (const x of recs) if (!col.items.some((i) => i.uid === x.uid)) col.items.push(x); }, `Add ${recs.length} scanned card${recs.length === 1 ? "" : "s"}`);
-    saved.forEach((r) => (r.added = true)); save(); draw();
-    ctx.toast(`${ok ? `Added ${recs.length} card${recs.length === 1 ? "" : "s"}.` : "Saved on this device; it'll reach GitHub on your next change."} Add what you paid on the Collection tab.`);
+    const ok = await C.mutate((col) => {
+      for (const x of recs) {
+        const had = col.items.find((i) => i.uid === x.uid);
+        if (!had) col.items.push(x);
+        else { const { qty, cost, gradedValue, added, note, ...card } = x; Object.assign(had, card); } // changed on the list since the first try
+      }
+    }, `Add ${recs.length} scanned card${recs.length === 1 ? "" : "s"}`);
+    if (!ok) { ctx.toast(NOT_SAVED); forget(saved.filter((r) => !rows.includes(r))); return; } // taken off the list during the save
+    saved.forEach((r) => { r.added = true; delete r.uid; }); save(); draw();
+    ctx.toast(`Added ${recs.length} card${recs.length === 1 ? "" : "s"}. Add what you paid on the Collection tab.`);
   }
 
   /* ---------------------------------------------------------------- view --- */
@@ -250,7 +268,7 @@
       if (alt.dataset.alt[0] === "p") { const a = r.piAlts[i]; Object.assign(r, { id: null, number: "", sub: "", pi: a.pi, name: a.name, set: a.set, quick: a.quick }); save(); draw(); loadPrices(r, a.pi); }
       else { const a = r.alts[i], it = C.S.catalog[a.lang]?.byId.get(a.id); if (!it) return; r.quick = null; setCard(r, it); save(); draw(); loadPrices(r, it.id); }
     } else if (act === "drop") drop(r);
-    else if (act === "again") { rows.splice(rows.indexOf(r), 0, { ...r, k: C.uid(), photo: undefined, added: false, t: 0 }); save(); draw(); }
+    else if (act === "again") { rows.splice(rows.indexOf(r), 0, { ...r, k: C.uid(), photo: undefined, added: false, uid: undefined, t: 0 }); save(); draw(); }
     else if (act === "retry") { apiOff = false; apiNote = ""; loadPrices(r, r.pi || r.id); }
   }
   function onListChange(e) {
@@ -316,7 +334,7 @@
     const status = (t, s) => { const x = $("#sc-status"), f = $("#sc-frame"); if (x && x.textContent !== t) x.textContent = t; if (f && s) f.dataset.state = s; };
     $("#sc-close").onclick = () => { if (cam) { cam.stop(); cam = null; } location.hash = "#picks"; };
     $("#sc-gear").onclick = settings; $("#sc-find").onclick = searchBox; $("#sc-add").onclick = addToCollection;
-    $("#sc-clear").onclick = () => { if (!confirm("Clear this list? Cards already in your collection stay there.")) return; rows.forEach((r) => r.photo && URL.revokeObjectURL(r.photo)); rows = []; open = null; save(); draw(); };
+    $("#sc-clear").onclick = () => { if (!confirm("Clear this list? Cards already in your collection stay there.")) return; rows.forEach((r) => r.photo && URL.revokeObjectURL(r.photo)); const gone = rows; rows = []; open = null; save(); draw(); if (!saving) forget(gone); };
     $("#sc-list").onclick = onListClick; $("#sc-list").onchange = onListChange;
     $("#sc-auto").onclick = (e) => { const on = !ls.get(K.auto, true); ls.set(K.auto, on); e.currentTarget.setAttribute("aria-pressed", on); if (cam) cam.auto(on); };
     $("#sc-file input").onchange = async (e) => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; let b; try { b = await shrink(f); } catch { ctx.toast("Couldn't read that photo. Try another, or search."); return; } addScan(b, false); };
