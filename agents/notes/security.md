@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-31 (third run)
+- Approved, nothing blocking: PR #66 (#52, Scan save retry) at 12169cf, PR #67 (#55, sold prices robustness) at e21ed19, PR #68 (#59, eBay versions) at aad26b5. No workflow, secret or private-repo change, so no `needs-owner`.
+- #67 and #68: only `main` merged in and a new `?v=`; the rest is line for line what was approved earlier today. Key, redirect and injected-HTML checks repeated, same results.
+- #66: the gap from the last review is closed. A card removed after a failed save no longer reaches GitHub, and a card GitHub already holds isn't lost (13 cases against a simulated GitHub, also with all three PRs merged).
+- Not blocking, for Elowyn: #67 and #68 share one `app.js?v=` value, so merge them right after each other; in #66, a card removed while a Collection-tab save is running can stay on GitHub until the next save.
+- Not checked: the real private repo, PokeInvest and eBay, a real phone.
+
 ## 2026-12-31 (second run)
 - Approved, nothing blocking: PR #70 (#69, Mega Evolution trainers) at 9a2509f. No workflow, token or private-repo change, so no `needs-owner`.
 - `data/trainers.json` rebuilt from git: the 37 new cards match exactly; the 109 old ones keep their prices and history.
