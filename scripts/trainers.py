@@ -7,6 +7,7 @@ the singles or sealed scoring, and there are no buy calls: the Trainers tab only
 A card counts when its name is on config.json's `trainers` list and it is a full art: marked "(Full Art)" or
 "(Secret)", numbered past the set (269/193), the last card of a set before 2020, or in a Trainer Gallery,
 Galarian Gallery or Shiny Vault. Promos, league, staff and other event prints are left out (#30 covers those).
+Mega Evolution cards are tracked at any price; older ones only inside the singles price band.
 Prices are TCGplayer market prices, or the listing midpoint when a card has no recent sale, as in the Singles tab.
 
   python scripts/trainers.py --backfill   # one-time: rebuild from the catalog's git history (needs a full clone)
@@ -28,6 +29,7 @@ from common import (  # noqa: E402
 
 OUT = DATA / "trainers.json"
 GROUP_EXCLUDE = re.compile(r"promo|league|championship|professor program|exclusive|pop series|world|trainer kit|jumbo|miscellaneous", re.I)
+MEGA_FROM = "2025-09-26"  # first Mega Evolution set
 MARKED = re.compile(r"full art\)|\(secret\)", re.I)
 
 
@@ -63,6 +65,11 @@ def kind(name: str, number: str | None, rarity: str | None) -> str:
     return "Full art"
 
 
+def era(release: str | None) -> str:
+    """card_era(), with the Mega Evolution sets split from Scarlet & Violet. Only this tab splits them."""
+    return "mega" if (release or "") >= MEGA_FROM else card_era(release)
+
+
 def names(cfg: dict) -> dict[str, str]:
     t = cfg.get("trainers") or {}
     return {n: who for who in ("women", "men", "other") for n in t.get(who) or []}
@@ -84,7 +91,8 @@ def pick(rows: list[dict], who: dict[str, str]) -> list[dict]:
 
 
 def build(picked: list[dict], old: dict, price_date: str, cfg: dict) -> dict:
-    """Today's list and history. Cards enter inside the singles price band and stay while they are near it."""
+    """Today's list and history. Cards enter inside the singles price band and stay while they are near it.
+    Mega Evolution cards are all kept, whatever the price (owner's ask, 2026-12-31)."""
     sc = cfg.get("singles") or {}
     lo, hi = sc.get("trackMin", 20), sc.get("trackMax", 450)
     was = {c["id"] for c in old.get("cards", [])}
@@ -93,10 +101,10 @@ def build(picked: list[dict], old: dict, price_date: str, cfg: dict) -> dict:
     cards, keep = [], set()
     for r in picked:
         p = r["price"]
-        if not (lo <= p <= hi or (r["id"] in was and lo * 0.5 <= p <= hi * 2)):
+        if era(r.get("release")) != "mega" and not (lo <= p <= hi or (r["id"] in was and lo * 0.5 <= p <= hi * 2)):
             continue
         cards.append({"id": r["id"], "name": r["name"], "card": r["card"], "who": r["who"], "number": r.get("number"),
-                      "setName": r.get("setName"), "group": r.get("group"), "release": r.get("release"), "era": card_era(r.get("release")),
+                      "setName": r.get("setName"), "group": r.get("group"), "release": r.get("release"), "era": era(r.get("release")),
                       "kind": kind(r["name"], r.get("number"), r.get("rarity")), "price": p, "low": r.get("low"),
                       "img": r.get("img"), "url": r.get("url")})
         put_point(hist, str(r["id"]), today, p)

@@ -720,8 +720,30 @@ tbody tr:hover { background: color-mix(in srgb, var(--slab) 6%, var(--surface));
 .sc-alt { display: block; width: 100%; padding: 10px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; font-size: .875rem; text-align: left; cursor: pointer; }
 .sc-detail summary { margin-top: 12px; font-weight: 700; font-size: .875rem; cursor: pointer; }
 .sc-row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 6px; }
-.scan-fab { display: none; }
-@media (max-width: 760px) { .scan-fab { display: inline-flex; align-items: center; position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 20; padding: 13px 22px; border-radius: 999px; background: linear-gradient(135deg, var(--slab), var(--brand-2)); color: #fff; font-weight: 800; text-decoration: none; box-shadow: 0 8px 20px -6px rgba(29,24,56,.6); } main { padding-bottom: 84px; } }
+/* ---- phone: bottom bar and its "More" sheet (desktop keeps the top tabs) ---- */
+.dock { display: none; }
+.dock-sheet { width: 100%; max-width: 100%; margin: auto 0 0; padding: 0 0 calc(16px + env(safe-area-inset-bottom)); border: 0; border-radius: 22px 22px 0 0; background: var(--bg); color: var(--ink); }
+.dock-sheet::backdrop { background: rgba(20, 10, 50, .5); }
+.dock-sheet-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 10px; }
+.dock-sheet-head h2 { margin: 0; }
+.dock-sheet-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 16px; }
+.dock-sheet-links a { display: flex; align-items: center; min-height: 52px; padding: 8px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font-weight: 700; text-decoration: none; }
+.dock-sheet-links a[aria-current] { border-color: var(--slab); color: var(--slab); }
+@media (max-width: 760px) {
+  .tabs { display: none; }
+  .top-inner { padding-bottom: 12px; }
+  main { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .dock { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -8px 20px -14px rgba(29, 24, 56, .5); }
+  .dock a, .dock button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 50px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--ink-2); font: inherit; font-size: .75rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .dock svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .dock [aria-current] { color: var(--slab); background: var(--surface-2); }
+  .dock .dock-scan { background: linear-gradient(135deg, #5b3fd6, #c02468); color: #fff; }
+  body:has(.sheet[aria-hidden="false"]) .dock, body:has(.sc) .dock { display: none; }
+}
+/* the page now reaches the screen edges (viewport-fit=cover), so keep clear of the notch when a phone is sideways */
+body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+.sheet-panel, .sc { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 @media (min-width: 900px) { .sc { flex-direction: row; } .sc-cam { flex: 1 1 60%; } .sc-under, .sc-under:has(.sc-item.on), .sc-under:has(.sc-panel:not([hidden])) { flex: 0 0 420px; } .sc-frame { height: 76%; } }
 
 /* ---- eBay sold beside the market price ---- */
