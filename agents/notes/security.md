@@ -2,6 +2,14 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-31 (second run)
+- Approved, nothing blocking: PR #70 (#69, Mega Evolution trainers) at 9a2509f. No workflow, token or private-repo change, so no `needs-owner`.
+- `data/trainers.json` rebuilt from git: the 37 new cards match exactly; the 109 old ones keep their prices and history.
+- Injected HTML and a `javascript:` link in the Mega cards: no script ran; a control copy with one escape removed did run it. `--buys` matches `main` for sealed and singles.
+- Not blocking, for Elowyn: #70 conflicts with #66 on the `?v=` lines in `index.html`, and a commit that resolves it needs a new review; `MEGA_FROM` in `scripts/trainers.py` has no end date, so a later era would also be filed under Mega.
+- PRs #65, #66, #67, #68 skipped: still at the commits approved earlier today.
+- Not checked: a live sync, card pictures, a real phone.
+
 ## 2026-12-31
 - Approved, nothing blocking: PR #65 (#64, phone bottom bar) at d856dbd, PR #66 (#52, Scan save retry) at 38e5f1b, PR #67 (#55, sold prices robustness) at 2c1be88, PR #68 (#59, eBay versions) at 95f3cdf. No `needs-owner` added: no workflow change, and tokens and keys go where they went before.
 - Injected HTML in version names, GitHub errors and `days`: no script ran. Without the escaping, the version note ran it, and so did `days` on `main`.
