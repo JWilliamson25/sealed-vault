@@ -175,7 +175,7 @@ tbody tr:last-child td { border-bottom: 0; }
 
 /* list (mobile) */
 .list { display: none; }
-.list-item { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+.list-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; overflow-wrap: anywhere; gap: 2px 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--surface); cursor: pointer; }
 .list-item:first-child { border-radius: var(--radius-slab) var(--radius-slab) 0 0; }
 .list-item:last-child { border-radius: 0 0 var(--radius-slab) var(--radius-slab); border-bottom: 0; }
 .list-wrap { border: 1px solid var(--line); border-radius: var(--radius-slab); }
@@ -677,6 +677,18 @@ tbody tr:hover { background: color-mix(in srgb, var(--slab) 6%, var(--surface));
 .chg-name { font-size: .875rem; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
 .chg-val { text-align: right; font-size: .875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .chg small { display: block; font-weight: 500; font-size: .75rem; color: var(--ink-3); }
+.chg-list { padding: 6px; }
+.chg-list ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 14px; }
+.chg-list + p { margin: 12px 0 0; }
+.chg.res { align-items: start; }
+.res-note { grid-column: 2 / -1; min-width: 0; }
+.res-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 4px; font-size: .8125rem; color: var(--ink-2); overflow-wrap: anywhere; }
+.res-full { margin: 0; overflow-wrap: anywhere; }
+.desk-line { margin: 6px 0 0; color: var(--ink-2); }
+.how-picks { margin-top: 6px; }
+.how-picks summary { cursor: pointer; padding: 6px 0; font-size: .875rem; font-weight: 700; color: var(--slab); }
+.slab .slab-why { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; padding-bottom: 0; margin-bottom: 12px; }
+.more { flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .new-tag { display: inline-block; padding: 0 7px; border-radius: 999px; background: var(--good-bg); color: var(--good); font-weight: 700; font-size: .75rem; }
 
 /* ---- scan: full-screen camera with a running list ---- */
