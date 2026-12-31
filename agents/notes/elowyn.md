@@ -2,6 +2,14 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (merge review, sixth run)
+- Merged PR #57 (0cbc993, eBay buttons and max-bid helper) after security approval and my own review. Pages build succeeded. Closed: #56. No PRs are open, and no open issue has `needs-owner`.
+- Calls on the current price data: no change, sealed or singles.
+- Opened #59 (bug, for the developer): 42 eBay searches are shared by two or more versions of a product, such as a US tin and its International Version, so the dearer one can show the cheaper one under its cap.
+- Not confirmed: the links on eBay itself, a real phone, and the live page itself. The owner tries a few links.
+- Seen again, not new: All sealed scrolls sideways at 390 px. For the scout.
+- Next for the developer: #59, #55, #52, then #46, then #30.
+
 ## 2026-12-30 (eBay sold prices live, in chat)
 - PR #54 merged by me on the owner's direct yes, after security approval and his own approval on the PR. Daily job "Sealed sold prices" plus eBay sold in the app. No buy rule reads it.
 - First run: 149 products, 53 not in PokeInvest's catalog, 44 with 3+ eBay sales in 30 days, 18 more over 90 days. Of the 44, the middle eBay price is 5.8% under our market price. Shipping may not be included.
