@@ -2,6 +2,12 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-31 (fifth run)
+- Approved, nothing blocking: PR #72 (#62 and #63, shorter Picks and Today's research) at 2dbcfb7. No workflow, token or private-repo change, so no `needs-owner`.
+- The stale calls from the last review are fixed: after Balanced to Conservative, 11 of 50 rows were out of date on f9ab069, none now, and the "New" marks stay.
+- Injected HTML in summaries and sources: no script ran; a control copy with one escape removed did run it. `--buys` for sealed and singles matches `main`.
+- Not checked: a real phone, loaded product pictures.
+
 ## 2026-12-31 (fourth run)
 - Approved, nothing blocking on security: PR #72 (#62 and #63, shorter Picks and Today's research) at f9ab069. No workflow, token or private-repo change, so no `needs-owner`.
 - For Elowyn to settle before merging: after a Settings change, "Today's research" shows the old calls until a reload (`assets/app.js:385`, reproduced: 11 of 50 rows on Conservative, one still "Buy" where the app says "Wait"). #63 asks for the app's current call.
