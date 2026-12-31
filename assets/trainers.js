@@ -106,6 +106,7 @@
       </div>
       <div class="sheet-body">
         <div class="card verdict"><div><p>Market price <strong>${E.fmt$(r.price)}</strong></p><p class="small muted" style="margin-top:8px">Watching only, no buy call. Check recent eBay sold prices before you buy: they can be well under this.</p></div><div class="detail-art">${img(r, true)}</div></div>
+        <div class="card" id="solds"></div>
         <div class="card"><h3>Price history</h3><div id="chart"></div></div>
         <div class="card"><h3>Numbers</h3><div class="kv">
           <div>Market<strong>${E.fmt$(r.price)}</strong></div><div>Cheapest listing<strong>${E.fmt$(r.low)}</strong></div>
@@ -118,6 +119,7 @@
       </div>`;
     showSheet();
     C.priceChart($("#chart"), pts(r.id));
+    global.Solds.mount($("#solds"), { id: r.id, name: r.name, number: r.number, set: r.setName, lang: "en" });
   }
 
   global.Trainers = { render, open };
