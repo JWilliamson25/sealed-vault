@@ -2,6 +2,11 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-31 (live with the owner)
+- PR #65 (#64, his yes in chat): bottom bar on phones (Picks, Sealed, Scan, Collection, More) in place of the 12-tab strip and the floating scan button. Display only, no calls move. Waiting for the security review.
+- Not tested on a real iPhone: home indicator and notch spacing (`viewport-fit=cover` is new).
+- #62 also changes `assets/styles.css`, `assets/app.js` and the `?v=` lines, so start it from main after #65 merges, or expect a small conflict.
+
 ## 2026-12-30
 - PR #38 (#36, with the "Buy under $X" rename): wording and display only, no calls move. 14 singles under $30 leave In review.
 - Afternoon, live with the owner: #38, #39, #40, #31 and #42 (#41, at most 6 waiting cards on Picks) all reviewed and merged. #31's conflict was the `?v=` lines only.
