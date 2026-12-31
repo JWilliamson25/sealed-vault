@@ -168,7 +168,7 @@
     "pack_other": 3
   },
   "trainers": {
-    "_comment": "Full art trainer cards, shown in their own Trainers tab and never mixed with Pokemon singles (#35). Exact card names without the set number or (Full Art), sorted by hand by who is on the card. 'other' = mixed groups, unnamed trainer types and anyone not certain. A name that isn't listed isn't tracked, so add new trainers here. Same price band as singles (trackMin/trackMax).",
+    "_comment": "Full art trainer cards, shown in their own Trainers tab and never mixed with Pokemon singles (#35). Exact card names without the set number or (Full Art), sorted by hand by who is on the card. 'other' = mixed groups, unnamed trainer types and anyone not certain. A name that isn't listed isn't tracked, so add new trainers here. Same price band as singles (trackMin/trackMax), except Mega Evolution sets, which are tracked at any price.",
     "women": [
       "Acerola", "Acerola's Mischief", "Acerola's Premonition", "Agatha", "Amarys", "Anthea & Concordia", "Arezu", "Aroma Lady", "Bea", "Beauty",
       "Bianca", "Bianca's Devotion", "Bonnie", "Briar", "Brigette", "Caitlin", "Canari", "Candela", "Candice", "Cara Liss", "Carmine", "Cassiopeia",

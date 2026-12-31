@@ -124,7 +124,10 @@
     const views = { picks: renderPicks, singles: renderSingles, scan: () => window.Scan.render($("#main"), { esc, toast, colCtx, sealedWords: (x) => ebayWords({ name: x.name, set: { name: x.set || "" } }) }), trainers: () => window.Trainers.render($("#main"), trainerCtx()), gaps: () => window.Gaps.render($("#main"), { esc, config: state.config }), products: renderProducts, sets: () => (window.SetValues ? window.SetValues.render($("#main"), { esc, config: state.config, budget: settings().singles, askClaude, sealed: state.rows, sigPill, fallback: renderSets }) : renderSets()), value: () => window.SealedValue.render($("#main"), { esc, askClaude, sealed: state.rows, sigPill }), portfolio: renderPortfolio, collection: renderCollection, settings: renderSettings, about: renderAbout };
     const fn = views[view] || renderPicks;
     $("#main").dataset.view = view;
-    document.querySelectorAll(".tabs a").forEach((a) => { if (a.dataset.view === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    document.querySelectorAll(".tabs a, .dock a, .dock-sheet-links a").forEach((a) => { if (a.dataset.view === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    const more = $("#more");
+    if (more.querySelector("[aria-current]")) $("#dock-more").setAttribute("aria-current", "true"); else $("#dock-more").removeAttribute("aria-current");
+    if (more.open) more.close();
     fn();
   }
 
@@ -1157,6 +1160,12 @@
     const o = e.target.closest("[data-open]");
     if (o && !e.target.closest("a")) location.hash = "#p/" + o.dataset.open;
   });
+  /* phone bottom bar: a section opens at its top, and "More" lists the ones without a button */
+  $("#dock-more").onclick = () => $("#more").showModal();
+  $("#more-close").onclick = () => $("#more").close();
+  $("#more").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+  document.querySelectorAll(".dock a, .dock-sheet-links a").forEach((a) => a.addEventListener("click", () => { if ($("#more").open) $("#more").close(); window.scrollTo(0, 0); }));
+
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeDetail();
     if ((e.key === "Enter" || e.key === " ") && e.target.matches(".list-item, tr[data-open]")) { e.preventDefault(); e.target.click(); }
