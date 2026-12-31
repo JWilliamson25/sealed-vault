@@ -87,7 +87,8 @@
     }
   }
 
-  /** Apply a change and save it. On a conflict (changed on another device), reload and re-apply once. */
+  /** Apply a change and save it. On a conflict (changed on another device), reload and re-apply once.
+   *  Never throws: false means it isn't on GitHub, and S.error says why. */
   async function mutate(fn, message) {
     if (!S.col) S.col = { version: 1, items: [] };
     fn(S.col);
@@ -97,11 +98,17 @@
         S.col.updated = new Date().toISOString();
         S.sha = await writeFile("collection.json", S.col, S.sha, message);
         ls.set(LSK.cache, { col: S.col, sha: S.sha, at: Date.now() });
+        S.error = null;
         return true;
       } catch (e) {
         if ((e.status === 409 || e.status === 422) && attempt === 0) {
-          const { json, sha } = await readFile("collection.json");
-          S.col = json || { version: 1, items: [] }; S.sha = sha; fn(S.col); continue;
+          try {
+            const { json, sha } = await readFile("collection.json");
+            S.col = json || { version: 1, items: [] }; S.sha = sha; fn(S.col); continue;
+          } catch (x) {
+            S.error = `Your last change isn't on GitHub: the collection was changed somewhere else and couldn't be loaded again (${x.message}). Reload the page and check it.`;
+            return false;
+          }
         }
         S.error = "Saved on this device, but not to GitHub yet (" + e.message + "). It'll retry on your next change.";
         return false;
