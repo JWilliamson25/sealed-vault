@@ -223,9 +223,10 @@
   }
 
   /* eBay: plain links to a search, opened by you. The app never reads eBay (its rules bar bots), so nothing here fetches. */
-  /** Search words for one sealed product. "[Flareon/Jolteon]" becomes (Flareon,Jolteon): eBay's way to say either one. */
-  function ebayWords(r) {
-    const clean = (x) => x.replace(/[^\p{L}\p{N}'& -]+/gu, " ").replace(/\s-+|-+\s/g, " ").replace(/\s+/g, " ").trim();
+  const clean = (x) => x.replace(/[^\p{L}\p{N}'& -]+/gu, " ").replace(/\s-+|-+\s/g, " ").replace(/\s+/g, " ").trim();
+  /** Search words for one sealed product. "[Flareon/Jolteon]" becomes (Flareon,Jolteon): eBay's way to say either one.
+   *  What's in parentheses is left out; `extra` puts words of it back. */
+  function searchWords(r, extra = "") {
     const pc = /pok[eé]mon center/i.test(r.name), etb = /elite trainer box/i.test(r.name), either = [];
     const name = clean(r.name.replace(/\(.*?\)/g, " ").replace(/\[(.*?)\]/g, (_, v) => {
       const w = v.split(/\/|&|,/).map(clean).filter(Boolean);
@@ -233,7 +234,34 @@
       return " ";
     })).replace(/^XY - /.test(r.set.name) ? /^XY / : /^$/, ""); // "XY Ancient Origins": sellers often leave the era out. The XY set itself keeps it.
     const not = ["empty", "opened", "lot", "damaged", "code", "codes", "acrylic", "repack", ...(/\b(case|display)\b/i.test(r.name) ? [] : ["case"]), ...(etb && !pc ? ["center"] : [])];
-    return [/pok[eé]mon/i.test(name) ? "" : "pokemon", name, ...either, ...not.map((x) => "-" + x)].filter(Boolean).join(" ");
+    return [/pok[eé]mon/i.test(name) ? "" : "pokemon", name, ...either, extra, ...not.map((x) => "-" + x)].filter(Boolean).join(" ");
+  }
+  const versionOf = (name) => [...name.matchAll(/\((.*?)\)/g)].map((m) => m[1].trim()).join(", ");
+  // Labels sellers rarely put in a title: a search with them would miss most listings, so the panel warns instead.
+  const LABEL_ONLY = /version|international|retail|exclusive|\btab\b|\bQ\d\b|,/i;
+  let alike = { of: null };
+  /** Tracked products whose names differ from this one only in the parentheses. */
+  function sameButVersion(r) {
+    if (alike.of !== state.rows) {
+      const by = new Map();
+      for (const x of state.rows) { const w = searchWords(x); if (by.has(w)) by.get(w).push(x); else by.set(w, [x]); }
+      alike = { of: state.rows, by };
+    }
+    return (alike.by.get(searchWords(r)) || []).filter((x) => x.name !== r.name);
+  }
+  /** The search words, with the version when another product would get the same search and sellers name it (Meowth, X). */
+  function ebayWords(r) {
+    const v = versionOf(r.name);
+    if (!v || LABEL_ONLY.test(v) || !sameButVersion(r).length) return searchWords(r);
+    const has = r.name.replace(/\(.*?\)/g, " ").toLowerCase().split(/[^\p{L}\p{N}]+/u);
+    return searchWords(r, clean(v).split(" ").filter((w) => !has.includes(w.toLowerCase())).join(" "));
+  }
+  /** Which version the prices are for, when the search can't tell them apart. */
+  function versionNote(r) {
+    const words = ebayWords(r), also = sameButVersion(r).filter((x) => ebayWords(x) === words);
+    if (!also.length) return "";
+    const label = (x) => { const v = versionOf(x.name); return v ? `“${esc(v)}”` : "the regular version"; };
+    return `<p class="small" style="margin:0 0 10px"><strong>Check the version.</strong> The prices here are for ${label(r)}. The same search also finds ${also.map((x) => `${label(x)} (market ${fmt$(x.price)})`).join(", ")}. Make sure the listing is for the right one before you buy.</p>`;
   }
   function ebayUrl(r, auction) {
     const q = new URLSearchParams({ _nkw: ebayWords(r), LH_PrefLoc: "1", ...(auction ? { LH_Auction: "1", _sop: "1" } : { LH_BIN: "1", _sop: "15" }), ...(r.target > 0 ? { _udhi: r.target.toFixed(2) } : {}) });
@@ -246,7 +274,7 @@
     const link = (a, t) => `<a class="btn" href="${esc(ebayUrl(r, a))}" target="_blank" rel="noopener noreferrer">${t}</a>`;
     return `<div class="card"><h3>Buy it on eBay</h3>
       ${call ? "" : `<p class="small" style="margin:0 0 10px"><strong>Not a buy right now:</strong> the app says “${esc(E.callLabel(r.signal, r.target))}”.</p>`}
-      <div class="actions">${link(true, `Auctions ending soon${cap}`)}${link(false, `Buy It Now${cap}`)}</div>
+      ${versionNote(r)}<div class="actions">${link(true, `Auctions ending soon${cap}`)}${link(false, `Buy It Now${cap}`)}</div>
       ${has ? `<div class="bid"><label class="field">Shipping $<input type="number" id="bid-ship" min="0" step="0.01" inputmode="decimal" placeholder="0"></label><label class="field">Sales tax %<input type="number" id="bid-tax" min="0" max="20" step="0.01" inputmode="decimal" placeholder="0"></label><p id="bid-out" role="status"></p></div>` : ""}
       <p class="small muted" style="margin:10px 0 0">On eBay, save the search to get eBay's alerts for new matches. For an auction, enter your max once and eBay bids for you, never above it. Check the photos and the seller first: a search can't tell a real sealed box from a bad listing.</p></div>`;
   }
