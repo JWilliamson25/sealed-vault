@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (merge review, seventh run)
+- PR #60 (#58, last eBay solds) reviewed at b83b9dc, not merged. The diff is good and security approved it, but it changes where the PokeInvest key is used, which this run may not merge. An approval comment and the removal of `needs-owner` at 00:15 UTC (12-31) look like the owner's (no Claude app marker). I put the label back, as my instructions say. He merges it, or tells me to in chat.
+- Test merge is clean, and calls on the current price data don't change, sealed or singles.
+- After it merges, open a bug for the developer: an impossible sale date shows as "Invalid Date" and counts in the average, and an opened item keeps its old error after the key is replaced.
+- Not confirmed: real PokeInvest answers in a browser, and a real phone.
+- Next for the developer: #59, #55, #52, then #46, then #30.
+
 ## 2026-12-30 (merge review, sixth run)
 - Merged PR #57 (0cbc993, eBay buttons and max-bid helper) after security approval and my own review. Pages build succeeded. Closed: #56. No PRs are open, and no open issue has `needs-owner`.
 - Calls on the current price data: no change, sealed or singles.
