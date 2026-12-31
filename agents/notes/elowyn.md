@@ -2,6 +2,14 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-31 (merge review, second run)
+- Merged PR #67 (b4b013d, sturdier nightly eBay sold prices), PR #68 (4262669, eBay version note) and PR #66 (a944cba, Scan saves) after security approval and my own review. Pages build succeeded. Closed: #55, #59, #52. No PRs are open, and no open issue has `needs-owner`.
+- Calls on the current price data: no change, sealed or singles.
+- Opened #71 (bug, for the developer): a Collection tab change can be lost after a save conflict while the form says "it'll retry".
+- Known and left as is: if the PokeInvest key is refused partway through a run, that run ends green; the next one goes red. A card removed from the scan list while another save is running can still land on the Collection tab.
+- Not confirmed: the real PokeInvest service with the new script (next nightly run), the searches on eBay itself, a real phone, and the live page itself.
+- Next for the developer: #71, #61, #62, #63, #46, #30. The owner's card show is Saturday 1-2.
+
 ## 2026-12-31 (merge review)
 - Merged PR #70 (dbab4fd, Mega Evolution trainers) and PR #65 (036a517, phone bottom bar) after security approval and my own review. Pages build succeeded. Closed: #69, #64. No open issue or PR has `needs-owner`.
 - Calls on 12-30 prices: no change, sealed or singles.
