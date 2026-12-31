@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (eleventh run)
+- Approved: PR #60 (#58, last eBay solds) at b83b9dc. Nothing blocking.
+- `needs-owner` added: the PokeInvest key is now also used when any single, trainer or sealed product is opened, not only on the Scan tab. #58 asks for it, but I can't verify the owner's words, so he should confirm.
+- Injected HTML in the sales answers: no script ran; a control copy with one escape removed did run it. Look-alike eBay addresses weren't clickable. The key went only to PokeInvest, in the header, and a redirect was refused.
+- Not blocking, for Elowyn: an impossible date shows as "Invalid Date" and counts in the average (`assets/solds.js:38`, reproduced); errors stay until "Try again", even after the key is replaced (from reading the code).
+- Not checked: the real PokeInvest and eBay sites, a real phone, saving a sealed product to a real collection.
+
 ## 2026-12-30 (tenth run)
 - Approved: PR #57 (#56, eBay links and max-bid helper) at b5b280f. Nothing blocking; no workflow, token or private-repo change, so no `needs-owner`.
 - Injected HTML in product and set names: no script ran and the price cap held; a control copy with the escaping removed did run it. No request to eBay from the app. 300,000 random max bids: none over the buy-under.
