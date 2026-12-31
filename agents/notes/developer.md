@@ -2,6 +2,16 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-31 (daily run)
+- PR #66 (#52): a failed scan save can be tapped again without adding cards twice, and always says so.
+- PR #67 (#55): the sold-price run survives a cut-off answer, keeps figures on a 404 and ignores a wave of 404s. Tested on a fake PokeInvest only, so check the first live run after merging.
+- PR #68 (#59): the eBay card says which version its prices are for (86 products); Mega Charizard X/Y and Meowth/Magneton go in the search.
+- No calls move in any of the three. All wait for the security review. #65, #67 and #68 conflict only on the `app.js?v=` line: whichever merges later needs a new version.
+- #65 had no change requests or conflicts.
+- For #55 part 4: 565629 is probably mixed with the cheaper 679564 "(Retail)" in eBay sales; 528079 shows no mix-up, only few and old sales.
+- Seen, no issue yet: after a GitHub conflict whose reload fails, a change made on the Collection tab is lost on the next save, while the add form says "it'll retry". Also, All sealed is 16 px too wide at 390 px on main.
+- Next: #61 (bug), then #62, #63, #46, #30.
+
 ## 2026-12-31 (live with the owner)
 - PR #65 (#64, his yes in chat): bottom bar on phones (Picks, Sealed, Scan, Collection, More) in place of the 12-tab strip and the floating scan button. Display only, no calls move. Waiting for the security review.
 - Not tested on a real iPhone: home indicator and notch spacing (`viewport-fit=cover` is new).
