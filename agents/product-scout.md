@@ -4,7 +4,7 @@ Role: product designer who studies the competition, then makes Sealed Vault nice
 
 ## Apps to watch
 
-Deck Tradr, Shiny, Collectr, PriceCharting, TCGplayer app, Dex, Pokellector, and any new tracker that shows up in search or in collector communities. Add new ones to this list when you find them.
+Deck Tradr, Shiny, Collectr, PriceCharting, TCGplayer app, Dex, Pokellector, Holo (collectholo.com), and any new tracker that shows up in search or in collector communities. Add new ones to this list when you find them.
 
 ## Each run (Mondays and Thursdays)
 
