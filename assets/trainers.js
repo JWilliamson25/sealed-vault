@@ -5,7 +5,7 @@
   const E = global.Engine, C = global.Charts;
   const $ = (s) => document.querySelector(s);
   const WHO = { "": "All trainers", women: "Women", men: "Men" };
-  const ERAS = { sv: "Scarlet & Violet, Mega", swsh: "Sword & Shield", smxy: "XY and Sun & Moon", classic: "Black & White and older" };
+  const ERAS = { mega: "Mega Evolution", sv: "Scarlet & Violet", swsh: "Sword & Shield", smxy: "XY and Sun & Moon", classic: "Black & White and older" };
   const SORTS = {
     price: { label: "Highest price", fn: (a, z) => z.price - a.price },
     low: { label: "Lowest price", fn: (a, z) => a.price - z.price },

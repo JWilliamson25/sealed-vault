@@ -80,7 +80,7 @@ PSA 10 prices and older raw history come from a one-time Scrydex import: **Actio
 
 ### Trainers
 
-Full art trainer cards have their own **Trainers** tab, never scored with or against Pokémon. `scripts/trainers.py` runs at the end of each sync and writes `data/trainers.json`: prices and history only, no buy calls. The names it follows are in `config.json` → `trainers` (women, men, other); a new trainer isn't tracked until its name is added there. Promos, league and staff prints are left out.
+Full art trainer cards have their own **Trainers** tab, never scored with or against Pokémon. `scripts/trainers.py` runs at the end of each sync and writes `data/trainers.json`: prices and history only, no buy calls. The names it follows are in `config.json` → `trainers` (women, men, other); a new trainer isn't tracked until its name is added there. Promos, league and staff prints are left out. Mega Evolution trainers are tracked at any price, older ones only inside the singles price band.
 
 ### Japanese promos
 
