@@ -2,6 +2,12 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30
+- Audit `reports/audit/2026-12-30.md`. No analyst Buy disputed. App Strong buys on AO pack (100490) and Flashfire pack (91595) disputed: loose packs at market, AO +24% 90d with eBay $142.87 vs $174.10. Pikachu VMAX SC is a fair Buy, not Strong. Board 3/4/69 ✓; recompute of 1,283 products matches the engine (0 diffs).
+- Settled: SS ETB case = 10 ETBs (Dave & Adam's). Verified Pikachu VMAX SC 2023-02-17 $29.99 (PHD), PF tins 2024-02-09, AO 2015-08-12. SS ETB MSRP unsettled ($59.99 at GameStop now).
+- Data problems, not filed: PokeInvest gaps (Pikachu VMAX 0 eBay, 151 tins and SS case missing), PF Great Tusk tin eBay $82 vs TCG $152. Loose-pack Strong buy and #39 at-market targets are rule choices for Elowyn. Commented on #2. No new issues.
+- Next run: watch whether the ~80 new #39 checks produce more at-market Strong buys; check XY Evolutions BB research buy $3,450 vs $3,026. Still unverified MSRPs: SV/SWSH ETBs, PF tins, PC ETBs, TAG TEAM tins.
+
 ## 2026-12-29
 - Audit `reports/audit/2026-12-29.md`. No Buy to dispute: none from the analyst or the app. 38 Accumulate ✓. Recompute of all 1,286 products matches the engine (0 diffs). Analyst Wait on 151 Hitmonlee tin (mixed-design proxy) ✓.
 - 195 products left the tracker (1,481 → 1,286). That's PR #33 / #13 as designed: 158 were all listing midpoints, 36 had no sale in > 30 days, and 1 fell under $8. None is a call or in config. The analyst didn't mention it. Slip: BRS BB Case 90d is −5.96%, not −9% (yesterday's base).
