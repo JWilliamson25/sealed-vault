@@ -209,7 +209,7 @@
   function soldOf(r, where) {
     const s = state.solds?.products?.[r.id], m = s?.[where];
     if (!m || (Date.now() - Date.parse(s.at)) / 864e5 > SOLD_MAX_AGE) return null;
-    const pick = m.n30 >= SOLD_MIN && m.median30 > 0 ? { v: m.median30, n: m.n30, days: 30 } : m.n >= SOLD_MIN && m.median > 0 ? { v: m.median, n: m.n, days: state.solds.days || 90 } : null;
+    const pick = m.n30 >= SOLD_MIN && m.median30 > 0 ? { v: m.median30, n: m.n30, days: 30 } : m.n >= SOLD_MIN && m.median > 0 ? { v: m.median, n: m.n, days: Number(state.solds.days) || 90 } : null;
     return pick && { ...pick, diff: r.price ? (pick.v / r.price - 1) * 100 : null, newest: m.newest, at: s.at };
   }
   const soldDiff = (x) => (x?.diff == null ? "" : `${x.diff > 0 ? "+" : x.diff < 0 ? "−" : ""}${Math.abs(x.diff).toFixed(Math.abs(x.diff) < 10 ? 1 : 0)}%`);
