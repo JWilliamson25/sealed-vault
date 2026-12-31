@@ -2,6 +2,10 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-31 (live with the owner, trainers)
+- PR #70 (#69): the Trainers tab gets all 44 Mega Evolution full art trainers at any price, with their own era filter. No calls move. Waiting for the security review.
+- It changes data/trainers.json, so merge it before tonight's price sync, or redo the backfill merge on main's file.
+
 ## 2026-12-31 (daily run)
 - PR #66 (#52): a failed scan save can be tapped again without adding cards twice, and always says so.
 - PR #67 (#55): the sold-price run survives a cut-off answer, keeps figures on a 404 and ignores a wave of 404s. Tested on a fake PokeInvest only, so check the first live run after merging.
