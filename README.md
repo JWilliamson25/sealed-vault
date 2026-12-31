@@ -55,7 +55,7 @@ Each sealed product also has **Buy it on eBay**: links to auctions (ending soone
 
 ### Last eBay solds, on everything
 
-Cards, trainers, sealed products and anything on the Scan list show their five newest eBay sales, raw or by grade, each linked to its listing, plus links to all solds, auctions and Buy It Now on eBay. **Scan or look up** also searches any card or sealed product by name. The sales come from PokeInvest with the key saved on that device, one call for each product and grade, and are not saved.
+Cards, trainers, sealed products and anything on the Scan list show their five newest eBay sales, raw or by grade, each linked to its listing, plus links to all solds, auctions and Buy It Now on eBay. Search on the **Scan** tab also finds any card or sealed product by name. The sales come from PokeInvest with the key saved on that device, one call for each product and grade, and are not saved.
 
 ## Scan
 
@@ -80,7 +80,7 @@ PSA 10 prices and older raw history come from a one-time Scrydex import: **Actio
 
 ### Trainers
 
-Full art trainer cards have their own **Trainers** tab, never scored with or against Pokémon. `scripts/trainers.py` runs at the end of each sync and writes `data/trainers.json`: prices and history only, no buy calls. The names it follows are in `config.json` → `trainers` (women, men, other); a new trainer isn't tracked until its name is added there. Promos, league and staff prints are left out.
+Full art trainer cards have their own **Trainers** tab, never scored with or against Pokémon. `scripts/trainers.py` runs at the end of each sync and writes `data/trainers.json`: prices and history only, no buy calls. The names it follows are in `config.json` → `trainers` (women, men, other); a new trainer isn't tracked until its name is added there. Promos, league and staff prints are left out. Mega Evolution trainers are tracked at any price, older ones only inside the singles price band.
 
 ### Japanese promos
 
