@@ -13,12 +13,16 @@ Who is asked first: products that are a call, in review, or that the rules would
 products worth MIN_PRICE or more with enough data for a call (every OTHER_DAYS days), longest unchecked first. Products
 PokeInvest doesn't have are tried again after MISSING_DAYS days.
 
+A 404 never replaces figures we have; they age out by themselves. When 404s come in a wave (their side is broken, not our
+products gone) nothing is marked as missing.
+
 Needs the secret POKEINVEST_API_KEY. One call per product, retries included in the limit: at most 4,650 in a month.
 
   python scripts/sealed_solds.py
 """
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import re
@@ -41,12 +45,17 @@ OUT = DATA / "sealed_solds.json"
 DAYS, MAX_CALLS = 90, 150
 CALL_DAYS, OTHER_DAYS, MISSING_DAYS, KEEP_DAYS = 2, 14, 30, 45
 MIN_PRICE = 40
+WAVE, WAVE_KNOWN = 20, 5  # 404s in a row; products with figures asked before "most of them are gone" means anything
 MIN_SALES = 3  # fewer than this and a "middle price" is somebody's actual sale: only the count is saved
 MULTI = re.compile(r"\b\d+\s*(pk|pack)s?\s*(of|bundle)|\bbox\s*\d+\s*pk\b|\b(two|three|four|pair|both)\b|\bqty\b", re.I)
 
 
 class Stop(Exception):
     """Out of calls: save what there is."""
+
+
+class Refused(Stop):
+    """The key doesn't work."""
 
 
 class Missing(ApiError):
@@ -89,7 +98,7 @@ def sales(key: str, pid: int) -> list[dict]:
             return [x for x in d["sales"] if isinstance(x, dict)]
         except urllib.error.HTTPError as e:
             if e.code in (401, 403):
-                sys.exit(f"PokeInvest refused the key (HTTP {e.code}).")
+                raise Refused(f"PokeInvest refused the key (HTTP {e.code})") from None
             if e.code == 429:
                 raise Stop("PokeInvest says the calls are used up, or came too fast") from None
             if e.code >= 500:
@@ -98,7 +107,7 @@ def sales(key: str, pid: int) -> list[dict]:
             if e.code == 404:
                 raise Missing("not in their catalog") from None
             raise ApiError(f"HTTP {e.code}") from None  # never print the answer
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+        except (OSError, http.client.HTTPException, ValueError):  # no answer, one cut off halfway, or not readable as JSON
             time.sleep(4 * (attempt + 1))
     raise ApiError("kept failing")
 
@@ -143,7 +152,8 @@ def queue(rows: list[dict], old: dict, today: date) -> list[dict]:
         if not r.get("price") or (not first and (r["price"] < MIN_PRICE or r["rulesSay"] == "no_call")):
             continue
         o = old.get(str(r["id"])) or {}
-        age = (today - date.fromisoformat(o["at"])).days if o.get("at") else 9999
+        last = max(o.get("at") or "", o.get("notFound") or "")  # a 404 on a product with figures counts as asked
+        age = (today - date.fromisoformat(last)).days if last else 9999
         if age >= (MISSING_DAYS if o.get("missing") else CALL_DAYS if first else OTHER_DAYS):
             rank = 0 if r["appShows"] in calls else 1 if first else 2  # what the app calls a buy today, then the rest
             out.append((rank, -age, r))
@@ -167,29 +177,72 @@ def main():
     tracked = {str(x["id"]) for x in rows}
     keep = {k: v for k, v in old.items() if k in tracked and (today - date.fromisoformat(v["at"])).days <= KEEP_DAYS}
     due = queue(rows, keep, today)
-    done = missing = failed = streak = 0
+    done = failed = streak = 0
+    gone: list[str] = []  # 404s, marked only at the end, once it's clear they aren't a wave
+    asked: set[str] = set()
+    known = {k for k, v in keep.items() if not v.get("missing")}
+
+    def check(p: dict):
+        nonlocal done
+        asked.add(str(p["id"]))
+        keep[str(p["id"])] = {"at": today.isoformat(), **summarise(sales(key, p["id"]), p["name"])}
+        done += 1
+
+    def still_finds() -> bool:
+        """After a row of 404s: does it still find products it had before? Asks up to 3, newest figures first."""
+        names = {str(x["id"]): x for x in rows}
+        for k in sorted(known - asked, key=lambda k: keep[k]["at"], reverse=True)[:3]:
+            try:
+                check(names[k])
+                return True
+            except Stop:
+                raise
+            except Exception:  # a 404 here too, or no answer
+                pass
+        return False
+
+    row404, wave, refused = 0, False, False
     for p in due:
+        if str(p["id"]) in asked:
+            continue
         try:
-            keep[str(p["id"])] = {"at": today.isoformat(), **summarise(sales(key, p["id"]), p["name"])}
-            done, streak = done + 1, 0
+            check(p)
+            streak = row404 = 0
         except Stop as e:
             print(f"Stopped early: {e}.")
+            refused = isinstance(e, Refused)
+            asked.discard(str(p["id"]))
             break
         except Missing:
-            keep[str(p["id"])] = {"at": today.isoformat(), "missing": True}
-            missing, streak = missing + 1, 0
-        except ApiError as e:  # keep yesterday's figures
+            gone.append(str(p["id"]))
+            streak, row404 = 0, row404 + 1
+            if row404 >= WAVE:
+                try:
+                    wave = not still_finds()
+                except Stop as e:
+                    print(f"Stopped early: {e}.")
+                    wave = True  # couldn't tell
+                if wave:
+                    break
+                row404 = 0
+        except Exception as e:  # keep yesterday's figures, and what this run has read
             failed, streak = failed + 1, streak + 1
-            print(f"  {int(p['id'])}: {e}")
+            print(f"  {int(p['id'])}: {e if isinstance(e, ApiError) else type(e).__name__}")  # other errors could repeat the answer
             if streak >= 5:
                 print("Five in a row failed, stopping for today.")
                 break
         time.sleep(0.3)
-    if done or missing:
+    lost = [k for k in gone if k in known]
+    if wave or (len(known & asked) >= WAVE_KNOWN and len(lost) * 2 > len(known & asked)):
+        print(f"{len(gone)} products came back as not found, too many at once to be true. None marked as missing.")
+        failed, gone = failed + len(gone), []
+    for k in gone:
+        keep[k] = {**keep[k], "notFound": today.isoformat()} if k in known else {"at": today.isoformat(), "missing": True}
+    if done or gone:
         write_json(OUT, {"updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "days": DAYS,
                          "source": "Prices by PokeInvest (https://www.pokeinvest.io); summary figures only", "products": keep})
-    print(f"Sealed sold prices: {done} checked, {missing} not in their catalog, {failed} failed, {len(due) - done - missing - failed} still due; {used} calls.")
-    if failed and not done:
+    print(f"Sealed sold prices: {done} checked, {len(gone)} not in their catalog, {failed} failed, {sum(str(p['id']) not in asked for p in due)} still due; {used} calls.")
+    if not done and not gone and (failed or refused):
         sys.exit(1)  # a red run, so somebody notices
 
 
