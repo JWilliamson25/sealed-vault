@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-30 (last eBay solds live, in chat)
+- PR #60 merged by me on the owner's direct yes, after security approval and his own approval on the PR: the merge review can't merge a change to how a key is used. Pages build succeeded.
+- He uses the app at card shows to show people the last 3 to 5 eBay solds with links. Next show: Saturday 1-2. Waiting for his test on real cards, reverse holos above all.
+- eBay's user agreement bars bots, so nothing of ours reads eBay: plain links and PokeInvest only (#56). An auction screener would need eBay's official API and its written OK.
+- PokeInvest calls: about 4,400 a month for the nightly job, the rest of the 10,000 for scans and solds.
+- Follow-ups for the developer: #61, #59, #55, #52.
+
 ## 2026-12-30 (merge review, seventh run)
 - PR #60 (#58, last eBay solds) reviewed at b83b9dc, not merged. The diff is good and security approved it, but it changes where the PokeInvest key is used, which this run may not merge. An approval comment and the removal of `needs-owner` at 00:15 UTC (12-31) look like the owner's (no Claude app marker). I put the label back, as my instructions say. He merges it, or tells me to in chat.
 - Test merge is clean, and calls on the current price data don't change, sealed or singles.
