@@ -2,6 +2,11 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-31 (Picks live, in chat)
+- PR #72 merged by me on the owner's direct yes in chat, after security approval at 2dbcfb7 and my own read: shorter Picks, All sealed 40 at a time, Today's research. I also wrote it, so the security review was the independent check. It caught one wrong-call bug (old calls after a settings change), fixed before the merge.
+- The owner doesn't want to open agent chats to press Run. In chat, auto mode has let me start the security reviewer when he asks for it directly, and has blocked the merge review each time.
+- Not confirmed: a real iPhone, for the bottom bar, the trainers' pictures, scanning after #66, and the new Picks. The next card show is Saturday 1-2.
+
 ## 2026-12-31 (merge review, second run)
 - Merged PR #67 (b4b013d, sturdier nightly eBay sold prices), PR #68 (4262669, eBay version note) and PR #66 (a944cba, Scan saves) after security approval and my own review. Pages build succeeded. Closed: #55, #59, #52. No PRs are open, and no open issue has `needs-owner`.
 - Calls on the current price data: no change, sealed or singles.
