@@ -2,6 +2,9 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-31 (live with the owner, Picks)
+- PR #72 (#62 and #63 together, they touch the same lines): Picks on a phone goes from 41,727 to 8,877 px, Hold off is compact rows, All sealed shows 40 at a time, and Today's research lists what the daily check found. Display only, no calls move. Waiting for the security review.
+
 ## 2026-12-31 (live with the owner, trainers)
 - PR #70 (#69): the Trainers tab gets all 44 Mega Evolution full art trainers at any price, with their own era filter. No calls move. Waiting for the security review.
 - It changes data/trainers.json, so merge it before tonight's price sync, or redo the backfill merge on main's file.
