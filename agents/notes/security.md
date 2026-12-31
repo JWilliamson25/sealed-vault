@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-31 (fourth run)
+- Approved, nothing blocking on security: PR #72 (#62 and #63, shorter Picks and Today's research) at f9ab069. No workflow, token or private-repo change, so no `needs-owner`.
+- For Elowyn to settle before merging: after a Settings change, "Today's research" shows the old calls until a reload (`assets/app.js:385`, reproduced: 11 of 50 rows on Conservative, one still "Buy" where the app says "Wait"). #63 asks for the app's current call.
+- Injected HTML in summaries, sources and names: no script ran; a control copy with one escape removed did run it. Only `https:` sources become links, shown by their real host.
+- `--buys` for sealed and singles and the "Ask Claude" text match `main`.
+- Not checked: a real phone, loaded product pictures.
+
 ## 2026-12-31 (third run)
 - Approved, nothing blocking: PR #66 (#52, Scan save retry) at 12169cf, PR #67 (#55, sold prices robustness) at e21ed19, PR #68 (#59, eBay versions) at aad26b5. No workflow, secret or private-repo change, so no `needs-owner`.
 - #67 and #68: only `main` merged in and a new `?v=`; the rest is line for line what was approved earlier today. Key, redirect and injected-HTML checks repeated, same results.
