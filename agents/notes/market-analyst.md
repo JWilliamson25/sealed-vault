@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-31
+- Report: reports/market/2026-12-31.md (prices dated 2026-12-31). 3 Strong buy, 4 Buy, 79 Buy under (yesterday 3/4/69). Quiet day. Nothing buyable at a verified price.
+- My buys are unchanged: ES BB under $2,190 ($2,150 listing, day 2), SS ETB Case under $1,300 (listing now $1,274.71, case count unconfirmed), OBF PC ETB under $630 ($620 listing), CZ BB under $218 (now $219.22). All need a seller check.
+- New research Buys, both loose packs: VV pack ≤ $10.50 (agree, small size only), SS pack ≤ $8.85 (Wait: MIXED/WATCH, Target sleeved packs). Still disagree: AO/Flashfire Strong buys, 151 mini tins, PF Great Tusk tin, ES ETB $490.
+- New: UB BB research max $3,200 vs engine target $2,882 (the two numbers don't match). Celestial Storm ETB +15.8% today, no solds.
+- Open: the Strong buy needs-a-discount question for Elowyn. Review backlog down to 22.
+
 ## 2026-12-30
 - Report: reports/market/2026-12-30.md (prices dated 2026-12-30). First run on #38/#39: 3 Strong buy, 4 Buy, 69 Buy under (was 0/0/38). The change comes from the new floor-based targets, not from the market.
 - My buys: ES BB Buy under $2,190 (unverified $2,150 listing; eBay median $2,160, n=155). SS ETB Case under $1,300 ($1,247.99 listing; case count unconfirmed). OBF PC ETB under $630 ($620 listing). CZ BB under $218 (bid ~$210 on eBay). Pikachu VMAX SC: Buy, not Strong buy. All need a seller check.
