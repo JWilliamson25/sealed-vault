@@ -669,33 +669,38 @@
   "223078": {
    "name": "Charizard V (Secret) — Champion's Path 79/73",
    "sold": {
-    "low": 155.0,
-    "high": 255.0,
-    "median": 215.0,
-    "date": "2026-12-23"
+    "low": 212.0,
+    "high": 214.95,
+    "median": 213.5,
+    "date": "2026-12-31"
    },
    "psa10Sold": {
-    "low": 311.0,
-    "high": 450.0,
-    "date": "2026-12-23"
+    "low": 300.0,
+    "high": 396.0,
+    "date": "2026-12-31"
    },
    "psa9Sold": {
-    "price": 173.5,
-    "date": "2026-12-23"
+    "price": 212.5,
+    "date": "2026-12-31"
    },
    "pop": {
-    "psa10": 18701,
-    "date": "2026-12-24",
-    "total": 29757
+    "psa10": 18710,
+    "date": "2026-12-31",
+    "total": 29776
    },
    "reprint": "none",
-   "hype": "Same Charizard attention (Mega Charizard ex, 30th-anniversary reprints); nothing card-specific",
-   "note": "Shiny full-art secret Charizard V. Ceiling and 2-yr low/high not found; pokemonwizard shows -57.7% since release. TCGplayer NM solds 2026-12-07..12-22 tight $214-224 (one $255 12-14); eBay $35-145 outliers excluded. Non-shiny same-pose art is the SWSH050 promo; no English same-art reprint.",
+   "hype": "Mega Charizard X/Y products; 30th Celebration Classic Collection reprints Base Set Charizard (different card)",
+   "note": "2027-01-01: Dec NM solds only ~12-29 $212 and $214.95 (pokeinvest); eBay ungraded ~12-27 $130/$191.27, LP $190; pokeinvest raw median $204.50 (124 sales). Nov 2026 $180-212.57; Jan 2026 $235-270.71. PSA10 Card Ladder last $385.15 (12-31), pokeinvest median $396; one $882 outlier. PSA9 median $212.50. Ceiling not verified (2021 $250-300 reported).",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-champion's-path/charizard-v-79",
-    "https://www.pokeinvest.io/card/champions-path/charizard-v-79"
+    "https://www.pokeinvest.io/card/champions-path/charizard-v-79",
+    "https://cardladder.com/ladder/card/j67Duy0oaBfWwmpxCyVn"
    ],
-   "verified": "2026-12-23"
+   "verified": "2026-12-31",
+   "longHigh": {
+    "price": 284.87,
+    "date": "2025-11-19"
+   }
   },
   "226431": {
    "name": "Pikachu V (Full Art) — SWSH04: Vivid Voltage 170/185",
@@ -1371,33 +1376,35 @@
   "284283": {
    "name": "Pikachu VMAX — SWSH11: Lost Origin Trainer Gallery TG17/TG30",
    "sold": {
-    "low": 79.99,
-    "high": 91.0,
-    "median": 82.8,
-    "date": "2026-12-23"
+    "low": 80.0,
+    "high": 86.28,
+    "median": 81.85,
+    "date": "2026-12-31"
    },
    "psa10Sold": {
     "low": 202.76,
-    "high": 305.0,
-    "date": "2026-12-23"
+    "high": 285.74,
+    "date": "2026-12-31"
    },
    "psa9Sold": {
-    "price": 99.5,
-    "date": "2026-12-23"
+    "price": 91.09,
+    "date": "2026-12-31"
    },
    "pop": {
-    "psa10": 11682,
-    "date": "2026-12-23",
-    "total": 18031
+    "psa10": 11741,
+    "date": "2027-01-01",
+    "total": 18141
    },
    "reprint": "none",
-   "hype": "General Pikachu demand; no card-specific catalyst found",
-   "note": "Raw NM solds 2026-12-13..12-20: 82.17, 83.53, 82.80, 79.99, 91.00; 30d held $81.72-87.93 (tcgwatchtower). PSA 10 solds 11-27..12-21 mostly $210-250; PSA 9 $99.50 12-21. Pop from cardcodex (undated), gem rate 64.8%. Ceiling and 2-yr low/high not found.",
+   "hype": "30th Celebration (2026-09-16) Pikachu-heavy set keeps Pikachu attention high",
+   "note": "2027-01-01: TCGplayer NM solds 12-01..12-11 $80-86.28 (7), median $81.85; pokeinvest raw median $82 (200 sales), $83 ~12-31. PSA10 Dec $202.76-285.74 median ~$236.50; PSA9 median $91.09 (10 sales). TG17 art (Gunjima) English-only in Lost Origin; other Pikachu VMAX prints use different art. Sep 2025 raw $40-85.68.",
    "sources": [
     "https://www.pricecharting.com/game/4080769",
-    "https://cardcodex.com/pokemon/sword-shield/lost-origin-trainer-gallery/pikachu-vmax-tg17-30-rare-holo-vmax/?variant=holofoil"
+    "https://cardcodex.com/pokemon/sword-shield/lost-origin-trainer-gallery/pikachu-vmax-tg17-30-rare-holo-vmax/?variant=holofoil",
+    "https://www.pricecharting.com/es/game/pokemon-lost-origin/pikachu-vmax-tg17",
+    "https://www.pokeinvest.io/card/36931"
    ],
-   "verified": "2026-12-23"
+   "verified": "2026-12-31"
   },
   "285378": {
    "name": "Charizard VMAX - SWSH261 — SWSH: Sword & Shield Promo Cards SWSH261",
@@ -1431,6 +1438,46 @@
     "https://www.pikawiz.com/card/swshpromo/charizardvmax/SWSH261"
    ],
    "verified": "2026-12-19"
+  },
+  "42347": {
+   "name": "Mewtwo — Base Set 010/102",
+   "longLow": {
+    "price": 34.51,
+    "date": "2026-01-10"
+   },
+   "longHigh": {
+    "price": 89.14,
+    "date": "2025-04-22"
+   },
+   "sold": {
+    "low": 43.29,
+    "high": 87.65,
+    "median": 76.99,
+    "date": "2026-12-31"
+   },
+   "psa10Sold": {
+    "low": 3660.0,
+    "high": 5900.0,
+    "date": "2026-12-31"
+   },
+   "psa9Sold": {
+    "price": 388.0,
+    "date": "2026-12-31"
+   },
+   "pop": {
+    "psa10": 595,
+    "date": "2026-12-31",
+    "total": 27341
+   },
+   "reprint": "same_art",
+   "hype": "30th anniversary vintage bull market; Mega Mewtwo in GO/TCG Pocket",
+   "note": "2027-01-01: Unlimited holo. NM/high-grade raw Dec: TCGplayer NM $76.99 (12-11), $43.29 (12-06), eBay LP/NM $47.99 (12-23), unlabeled $81 (12-22), $87.65 (12-20) -> median $76.99; TCGplayer NM $85 (11-26), $84.99 (11-27). Played copies $8-49. NM ran ~$55-62 Feb 2026 -> $77-85 Nov. PSA10 $3,660-5,900 Nov-Dec (up ~4-6x since early 2025); PSA9 $375-400 (12-22/23). Pop via Pikawiz (undated). Art reprinted in Base Set 2; Evolutions 51 and 2023 TCG Classic are based on it; not in Celebrations/30th Classic Collection.",
+   "sources": [
+    "https://www.pricecharting.com/fr/game/pokemon-base-set/mewtwo-10",
+    "https://www.pikawiz.com/cards/pop-report/baseset",
+    "https://bulbapedia.bulbagarden.net/wiki/Mewtwo_(Base_Set_10)"
+   ],
+   "verified": "2026-12-31"
   },
   "476050": {
    "name": "Umbreon VMAX - 095/203 — Prize Pack Series Cards 095/203",
@@ -1637,36 +1684,38 @@
   "509989": {
    "name": "Charizard ex - 228/197 — SV03: Obsidian Flames 228/197",
    "sold": {
-    "low": 29.97,
-    "high": 49.99,
-    "median": 33.32,
-    "date": "2026-12-18"
+    "low": 18.5,
+    "high": 52.0,
+    "median": 31.35,
+    "date": "2026-12-31"
    },
    "psa10Sold": {
-    "low": 200.0,
-    "high": 280.0,
-    "date": "2026-12-18"
+    "low": 202.5,
+    "high": 285.0,
+    "date": "2026-12-31"
    },
    "psa9Sold": {
-    "price": 53.1,
-    "date": "2026-12-18"
+    "price": 51.0,
+    "date": "2026-12-31"
    },
    "pop": {
-    "psa10": 9215,
-    "date": "2026-12-19",
-    "total": 35902
+    "psa10": 9229,
+    "date": "2027-01-01",
+    "total": 35968
    },
    "reprint": "same_art",
-   "hype": "Perennial #1 chase Pokemon; Mega Charizard cards keep demand steady; no fresh catalyst",
-   "note": "2026-12-19: raw eBay 12-13..12-16 30 sales $20-49 med $31.25; TCGplayer NM 11-15..12-16 13 sales med $33.32. tcgindex month-ends Apr-26 $45.67 -> Dec $31.85 (slow slide). Low/high from hobbybin market history (no data Dec-24..Oct-25). Highest single sale not found; release-era ~$46 (2023-08, packspy).",
+   "hype": "Mega Charizard X/Y products keep Charizard in the headlines; no card-specific catalyst",
+   "note": "2027-01-01: PriceCharting (fr copy 12-23) 32 raw solds 12-10..12-22 $18.50-52, median ~$31.35; pokeinvest raw median $30.78 (200 sales). PSA10 mostly $202.50-285 (outliers $394/$400), pokeinvest PSA10 median $242.50; PSA9 $51 (12-23). 5ban art also on 215/197 and SVP 074/196 promos.",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-obsidian-flames/charizard-ex-228",
     "https://www.pokeinvest.io/card/obsidian-flames/charizard-ex-228-psa-10",
     "https://www.pricecharting.com/de/game/pokemon-obsidian-flames/charizard-ex-228",
     "https://thehobbybin.com/products/pokemon-obsidian-flames-charizard-ex-228",
-    "https://tcgindex.io/pokemon/card/pokemon-sv03-obsidian-flames-charizard-ex-228-197-hyper-rare"
+    "https://tcgindex.io/pokemon/card/pokemon-sv03-obsidian-flames-charizard-ex-228-197-hyper-rare",
+    "https://www.pricecharting.com/fr/game/pokemon-obsidian-flames/charizard-ex-228",
+    "https://www.pokeinvest.io/card/obsidian-flames/charizard-ex-228"
    ],
-   "verified": "2026-12-18",
+   "verified": "2026-12-31",
    "longLow": {
     "price": 25.53,
     "date": "2025-11-15"
@@ -2397,6 +2446,45 @@
     "https://bulbapedia.bulbagarden.net/wiki/Mew_(CoroCoro_promo)"
    ],
    "verified": "2026-12-30"
+  },
+  "617462": {
+   "name": "Pikachu — Vending Machine cards Series 1 (Blue)",
+   "longHigh": {
+    "price": 400.0,
+    "date": "2026-08-27"
+   },
+   "longLow": {
+    "price": 29.28,
+    "date": "2026-11-22"
+   },
+   "sold": {
+    "low": 41.01,
+    "high": 111.11,
+    "median": 80.0,
+    "date": "2026-12-31"
+   },
+   "psa10Sold": {
+    "low": 1643.63,
+    "high": 3782.0,
+    "date": "2026-12-31"
+   },
+   "psa9Sold": {
+    "price": 1192.44,
+    "date": "2026-12-31"
+   },
+   "pop": {
+    "psa10": 197,
+    "date": "2027-01-01",
+    "total": 1088
+   },
+   "reprint": "none",
+   "hype": "Pikachu-led 30th anniversary bull market; Japanese vintage rising",
+   "note": "2027-01-01: Pikachu No.025 (Nishida), Vending Series 1 Blue. Raw eBay Dec (none labeled NM): 12-06 $97.98, 12-09 $80, 12-11 $41.01, 12-19 $54.50, 12-23 $111.11 -> median $80; late-Nov LP $172.50-200. Low/high only cover Aug 2026 onward (older not visible; a $1,100 lot excluded). PSA10 Dec $1,643.63 (12-08), $3,782 (12-17); ~10x since mid-2025, volatile. PSA9 $1,192.44 (12-18), $625 (12-09).",
+   "sources": [
+    "https://www.pricecharting.com/game/pokemon-japanese-vending/pikachu-series-1-25",
+    "https://www.pokeinvest.io/pop-report/japanese-vending"
+   ],
+   "verified": "2026-12-31"
   },
   "633040": {
    "name": "Team Rocket's Mewtwo ex - 240/182 — SV10: Destined Rivals 240/182",
