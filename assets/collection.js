@@ -21,7 +21,7 @@
 (function (global) {
   "use strict";
   const E = global.Engine;
-  const LSK = { conf: "sv.collection.conf", cache: "sv.collection.cache" };
+  const LSK = { conf: "sv.collection.conf", cache: "sv.collection.cache", unsaved: "sv.collection.unsaved" };
   const DEFAULT_REPO = "JWilliamson25/sealed-vault-collection";
   const API = "https://api.github.com";
   const IMG = (id) => `https://tcgplayer-cdn.tcgplayer.com/product/${encodeURIComponent(id)}_200w.jpg`;
@@ -30,7 +30,7 @@
   const fmt$ = (v) => E.fmt$(v);
   const ls = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; /* private mode */ } },
   };
   const today = () => new Date().toISOString().slice(0, 10);
   const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
@@ -66,6 +66,46 @@
 
   const S = { col: null, sha: null, history: null, status: "idle", error: null, catalog: {}, catalogLoading: null };
 
+  /* ------------------------------------------ changes not on GitHub yet --- */
+  // Kept on this device until a save works, and put back on top of GitHub's copy whenever that is loaded, so a failed
+  // save can't lose them (#71). One entry per item: { rec, set } = the whole item, and only the fields that changed
+  // (so an edit made elsewhere to another field survives); { gone: true } = removed.
+  let unsaved = ls.get(LSK.unsaved, null), stored = true; // stored: this browser could keep them for after the page is closed
+  const waiting = () => (unsaved && unsaved.repo === conf()?.repo ? unsaved.ops : {});
+  function setWaiting(ops) { unsaved = { repo: conf()?.repo, ops }; stored = ls.set(LSK.unsaved, unsaved); }
+  const snapshot = (col) => new Map((col.items || []).filter((i) => i.uid).map((i) => [i.uid, JSON.stringify(i)]));
+  /** Note what changed since `before` (a snapshot). */
+  function note(before) {
+    const after = snapshot(S.col), ops = { ...waiting() }; let n = 0;
+    for (const [u, now] of after) {
+      const was = before.get(u); if (was === now) continue;
+      const rec = JSON.parse(now), old = was ? JSON.parse(was) : null, set = { ...ops[u]?.set };
+      if (old) for (const k of Object.keys(rec)) if (JSON.stringify(rec[k]) !== JSON.stringify(old[k])) set[k] = rec[k];
+      ops[u] = { rec, set }; n++;
+    }
+    for (const u of before.keys()) if (!after.has(u)) { ops[u] = { gone: true }; n++; }
+    if (n) setWaiting(ops);
+  }
+  /** GitHub's copy with the waiting changes on it. An item that did get there isn't added again. */
+  function withWaiting(col) {
+    col.items ||= [];
+    for (const [u, op] of Object.entries(waiting())) {
+      const had = col.items.find((i) => i.uid === u);
+      if (op.gone) col.items = col.items.filter((i) => i.uid !== u);
+      else if (had) Object.assign(had, op.set);
+      else col.items.push({ ...op.rec });
+    }
+    return col;
+  }
+  /** Stop keeping the entries `done` picks. */
+  function settle(done) {
+    const ops = Object.entries(waiting()), left = ops.filter(([u, op]) => !done(u, op));
+    if (left.length !== ops.length) setWaiting(Object.fromEntries(left));
+  }
+  const unsavedCount = () => Object.keys(waiting()).length;
+  /** What happens to a change whose save failed, without promising more than this browser can do. */
+  const unsavedNote = () => (stored ? "This device keeps it and sends it with your next change." : "This browser can't store it: it's lost if you close the page before your next change is saved.");
+
   async function loadCollection(force) {
     const cached = ls.get(LSK.cache, null);
     if (cached && !force && !S.col) { S.col = cached.col; S.sha = cached.sha; }
@@ -74,9 +114,10 @@
     try {
       const { json, sha } = await readFile("collection.json");
       S.col = json || { version: 1, items: [] };
-      S.sha = sha; seen();
+      S.sha = sha; seen(); withWaiting(S.col);
       ls.set(LSK.cache, { col: S.col, sha: S.sha, at: Date.now() });
-      S.status = "ok"; S.error = null;
+      const n = unsavedCount();
+      S.status = "ok"; S.error = n ? `Not on GitHub yet: changes to ${n} item${n === 1 ? "" : "s"}. This device sends them with your next change.` : null;
       readFile("price_history.json").then(({ json: h }) => { S.history = h; global.dispatchEvent(new Event("collection:history")); }).catch(() => {});
       readFile("graded_prices.json").then(({ json: g }) => { S.graded = g; global.dispatchEvent(new Event("collection:history")); }).catch(() => {});
     } catch (e) {
@@ -99,20 +140,23 @@
     const cached = ls.get(LSK.cache, null);
     strip(S.col);
     if (cached?.col) { strip(cached.col); ls.set(LSK.cache, cached); }
+    settle((u, op) => out.has(u) && !op.gone);
     return uids.filter((u) => !out.has(u));
   }
 
-  /** Apply a change and save it. On a conflict (changed on another device), reload and re-apply once.
-   *  Never throws: false means it isn't on GitHub, and S.error says why. */
+  /** Apply a change and save it. On a conflict (changed on another device), reload and re-apply once, together with
+   *  any earlier change still waiting. Never throws: false means it isn't on GitHub, and S.error says why. */
   async function mutate(fn, message) {
     if (!S.col) S.col = { version: 1, items: [] };
-    fn(S.col);
+    const before = snapshot(S.col);
+    fn(S.col); note(before);
     ls.set(LSK.cache, { col: S.col, sha: S.sha, at: Date.now(), dirty: true });
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
         S.col.updated = new Date().toISOString();
+        const sent = waiting();
         S.sha = await writeFile("collection.json", S.col, S.sha, message);
-        seen();
+        seen(); settle((u, op) => sent[u] === op); // a change made while this save ran keeps waiting
         ls.set(LSK.cache, { col: S.col, sha: S.sha, at: Date.now() });
         S.error = null;
         return true;
@@ -120,13 +164,13 @@
         if ((e.status === 409 || e.status === 422) && attempt === 0) {
           try {
             const { json, sha } = await readFile("collection.json");
-            S.col = json || { version: 1, items: [] }; S.sha = sha; seen(); fn(S.col); continue;
+            S.col = json || { version: 1, items: [] }; S.sha = sha; seen(); withWaiting(S.col); continue;
           } catch (x) {
-            S.error = `Your last change isn't on GitHub: the collection was changed somewhere else and couldn't be loaded again (${x.message}). Reload the page and check it.`;
+            S.error = `Your last change isn't on GitHub yet: the collection was changed somewhere else and couldn't be loaded again (${x.message}). ${unsavedNote()}`;
             return false;
           }
         }
-        S.error = "Saved on this device, but not to GitHub yet (" + e.message + "). It'll retry on your next change.";
+        S.error = `Your last change isn't on GitHub yet (${e.message}). ${unsavedNote()}`;
         return false;
       }
     }
@@ -495,6 +539,6 @@
     return { results, best, text: [nameText, numText, full.text].join("\n"), nums, nameWords, codes, query: [nameWords[0], codes[0], nums[0]].filter(Boolean).join(" ") };
   }
 
-  global.Collection = { conf, setConf: (c) => ls.set(LSK.conf, c), clearConf: () => { localStorage.removeItem(LSK.conf); localStorage.removeItem(LSK.cache); S.col = null; S.sha = null; },
-    S, DEFAULT_REPO, IMG, CONDITIONS, gradedSales, condOf, condMult, loadCollection, mutate, forgetUnsaved, loadCatalog, search, itemValue, costBasis, totals, valueSeries, scan, uid, today, numKey, catItem, readFile };
+  global.Collection = { conf, setConf: (c) => ls.set(LSK.conf, c), clearConf: () => { localStorage.removeItem(LSK.conf); localStorage.removeItem(LSK.cache); localStorage.removeItem(LSK.unsaved); unsaved = null; S.col = null; S.sha = null; },
+    S, DEFAULT_REPO, IMG, CONDITIONS, gradedSales, condOf, condMult, loadCollection, mutate, forgetUnsaved, unsavedCount, unsavedNote, loadCatalog, search, itemValue, costBasis, totals, valueSeries, scan, uid, today, numKey, catItem, readFile };
 })(window);

@@ -821,14 +821,15 @@
     const add = [];
     for (const [id, lots] of Object.entries(state.holdings || {})) {
       const r = anyById(id); if (!r) continue;
-      for (const l of lots) add.push({ uid: C.uid(), id: Number(id), lang: r.lang === "ja" ? "ja" : "en", kind: r.kind === "single" ? "single" : "sealed", groupId: r.kind === "single" ? (r.groupId ?? null) : r.groupId ?? r.set?.id, name: r.name, number: r.number || "", set: r.group || r.set?.name || "", sub: r.sub || null, qty: l.qty, cost: l.cost ?? null, grade: null, added: l.date || C.today(), note: l.note || "" });
+      for (const l of lots) add.push({ uid: (l.uid ||= C.uid()), id: Number(id), lang: r.lang === "ja" ? "ja" : "en", kind: r.kind === "single" ? "single" : "sealed", groupId: r.kind === "single" ? (r.groupId ?? null) : r.groupId ?? r.set?.id, name: r.name, number: r.number || "", set: r.group || r.set?.name || "", sub: r.sub || null, qty: l.qty, cost: l.cost ?? null, grade: null, added: l.date || C.today(), note: l.note || "" });
     }
     // Fill missing group ids from the catalog.
     await C.loadCatalog("en"); await C.loadCatalog("ja");
     for (const a of add) { const c = C.catItem(a); if (c) { a.groupId = c.gid; a.set = c.set; } }
-    const ok = await C.mutate((col) => col.items.push(...add), `Import ${add.length} holdings`);
+    store.set(LS.hold, state.holdings); // each lot keeps its id, so a second try doesn't add it twice
+    const ok = await C.mutate((col) => col.items.push(...add.filter((a) => !col.items.some((x) => x.uid === a.uid))), `Import ${add.length} holdings`);
     if (ok) { state.holdings = {}; store.set(LS.hold, {}); }
-    toast(ok ? `Moved ${add.length} holdings into your collection.` : "Couldn't save to GitHub — try again.");
+    toast(ok ? `Moved ${add.length} holdings into your collection.` : "Couldn't save to GitHub. Try again; nothing is added twice.");
     renderCollection();
   }
 
@@ -863,7 +864,7 @@
         $("#cs-msg").textContent = e.status === 401 ? "GitHub refused that token. Copy it again (it starts with github_pat_)." : e.status === 403 ? "That token can't use this repo. Give it Contents: Read and write on the repo." : `Couldn't reach the repo (${e.message}). Check the name and that the token has access to it.`;
       }
     };
-    if ($("#cs-forget")) $("#cs-forget").onclick = () => { C.clearConf(); colLoaded = false; toast("Token removed from this device."); renderCollectionSetup(); };
+    if ($("#cs-forget")) $("#cs-forget").onclick = () => { const n = C.unsavedCount(); if (n && !confirm(`${n} item${n === 1 ? " has a change" : "s have changes"} not on GitHub yet. Forgetting the token loses ${n === 1 ? "it" : "them"}. Go on?`)) return; C.clearConf(); colLoaded = false; toast("Token removed from this device."); renderCollectionSetup(); };
     if ($("#cs-back")) $("#cs-back").onclick = () => renderCollection();
   }
 
@@ -1001,7 +1002,7 @@
       if (it.kind === "s" && !existing) { st.lastGrade = rec.grade || ""; if (rec.condition) st.lastCond = rec.condition; }
       body.querySelectorAll("#cf-save, #cf-save-done").forEach((x) => (x.disabled = true));
       const ok = await C.mutate((col) => { const i = col.items.findIndex((x) => x.uid === rec.uid); if (i >= 0) col.items[i] = rec; else col.items.push(rec); }, `${existing ? "Edit" : "Add"} ${rec.name}`);
-      toast(ok ? (existing ? "Saved." : `Added ${rec.qty > 1 ? rec.qty + " × " : ""}${rec.name}${rec.condition && rec.condition !== "NM" ? ` (${rec.condition})` : rec.grade ? ` (${rec.grade})` : ""}.`) : "Saved on this device; GitHub save failed — it'll retry.");
+      toast(ok ? (existing ? "Saved." : `Added ${rec.qty > 1 ? rec.qty + " × " : ""}${rec.name}${rec.condition && rec.condition !== "NM" ? ` (${rec.condition})` : rec.grade ? ` (${rec.grade})` : ""}.`) : `Not on GitHub yet. ${C.unsavedNote()}`);
       if (existing || next === "done") { hideSheet(); renderCollection(); }
       else if (opts.scan) { st.mode = "scan"; openCollectionAdd({ again: true }); }
       else { st.q = ""; openCollectionAdd(); }
@@ -1009,8 +1010,8 @@
     $("#cf-save").onclick = () => save();
     if ($("#cf-save-done")) $("#cf-save-done").onclick = () => save("done");
     if ($("#cf-del")) $("#cf-del").onclick = async () => {
-      await C.mutate((col) => { col.items = col.items.filter((x) => x.uid !== e.uid); }, `Remove ${e.name}`);
-      toast("Removed."); hideSheet(); renderCollection();
+      const ok = await C.mutate((col) => { col.items = col.items.filter((x) => x.uid !== e.uid); }, `Remove ${e.name}`);
+      toast(ok ? "Removed." : `Not removed on GitHub yet. ${C.unsavedNote()}`); hideSheet(); renderCollection();
     };
   }
 
