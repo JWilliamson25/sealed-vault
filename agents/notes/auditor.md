@@ -2,6 +2,12 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2026-12-31
+- Audit `reports/audit/2026-12-31.md`. No analyst Buy disputed. App Strong buys on AO (100490) and Flashfire (91595) packs still disputed (day 2); Pikachu VMAX SC still a fair Buy, not Strong (flat $167.42 since 12-24). Board 3/4/79 ✓; recompute of 1,282 products matches the engine (0 diffs).
+- Analyst Wait on SS pack ✓: research says "no restock news" while the print note lists Target sleeved SS packs in Dec. SS pack $7.25 listing not mentioned by the analyst. UB BB research $3,200 arithmetic ✓; engine $2,882 wins.
+- Verified: Flashfire 2014-05-07 (Nintendo Life), SS 2024-11-08 (Pokémon press), UB 2019-05-03, $3.99 packs × 36 = $143.64 (ICv2). Commented on #2. No new issues.
+- Next run: still unverified MSRPs: SV pack $4.49, SV/SWSH ETBs, PF tins, PC ETBs, TAG TEAM tins. Watch the Great Tusk tin eBay gap.
+
 ## 2026-12-30
 - Audit `reports/audit/2026-12-30.md`. No analyst Buy disputed. App Strong buys on AO pack (100490) and Flashfire pack (91595) disputed: loose packs at market, AO +24% 90d with eBay $142.87 vs $174.10. Pikachu VMAX SC is a fair Buy, not Strong. Board 3/4/69 ✓; recompute of 1,283 products matches the engine (0 diffs).
 - Settled: SS ETB case = 10 ETBs (Dave & Adam's). Verified Pikachu VMAX SC 2023-02-17 $29.99 (PHD), PF tins 2024-02-09, AO 2015-08-12. SS ETB MSRP unsettled ($59.99 at GameStop now).
