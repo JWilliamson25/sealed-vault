@@ -27,6 +27,11 @@
   const listing = (u) => { try { const x = new URL(u); return x.protocol === "https:" && /(^|\.)ebay\.com$/.test(x.hostname) && !x.username ? x.href : ""; } catch { return ""; } };
 
   /* --------------------------------------------------------------- sales --- */
+  /** "2026-12-30" for a real day that isn't in the future, else "" (the feed's date can be anything). */
+  function day(x) {
+    const d = String(x || "").slice(0, 10), t = /^\d{4}-\d\d-\d\d$/.test(d) ? Date.parse(d + "T00:00:00Z") : NaN;
+    return t <= Date.now() && new Date(t).toISOString().slice(0, 10) === d ? d : ""; // 02-30 reads as 03-02 in some browsers
+  }
   async function ask(id, grade, reverse) {
     const q = (x) => `/sales/${encodeURIComponent(x)}?` + new URLSearchParams({ grade, limit: "100" });
     let d = await global.Scan.api(q(id));
@@ -35,20 +40,32 @@
       if (!o) return { rows: [], who: "", noPrinting: true };
       d = await global.Scan.api(q(o.pokeinvest_id));
     }
-    const rows = (Array.isArray(d?.sales) ? d.sales : []).filter((s) => s && /ebay/i.test(s.platform || "") && s.status !== "held" && typeof s.price_usd === "number" && s.price_usd > 0 && /^\d{4}-\d\d-\d\d/.test(s.date || ""))
-      .map((s) => ({ d: s.date.slice(0, 10), v: s.price_usd, t: String(s.title || ""), how: s.sale_type === "best_offer" ? "Best offer" : s.sale_type === "auction" ? "Auction" : "", asked: s.sale_type === "best_offer" && s.list_price_usd > s.price_usd ? s.list_price_usd : null, u: listing(s.url) }))
+    const rows = (Array.isArray(d?.sales) ? d.sales : []).filter((s) => s && /ebay/i.test(s.platform || "") && s.status !== "held" && typeof s.price_usd === "number" && s.price_usd > 0 && day(s.date))
+      .map((s) => ({ d: day(s.date), v: s.price_usd, t: String(s.title || ""), how: s.sale_type === "best_offer" ? "Best offer" : s.sale_type === "auction" ? "Auction" : "", asked: s.sale_type === "best_offer" && s.list_price_usd > s.price_usd ? s.list_price_usd : null, u: listing(s.url) }))
       .sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0)).slice(0, SHOW);
     return { rows, who: [d?.name, d?.set_name].filter(Boolean).join(" · ") };
   }
+  // A refused key (401) or used-up calls (429) won't fix themselves on the next item: `off` is that message, and nothing
+  // more is asked until the key changes, "Try again" is tapped or the page is reloaded.
+  let off = "", round = 0; // round: an answer to a question asked before the last restart can't switch it off again
   function get(id, grade, reverse) {
     const k = `${id}|${grade}|${reverse ? 1 : 0}`;
     if (!cache.has(k)) {
-      const e = { value: null, error: "" };
-      e.wait = ask(id, grade, reverse).then((v) => { e.value = v; }).catch((x) => { e.error = x.status === 404 ? "PokeInvest doesn't have this one." : x.message; }); // kept, so redrawing the box never asks again by itself
+      if (off) return { value: null, error: off };
+      const e = { value: null, error: "", stop: false }, mine = round;
+      e.wait = ask(id, grade, reverse).then((v) => { e.value = v; }).catch((x) => { // kept, so redrawing the box never asks again by itself
+        e.error = x.status === 404 ? "PokeInvest doesn't have this one." : x.message;
+        e.stop = x.status === 401 || x.status === 429;
+        if (e.stop && mine === round) off = e.error;
+      });
       cache.set(k, e);
     }
     return cache.get(k);
   }
+  /** Ask again from here on, and forget the kept entries that `drop` picks. */
+  function restart(drop) { off = ""; round++; for (const [k, e] of cache) if (drop(e, k)) cache.delete(k); }
+  /** The key was saved or removed: forget every error, and questions still out with the old key. Answers stay. */
+  const keyChanged = () => restart((e) => !e.value);
   const when = (d) => new Date(d + "T00:00:00Z").toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC", ...(Date.now() - Date.parse(d) > 300 * 864e5 ? { year: "numeric" } : {}) });
 
   /** Fill `el`. item: { id, name, number, set, lang, sealed, words, reverse, grade, cap, buy } */
@@ -76,8 +93,8 @@
       ${body}<div class="so-links">${link("sold", "All solds on eBay")}${item.buy === false ? "" : link("auction", "Auctions") + link("bin", "Buy It Now")}</div>`;
     const again = () => { if (el._solds === me && el.isConnected) mount(el, item); };
     const sel = el.querySelector("select"); if (sel) sel.onchange = (x) => { x.stopPropagation(); chosen.set(key, sel.value); again(); };
-    const re = el.querySelector("[data-so-retry]"); if (re) re.onclick = () => { cache.delete(`${item.id}|${grade}|${item.reverse ? 1 : 0}`); again(); };
+    const re = el.querySelector("[data-so-retry]"); if (re) re.onclick = () => { const k = `${item.id}|${grade}|${item.reverse ? 1 : 0}`; restart((x, j) => j === k || x.stop); again(); };
     if (e && !v && !e.error) e.wait.then(again);
   }
-  global.Solds = { mount };
+  global.Solds = { mount, keyChanged };
 })(window);
