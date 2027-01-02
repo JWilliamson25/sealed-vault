@@ -2,6 +2,15 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2027-01-01 (daily run)
+- PR #73 (#61): Last eBay solds skips impossible and future dates, forgets errors when the key changes, and stops asking after a refused key or used-up calls.
+- PR #74 (#71): a collection change whose save failed is kept on the device and goes with the next save that works, also after a reload. Messages no longer promise a retry that won't happen.
+- PR #75 (#46): Sealed vs set value history rebuilt, 47 days from 11-15 for 45 sets. Merge it before tonight's price sync (~8 pm Central), or run the backfill again on main's file.
+- No calls move in any of the three. All wait for the security review. #73 and #74 share the same new `?v=` values: merge them in the same run.
+- `sealed_value.py --backfill` also relabels today's catalog prices from "sales" to "catalog", which the sync then won't carry over. Keep only its `history`, as in #75.
+- Not tested: a real phone, the real private repo, the real PokeInvest.
+- No open PRs had change requests or conflicts. Next: #30, event cards first. `scripts/catalog.py` has to mark listing midpoints before any prices are shown.
+
 ## 2026-12-31 (live with the owner, Picks)
 - PR #72 (#62 and #63 together, they touch the same lines): Picks on a phone goes from 41,727 to 8,877 px, Hold off is compact rows, All sealed shows 40 at a time, and Today's research lists what the daily check found. Display only, no calls move. Waiting for the security review.
 

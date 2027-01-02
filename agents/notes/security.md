@@ -2,6 +2,15 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2027-01-01
+- Approved, nothing blocking: PR #73 (#61, last eBay solds) at fa8a45d and PR #75 (#46, gap history) at bb7f738. #75 should merge before tonight's price sync.
+- Approved on security: PR #74 (#71, unsaved collection changes) at 8faff6f. `needs-owner` added: it changes what is written to the private repo and when, and the "Forget on this device" step.
+- To settle before merging #74 (reproduced, not on `main`): with two tabs open, a tab that loaded a waiting change puts it back after the other tab saved and then changed or removed it. A removed item returns, or a newer quantity is overwritten.
+- #75: my own run of the backfill gives the same points, except 22 for 12-31 where the PR keeps the sync's own. Only `history` differs from `main`.
+- Injected HTML in #73 and #74: no script ran; a control copy with one escape removed in each did run it. Token and key went only where they went before. `--buys` matches `main` for all three.
+- #73 and #74 share `?v=` values, so merge them together or some time apart.
+- Not checked: the real private repo, PokeInvest, a real phone.
+
 ## 2026-12-31 (fifth run)
 - Approved, nothing blocking: PR #72 (#62 and #63, shorter Picks and Today's research) at 2dbcfb7. No workflow, token or private-repo change, so no `needs-owner`.
 - The stale calls from the last review are fixed: after Balanced to Conservative, 11 of 50 rows were out of date on f9ab069, none now, and the "New" marks stay.

@@ -293,7 +293,7 @@
       <label class="field">Key<input id="sc-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" value="" placeholder="${key() ? "A key is saved on this device" : "Paste your key"}"></label>
       <div class="sc-row-actions"><button class="btn primary small" id="sc-key-save">Save key</button>${key() ? `<button class="btn small" id="sc-key-del">Remove key</button>` : ""}<button class="btn ghost small" id="sc-key-close">Close</button></div>
       <p class="small muted">The key stays in this browser and is only sent to PokeInvest. It is never saved to GitHub.</p>`;
-    const done = () => { apiOff = false; apiNote = ""; prices.clear(); box.hidden = true; draw(); };
+    const done = () => { apiOff = false; apiNote = ""; prices.clear(); global.Solds.keyChanged(); box.hidden = true; draw(); };
     $("#sc-key-save").onclick = () => { const v = $("#sc-key").value.trim(); if (!/^[\x21-\x7e]{8,200}$/.test(v)) { ctx.toast("That doesn't look like a key."); return; } ctx.toast(ls.set(K.key, v) ? "Key saved on this device." : "This browser won't save it (private mode?)."); done(); };
     if ($("#sc-key-del")) $("#sc-key-del").onclick = () => { ls.del(K.key); ctx.toast("Key removed."); done(); };
     $("#sc-key-close").onclick = () => { box.hidden = true; };
