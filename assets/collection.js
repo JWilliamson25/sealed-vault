@@ -87,14 +87,17 @@
     for (const u of before.keys()) if (!after.has(u)) { ops[u] = { v: uid(), gone: true }; n++; }
     if (n) setWaiting(ops);
   }
-  /** GitHub's copy with the waiting changes on it. An item that did get there isn't added again. */
+  const put = new Set(); // items that are in this tab's copy only because they were waiting
+  /** GitHub's copy with the waiting changes on it. An item that did get there isn't added again. One that stopped waiting
+   *  was saved by another tab (the next save then meets a conflict and loads it) or taken off the scan list there. */
   function withWaiting(col) {
-    col.items ||= [];
-    for (const [u, op] of Object.entries(waiting())) {
+    const ops = waiting();
+    col.items = (col.items || []).filter((i) => !put.has(i.uid) || ops[i.uid] || onGitHub.has(i.uid));
+    for (const [u, op] of Object.entries(ops)) {
       const had = col.items.find((i) => i.uid === u);
       if (op.gone) col.items = col.items.filter((i) => i.uid !== u);
       else if (had) Object.assign(had, op.set);
-      else col.items.push({ ...op.rec });
+      else { col.items.push({ ...op.rec }); put.add(u); }
     }
     return col;
   }
