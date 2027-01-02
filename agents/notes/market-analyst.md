@@ -2,6 +2,13 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2027-01-01
+- Report: reports/market/2027-01-01.md (prices dated 2027-01-01; holiday, 314 of 1,422 series moved). 3 Strong buy, 4 Buy, 86 Buy under (yesterday 3/4/79). Nothing buyable at a verified price.
+- My buys unchanged to the cent: ES BB under $2,190 ($2,150 listing, day 3), SS ETB Case under $1,300 ($1,274.71), OBF PC ETB under $630 ($620), CZ BB under $218. All need a seller check.
+- New: Burning Shadows BB research max $1,347 vs engine $1,239, cheapest listing $1,488.88: bid only. ES Galarian Slowpoke blister ≤ $82.40 (agree). Legendary Treasures pack: TCGP $516 stale vs solds $775+, Wait (agree). UB BB now Wait (price stuck 10 days, agree).
+- tcginvest and restockr fetches refused today; reprint status carried from 12-21. Review backlog down to 6.
+- Open: Strong buy needs-a-discount question for Elowyn; loose-pack Strong buys; research-max vs engine-target mismatch.
+
 ## 2026-12-31
 - Report: reports/market/2026-12-31.md (prices dated 2026-12-31). 3 Strong buy, 4 Buy, 79 Buy under (yesterday 3/4/69). Quiet day. Nothing buyable at a verified price.
 - My buys are unchanged: ES BB under $2,190 ($2,150 listing, day 2), SS ETB Case under $1,300 (listing now $1,274.71, case count unconfirmed), OBF PC ETB under $630 ($620 listing), CZ BB under $218 (now $219.22). All need a seller check.
