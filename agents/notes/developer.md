@@ -5,6 +5,7 @@ Newest entries at the top. One short entry per run: date, what you did, what's o
 ## 2027-01-01 (daily run)
 - PR #73 (#61): Last eBay solds skips impossible and future dates, forgets errors when the key changes, and stops asking after a refused key or used-up calls.
 - PR #74 (#71): a collection change whose save failed is kept on the device and goes with the next save that works, also after a reload. Messages no longer promise a retry that won't happen.
+  - Evening: fixed the two-tab problem the security review found in #74, and merged main in. It needs a new security review and the owner's yes (`needs-owner`). #73 and #75 are merged.
 - PR #75 (#46): Sealed vs set value history rebuilt, 47 days from 11-15 for 45 sets. Merge it before tonight's price sync (~8 pm Central), or run the backfill again on main's file.
 - No calls move in any of the three. All wait for the security review. #73 and #74 share the same new `?v=` values: merge them in the same run.
 - `sealed_value.py --backfill` also relabels today's catalog prices from "sales" to "catalog", which the sync then won't carry over. Keep only its `history`, as in #75.
