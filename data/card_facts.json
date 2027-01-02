@@ -2187,6 +2187,51 @@
    ],
    "verified": "2026-12-30"
   },
+  "597392": {
+   "name": "Pikachu - 208/S-P — S-P: Sword & Shield Promos 208/S-P",
+   "ceiling": {
+    "price": 179.99,
+    "date": "2026-11-15"
+   },
+   "longLow": {
+    "price": 46.0,
+    "date": "2025-10-15"
+   },
+   "longHigh": {
+    "price": 179.99,
+    "date": "2026-11-15"
+   },
+   "sold": {
+    "low": 70.0,
+    "high": 150.5,
+    "median": 120.0,
+    "date": "2027-01-01"
+   },
+   "psa10Sold": {
+    "low": 211.36,
+    "high": 328.07,
+    "date": "2027-01-01"
+   },
+   "psa9Sold": {
+    "price": 103.5,
+    "date": "2027-01-01"
+   },
+   "pop": {
+    "psa10": 44467,
+    "date": "2027-01-02",
+    "total": 59728
+   },
+   "reprint": "none",
+   "dist": "event_promo",
+   "hype": "Pokémon 30th-anniversary rush into Japanese Pikachu promos; Yu Nagaba collab/streetwear appeal and Nagaba Eeveelution promo set-building",
+   "note": "Yu Nagaba Pikachu, Japanese S-P promo handed out from 2021-07-22 with ¥1,500+ Pokémon Center purchases. Ceiling is the highest raw sale found (sealed-sleeve copy, PriceCharting 2026-11-06), not confirmed all-time. 2-yr low: $46 NM 2025-10-18 (an HP copy sold $39.20 in 2025-08). Solds: 32 raw sales ~11-29 to 12-30 (pokeinvest, relative dates). PSA 10 pop is huge (~74% gem rate). CardRush ¥18,800.",
+   "sources": [
+    "https://www.pokeinvest.io/card/japanese-promo/pikachu-nagaba-holo-208s-p",
+    "https://www.pricecharting.com/de/game/pokemon-japanese-promo/pikachu-nagaba-holo-208s-p",
+    "https://altema.jp/pokemoncard/nagabayupikachu-price"
+   ],
+   "verified": "2027-01-01"
+  },
   "598468": {
    "name": "Playing in the Sea Pikachu - 392/SM-P — SM-P: Sun & Moon Promos 392/SM-P",
    "ceiling": {
@@ -2924,19 +2969,20 @@
    },
    "pop": {
     "psa10": 0,
-    "date": "2026-12-26",
-    "total": 80
+    "date": "2027-01-02",
+    "total": 82
    },
    "reprint": "none",
    "hype": "Pikachu demand around the 30th anniversary; 2026 trend of buying reverse holos to grade",
-   "note": "2026-12-26: recent raw eBay sales 11-28..12-17 $39.99-99.99 (pokeinvest median $68.50) are LP/HP/mixed condition, not verified NM, so not recorded as sold; no TCGplayer NM sale since 2026-04-30 ($56.37); ceiling/high = two eBay 'NM' sales $200 (2026-10-05, 10-24); 2-yr low $35 reverse-holo sale 2026-08-24 (cardgrader), NM-tagged low $49.95 2025-11-18. Pop 80 graded, 0 PSA 10, 11 PSA 9.",
+   "note": "2027-01-02: 13 raw sales ~12-05 to 01-02 $34.99-170 (median $64.02, pokeinvest), none verified NM (4 LP, 2 MP/HP, 7 unstated; 01-02 TCG LP $79.49). Not recorded as sold. Last clear NM sale still TCG $56.37 2026-04-30. Graded prices conflict across sources (PSA 9 $89-1777), not used. Pop 82, 0 PSA 10, 11 PSA 9.",
    "sources": [
     "https://www.pricecharting.com/game/pokemon-supreme-victors/pikachu-reverse-holo-120",
     "https://www.pokeinvest.io/card/supreme-victors/pikachu-reverse-holo-120",
     "https://www.pokeinvest.io/pop-report/supreme-victors",
-    "https://cardgrader.ai/pokemon/card/supreme-victors/120"
+    "https://cardgrader.ai/pokemon/card/supreme-victors/120",
+    "https://www.pokeinvest.io/card/47996"
    ],
-   "verified": "2026-12-25",
+   "verified": "2027-01-01",
    "ceiling": {
     "price": 200.0,
     "date": "2026-10-15"
