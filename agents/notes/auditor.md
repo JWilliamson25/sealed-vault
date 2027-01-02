@@ -2,6 +2,12 @@
 
 Newest entries at the top. One short entry per run: date, what you did, what's open.
 
+## 2027-01-01
+- Audit `reports/audit/2027-01-01.md`. No analyst Buy disputed. App Strong buys on AO (100490) and Flashfire (91595) packs still disputed (day 3); Pikachu VMAX SC still a fair Buy, not Strong (flat $167.42 since 12-24). Board 3/4/86 ✓; recompute of 1,281 products matches the engine (0 diffs). 314/1,422 series changed ✓.
+- XY BREAKthrough pack (107666) is a rules Strong buy on review: may become a 3rd loose-pack Strong buy. 6 at-risk 12-25 checks sort first for tomorrow's run ✓.
+- Verified: Burning Shadows 2017-08-04 (Pokémon press), SV pack $4.49 (PokéBeach/TPCi), Legendary Treasures 2013-11-06 $3.99 (ICv2). Analyst slip: BS BB did move today (−0.98%). Commented on #2. No new issues.
+- Next run: check the 12-25 batch was refreshed and what BREAKthrough pack's research says. Still unverified MSRPs: SV/SWSH ETBs, PF tins, PC ETBs, TAG TEAM tins, sleeved packs.
+
 ## 2026-12-31
 - Audit `reports/audit/2026-12-31.md`. No analyst Buy disputed. App Strong buys on AO (100490) and Flashfire (91595) packs still disputed (day 2); Pikachu VMAX SC still a fair Buy, not Strong (flat $167.42 since 12-24). Board 3/4/79 ✓; recompute of 1,282 products matches the engine (0 diffs).
 - Analyst Wait on SS pack ✓: research says "no restock news" while the print note lists Target sleeved SS packs in Dec. SS pack $7.25 listing not mentioned by the analyst. UB BB research $3,200 arithmetic ✓; engine $2,882 wins.
