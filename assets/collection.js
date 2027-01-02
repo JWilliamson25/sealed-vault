@@ -69,10 +69,11 @@
   /* ------------------------------------------ changes not on GitHub yet --- */
   // Kept on this device until a save works, and put back on top of GitHub's copy whenever that is loaded, so a failed
   // save can't lose them (#71). One entry per item: { rec, set } = the whole item, and only the fields that changed
-  // (so an edit made elsewhere to another field survives); { gone: true } = removed.
-  let unsaved = ls.get(LSK.unsaved, null), stored = true; // stored: this browser could keep them for after the page is closed
-  const waiting = () => (unsaved && unsaved.repo === conf()?.repo ? unsaved.ops : {});
-  function setWaiting(ops) { unsaved = { repo: conf()?.repo, ops }; stored = ls.set(LSK.unsaved, unsaved); }
+  // (so an edit made elsewhere to another field survives); { gone: true } = removed. `v` tells two versions of an entry apart.
+  // Read from storage every time: another tab may have saved them since, and an old entry must not undo a newer change.
+  let memory = null, stored = true; // stored: this browser could keep them for after the page is closed; if not, memory has them
+  function waiting() { const w = stored ? ls.get(LSK.unsaved, null) : memory; return w && w.repo === conf()?.repo ? w.ops : {}; }
+  function setWaiting(ops) { memory = { repo: conf()?.repo, ops }; stored = ls.set(LSK.unsaved, memory); }
   const snapshot = (col) => new Map((col.items || []).filter((i) => i.uid).map((i) => [i.uid, JSON.stringify(i)]));
   /** Note what changed since `before` (a snapshot). */
   function note(before) {
@@ -81,9 +82,9 @@
       const was = before.get(u); if (was === now) continue;
       const rec = JSON.parse(now), old = was ? JSON.parse(was) : null, set = { ...ops[u]?.set };
       if (old) for (const k of Object.keys(rec)) if (JSON.stringify(rec[k]) !== JSON.stringify(old[k])) set[k] = rec[k];
-      ops[u] = { rec, set }; n++;
+      ops[u] = { v: uid(), rec, set }; n++;
     }
-    for (const u of before.keys()) if (!after.has(u)) { ops[u] = { gone: true }; n++; }
+    for (const u of before.keys()) if (!after.has(u)) { ops[u] = { v: uid(), gone: true }; n++; }
     if (n) setWaiting(ops);
   }
   /** GitHub's copy with the waiting changes on it. An item that did get there isn't added again. */
@@ -148,6 +149,7 @@
    *  any earlier change still waiting. Never throws: false means it isn't on GitHub, and S.error says why. */
   async function mutate(fn, message) {
     if (!S.col) S.col = { version: 1, items: [] };
+    withWaiting(S.col); // also what another tab couldn't save
     const before = snapshot(S.col);
     fn(S.col); note(before);
     ls.set(LSK.cache, { col: S.col, sha: S.sha, at: Date.now(), dirty: true });
@@ -156,7 +158,7 @@
         S.col.updated = new Date().toISOString();
         const sent = waiting();
         S.sha = await writeFile("collection.json", S.col, S.sha, message);
-        seen(); settle((u, op) => sent[u] === op); // a change made while this save ran keeps waiting
+        seen(); settle((u, op) => sent[u]?.v === op.v); // a change made while this save ran keeps waiting
         ls.set(LSK.cache, { col: S.col, sha: S.sha, at: Date.now() });
         S.error = null;
         return true;
@@ -539,6 +541,6 @@
     return { results, best, text: [nameText, numText, full.text].join("\n"), nums, nameWords, codes, query: [nameWords[0], codes[0], nums[0]].filter(Boolean).join(" ") };
   }
 
-  global.Collection = { conf, setConf: (c) => ls.set(LSK.conf, c), clearConf: () => { localStorage.removeItem(LSK.conf); localStorage.removeItem(LSK.cache); localStorage.removeItem(LSK.unsaved); unsaved = null; S.col = null; S.sha = null; },
+  global.Collection = { conf, setConf: (c) => ls.set(LSK.conf, c), clearConf: () => { localStorage.removeItem(LSK.conf); localStorage.removeItem(LSK.cache); localStorage.removeItem(LSK.unsaved); memory = null; S.col = null; S.sha = null; },
     S, DEFAULT_REPO, IMG, CONDITIONS, gradedSales, condOf, condMult, loadCollection, mutate, forgetUnsaved, unsavedCount, unsavedNote, loadCatalog, search, itemValue, costBasis, totals, valueSeries, scan, uid, today, numKey, catItem, readFile };
 })(window);
